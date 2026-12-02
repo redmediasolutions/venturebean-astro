@@ -1,458 +1,119 @@
+
 ---
 /**
- * Consulting page: “Frequently Asked Questions” section.
+ * Consulting page: Frequently Asked Questions section.
  */
+
+const faqs = [
+  {
+    question: "How can a business consultant help grow my business?",
+    answer:
+      "A business consultant identifies growth opportunities, improves processes, and develops strategies to increase revenue and performance.",
+  },
+  {
+    question: "What does a management consulting company do?",
+    answer:
+      "A management consulting company helps businesses solve strategic and operational challenges, improve processes, and drive sustainable growth.",
+  },
+  {
+    question: "When should a company hire a management consultant?",
+    answer:
+      "Businesses can benefit from management consulting when facing stagnant growth, inefficiencies, declining profitability, or strategic challenges.",
+  },
+  {
+    question: "Can management consulting help small and medium-sized businesses (SMBs)?",
+    answer:
+      "Yes. SMB consulting helps businesses improve efficiency, profitability, processes, and scalability.",
+  },
+  {
+    question: "How do business consultants create growth strategies?",
+    answer:
+      "Business consultants analyse business goals, market opportunities, customer needs, and internal capabilities to create effective growth strategies.",
+  },
+  {
+    question: "Can management consulting improve business profitability?",
+    answer:
+      "Yes. Management consulting can improve profitability by reducing inefficiencies, optimising processes, and identifying revenue opportunities.",
+  },
+  {
+    question: "What is the difference between business consulting and business coaching?",
+    answer:
+      "Business consulting focuses on solving business challenges and providing strategic solutions, while business coaching focuses on developing leaders and business owners.",
+  },
+  {
+    question: "How much does business consulting cost?",
+    answer:
+      "The cost of business consulting services varies based on the project’s scope, complexity, duration, and specific business requirements.",
+  },
+  {
+    question: "How do you approach a business consulting project?",
+    answer:
+      "We begin by understanding the business, diagnosing key challenges, developing solutions, supporting implementation, and tracking outcomes.",
+  },
+  {
+    question: "What are the key signs that a business needs consulting support?",
+    answer:
+      "Stagnant growth, declining profitability, inefficient processes, unclear strategy, and scaling challenges may indicate a need for business consulting support.",
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-47dbeb7 e-flex e-con-boxed e-con e-child"
-  data-id="47dbeb7"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-8951d33 vb-widget vb-widget-heading"
-      data-id="8951d33"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="heading.default"
-    >
-      <div class="vb-widget-container">
-        <h2 class="vb-heading-title vb-size-default">Frequently Asked Questions</h2>
-      </div>
+<section class="w-full bg-gray-50 px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
+  <div class="mx-auto w-full max-w-4xl">
+
+    <!-- Section heading -->
+    <div class="mb-9 text-center sm:mb-12">
+      <span class="font-sans text-xs font-bold uppercase tracking-[0.18em] text-vb-blue">
+        Have Questions?
+      </span>
+
+      <h2 class="mt-2 font-heading text-3xl font-bold text-vb-navy sm:text-4xl lg:text-5xl">
+        Frequently Asked Questions
+      </h2>
     </div>
-    <div
-      class="vb-element vb-element-bef772c vb-widget vb-widget-n-accordion"
-      data-id="bef772c"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-settings={'{"default_state":"expanded","max_items_expended":"one","n_accordion_animation_duration":{"unit":"ms","size":400,"sizes":[]}}'}
-      data-widget_type="nested-accordion.default"
-    >
-      <div class="vb-widget-container">
-        <div
-          class="e-n-accordion"
-          aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys"
+
+    <!-- FAQ accordion -->
+    <div class="space-y-3">
+      {faqs.map((faq, index) => (
+        <details
+          class="group overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm open:border-vb-blue/30 open:shadow-md"
+          open={index === 0}
         >
-          <details id="e-n-accordion-item-2000" class="e-n-accordion-item" open="">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="1"
-              tabindex="0"
-              aria-expanded="true"
-              aria-controls="e-n-accordion-item-2000"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  How can a business consultant help grow my business?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-5 sm:px-7">
+            <span class="flex items-start gap-4">
+              <span class="mt-0.5 font-heading text-sm font-bold tabular-nums text-vb-blue/60">
+                {String(index + 1).padStart(2, "0")}
               </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2000"
-              class="vb-element vb-element-c0d6ede e-con-full e-flex e-con e-child"
-              data-id="c0d6ede"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-7470105 vb-widget vb-widget-text-editor"
-                data-id="7470105"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    A business consultant identifies growth opportunities, improves processes, and develops strategies
-                    to increase revenue and performance.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2001" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="2"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2001"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">What does a management consulting company do?</div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
+
+              <span class="font-heading text-base font-bold leading-snug text-vb-navy sm:text-lg">
+                {faq.question}
               </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2001"
-              class="vb-element vb-element-439de93 e-con-full e-flex e-con e-child"
-              data-id="439de93"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-19f4453 vb-widget vb-widget-text-editor"
-                data-id="19f4453"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
+            </span>
+
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-vb-blue-soft text-vb-blue transition-transform duration-300 group-open:rotate-180">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4"
+                aria-hidden="true"
               >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    A management consulting company helps businesses solve strategic and operational challenges, improve
-                    processes, and drive sustainable growth.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2002" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="3"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2002"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  When should a company hire a management consultant?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2002"
-              class="vb-element vb-element-dfab642 e-con-full e-flex e-con e-child"
-              data-id="dfab642"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-325f18f vb-widget vb-widget-text-editor"
-                data-id="325f18f"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Businesses can benefit from management consulting when facing stagnant growth, inefficiencies,
-                    declining profitability, or strategic challenges.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2003" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="4"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2003"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  Can management consulting help small and medium-sized businesses (SMBs)?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2003"
-              class="vb-element vb-element-fb74b9d e-con-full e-flex e-con e-child"
-              data-id="fb74b9d"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-a8a3c74 vb-widget vb-widget-text-editor"
-                data-id="a8a3c74"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Yes. SMB consulting helps businesses improve efficiency, profitability, processes, and scalability.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2004" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="5"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2004"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  How do business consultants create growth strategies?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2004"
-              class="vb-element vb-element-453f492 e-con-full e-flex e-con e-child"
-              data-id="453f492"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-6b339cf vb-widget vb-widget-text-editor"
-                data-id="6b339cf"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Business consultants analyse business goals, market opportunities, customer needs, and internal
-                    capabilities to create effective growth strategies.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2005" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="6"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2005"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  Can management consulting improve business profitability?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2005"
-              class="vb-element vb-element-7087491 e-con-full e-flex e-con e-child"
-              data-id="7087491"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-766c81c vb-widget vb-widget-text-editor"
-                data-id="766c81c"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Yes. Management consulting can improve profitability by reducing inefficiencies, optimising
-                    processes, and identifying revenue opportunities.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2006" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="7"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2006"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  What is the difference between business consulting and business coaching?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2006"
-              class="vb-element vb-element-935c8b4 e-con-full e-flex e-con e-child"
-              data-id="935c8b4"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-459db36 vb-widget vb-widget-text-editor"
-                data-id="459db36"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Business consulting focuses on solving business challenges and providing strategic solutions, while
-                    business coaching focuses on developing leaders and business owners.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2007" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="8"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2007"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">How much does business consulting cost?</div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2007"
-              class="vb-element vb-element-0a7a452 e-con-full e-flex e-con e-child"
-              data-id="0a7a452"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-7614f8a vb-widget vb-widget-text-editor"
-                data-id="7614f8a"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    The cost of business consulting services varies based on the project’s scope, complexity, duration,
-                    and specific business requirements.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2008" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="9"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2008"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  How do you approach a business consulting project?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2008"
-              class="vb-element vb-element-deb40ed e-con-full e-flex e-con e-child"
-              data-id="deb40ed"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-7519c91 vb-widget vb-widget-text-editor"
-                data-id="7519c91"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    We begin by understanding the business, diagnosing key challenges, developing solutions, supporting
-                    implementation, and tracking outcomes.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2009" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="10"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2009"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  What are the key signs that a business needs consulting support?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2009"
-              class="vb-element vb-element-8373577 e-con-full e-flex e-con e-child"
-              data-id="8373577"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-12bc7bc vb-widget vb-widget-text-editor"
-                data-id="12bc7bc"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Stagnant growth, declining profitability, inefficient processes, unclear strategy, and scaling
-                    challenges may indicate a need for business consulting support.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-        </div>
-      </div>
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </summary>
+
+          <div class="border-t border-gray-100 px-5 pb-5 pt-4 sm:px-7 sm:pb-6">
+            <p class="pl-8 font-sans text-sm leading-relaxed text-vb-text sm:text-base">
+              {faq.answer}
+            </p>
+          </div>
+        </details>
+      ))}
     </div>
+
   </div>
-</div>
+</section>

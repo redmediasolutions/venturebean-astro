@@ -1,0 +1,122 @@
+---
+/**
+ * Coaching page → /coaching/
+ * Each section lives in src/components/coaching/.
+ */
+
+import Layout from "../../layouts/Layout.astro";
+
+import FounderHero from "../../components/coaching/FounderHero.astro";
+import LeadCoach from "../../components/coaching/LeadCoach.astro";
+import ClientsInclude from "../../components/coaching/ClientsInclude.astro";
+import CoachingVideos from "../../components/coaching/CoachingVideos.astro";
+import CoachingExpertise from "../../components/coaching/CoachingExpertise.astro";
+import CustomisedNote from "../../components/coaching/CustomisedNote.astro";
+import WhoWeHelp from "../../components/coaching/WhoWeHelp.astro";
+import CoachingServices from "../../components/coaching/CoachingServices.astro";
+
+import ExecutiveCoaching from "../../components/coaching/programs/ExecutiveCoaching.astro";
+import LeadershipCoaching from "../../components/coaching/programs/LeadershipCoaching.astro";
+import BusinessCoaching from "../../components/coaching/programs/BusinessCoaching.astro";
+import SalesCoaching from "../../components/coaching/programs/SalesCoaching.astro";
+import CareerCoaching from "../../components/coaching/programs/CareerCoaching.astro";
+
+import TeamProgramsNote from "../../components/coaching/TeamProgramsNote.astro";
+import MethodologyAlternate from "../../components/coaching/MethodologyAlternate.astro";
+import Methodology from "../../components/coaching/Methodology.astro";
+import ImpactCycle from "../../components/coaching/ImpactCycle.astro";
+import EthicsAndStandards from "../../components/coaching/EthicsAndStandards.astro";
+import Faqs from "../../components/global/Faqs.astro";
+import GlobalHero from "../../components/global/global-hero.astro";
+
+const faqs = [
+  {
+    question: "What is executive coaching, and who is it for?",
+    answer:
+      "Executive coaching helps CXOs, senior leaders, executives, founders, and business owners improve leadership skills, decision-making, and professional performance.",
+  },
+  {
+    question: "How does leadership coaching improve leadership effectiveness?",
+    answer:
+      "Leadership coaching helps leaders strengthen communication, decision-making, self-awareness, and team management to lead more effectively.",
+  },
+  {
+    question:
+      "What is the difference between executive coaching, leadership coaching, and business coaching?",
+    answer:
+      "Executive coaching focuses on individual leadership performance, leadership coaching develops leadership capabilities, while business coaching helps owners and founders overcome business challenges and drive growth.",
+  },
+  {
+    question:
+      "How do leadership development programs improve organizational performance?",
+    answer:
+      "Leadership development programs build stronger leaders, improve team performance, enhance decision-making, and align leadership capabilities with organisational goals.",
+  },
+  {
+    question:
+      "How can coaching help founders and business owners scale their businesses?",
+    answer:
+      "Business coaching helps founders and business owners gain strategic clarity, improve decision-making, strengthen leadership, and build scalable processes for growth.",
+  },
+  {
+    question: "What results can I expect from executive coaching?",
+    answer:
+      "Executive coaching can help improve leadership effectiveness, decision-making, communication, confidence, self-awareness, and stakeholder management.",
+  },
+  {
+    question: "How do you measure the success of a coaching engagement?",
+    answer:
+      "Success is measured through defined goals, behavioural improvements, leadership effectiveness, stakeholder feedback, and progress against agreed development objectives.",
+  },
+  {
+    question: "What makes VentureBean's coaching approach different?",
+    answer:
+      "VentureBean combines personalised executive and leadership coaching with practical business insights, connecting individual development with organisational priorities and measurable outcomes.",
+  },
+  {
+    question: "How long does an executive coaching engagement usually last?",
+    answer:
+      "The duration depends on the individual’s goals and development needs, ranging from focused short-term engagements to longer-term leadership development programs.",
+  },
+  {
+    question: "How do I get started with VentureBean Coaching?",
+    answer:
+      "Start with a conversation to discuss your leadership or business goals and identify the right executive coaching, leadership coaching, or business coaching approach for your needs.",
+  },
+];
+---
+
+<Layout page="coaching">
+  <main>
+
+    <GlobalHero
+      title="Executive & Leadership Coaching"
+      subtitle="VentureBean"
+      description="Empowering Business & Leadership Growth."
+      image="https://assets.redmediasolutions.in/venturebean/media/2026/12/1796212734326-mathew-isac-venturebean1.webp"
+      imageAlt="VentureBean founder"
+      buttonText="Book a Discovery Call"
+      buttonHref="/coaching/#call"
+    />
+
+    <LeadCoach />
+    <ClientsInclude />
+    <CoachingVideos />
+    <CoachingExpertise />
+    <CustomisedNote />
+    <WhoWeHelp />
+    <CoachingServices />
+
+    <TeamProgramsNote />
+
+    <MethodologyAlternate />
+    <Methodology />
+    <ImpactCycle />
+    <EthicsAndStandards />
+   <Faqs
+  eyebrow="Coaching FAQs"
+  title="Frequently Asked Questions"
+  faqs={faqs}
+/>
+  </main>
+</Layout>

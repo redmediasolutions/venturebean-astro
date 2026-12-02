@@ -1,102 +1,93 @@
+
 ---
 /**
  * Consulting page: consulting videos section.
- * Hidden on every screen size (kept as it was on the WordPress page).
+ * Preserves original hidden behaviour.
  */
+
+const videos = [
+  {
+    title: "Consulting",
+    src: "/assets/uploads/2024/06/Consulting-Services.mp4",
+    poster: "/assets/uploads/2024/06/Consulting-Services.png",
+  },
+  {
+    title: "Consulting Examples",
+    src: "/assets/uploads/2024/06/Consulting-Examples.mp4",
+    poster: "/assets/uploads/2024/06/Consulting-Examples.png",
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-4408215 vb-hidden-desktop vb-hidden-tablet vb-hidden-mobile e-flex e-con-boxed e-con e-parent"
-  data-id="4408215"
-  data-element_type="container"
-  data-e-type="container"
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-2440a1e e-con-full e-flex e-con e-child"
-      data-id="2440a1e"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-edc4311 vb-widget vb-widget-video"
-        data-id="edc4311"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-settings={'{"video_type":"hosted","controls":"yes"}'}
-        data-widget_type="video.default"
-      >
-        <div class="vb-widget-container">
-          <div class="e-hosted-video vb-wrapper vb-open-inline">
-            <video
-              class="vb-video"
-              src="/assets/uploads/2024/06/Consulting-Services.mp4"
-              controls=""
-              preload="metadata"
-              controlslist="nodownload"
-              poster="/assets/uploads/2024/06/Consulting-Services.png"></video>
-          </div>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-8978638 vb-icon-list--layout-traditional vb-list-item-link-full_width vb-widget vb-widget-icon-list"
-        data-id="8978638"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="icon-list.default"
-      >
-        <div class="vb-widget-container">
-          <ul class="vb-icon-list-items">
-            <li class="vb-icon-list-item">
-              <span class="vb-icon-list-icon"> <i aria-hidden="true" class="fas fa-video"></i> </span>
-              <span class="vb-icon-list-text">Consulting</span>
-            </li>
-          </ul>
-        </div>
-      </div>
+<section class="hidden w-full bg-gray-50 px-5 py-10 sm:px-8 sm:py-14">
+  <div class="mx-auto w-full max-w-[1400px]">
+
+    <div class="mb-7 text-center">
+      <span class="font-sans text-xs font-bold uppercase tracking-[0.18em] text-vb-blue">
+        Explore our work
+      </span>
+
+      <h2 class="mt-2 font-heading text-3xl font-bold text-vb-navy sm:text-4xl">
+        Consulting in Action
+      </h2>
     </div>
-    <div
-      class="vb-element vb-element-e22b210 e-con-full e-flex e-con e-child"
-      data-id="e22b210"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-9239865 vb-widget vb-widget-video"
-        data-id="9239865"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-settings={'{"video_type":"hosted","controls":"yes"}'}
-        data-widget_type="video.default"
-      >
-        <div class="vb-widget-container">
-          <div class="e-hosted-video vb-wrapper vb-open-inline">
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+      {videos.map((video, index) => (
+        <article class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+          <div class="aspect-video w-full bg-black">
             <video
-              class="vb-video"
-              src="/assets/uploads/2024/06/Consulting-Examples.mp4"
-              controls=""
+              class="h-full w-full object-contain"
+              src={video.src}
+              poster={video.poster}
+              controls
               preload="metadata"
               controlslist="nodownload"
-              poster="/assets/uploads/2024/06/Consulting-Examples.png"></video>
+              playsinline
+              aria-label={video.title}
+            >
+              Your browser does not support the video element.
+            </video>
           </div>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-034bbd7 vb-icon-list--layout-traditional vb-list-item-link-full_width vb-widget vb-widget-icon-list"
-        data-id="034bbd7"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="icon-list.default"
-      >
-        <div class="vb-widget-container">
-          <ul class="vb-icon-list-items">
-            <li class="vb-icon-list-item">
-              <span class="vb-icon-list-icon"> <i aria-hidden="true" class="fas fa-video"></i> </span>
-              <span class="vb-icon-list-text">Consulting Examples</span>
-            </li>
-          </ul>
-        </div>
-      </div>
+
+          <div class="flex items-center gap-3 px-4 py-4 sm:px-5">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-vb-blue-soft text-vb-blue">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                class="size-5"
+                aria-hidden="true"
+              >
+                <path
+                  d="m9 6 10 6-10 6V6Z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <rect
+                  x="3"
+                  y="3"
+                  width="18"
+                  height="18"
+                  rx="4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </span>
+
+            <div>
+              <h3 class="font-heading text-lg font-bold text-vb-navy">
+                {video.title}
+              </h3>
+              <p class="font-sans text-xs text-vb-text">
+                Consulting video
+              </p>
+            </div>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
-</div>
+</section>

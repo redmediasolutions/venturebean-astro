@@ -1,8 +1,11 @@
 ---
 /**
- * Heading, intro and a grid of cards with a checklist (same design as
- * "How We Help" on the Consulting page).
+ * Reusable service cards section.
+ * Astro + Tailwind CSS v4
  */
+
+import VBButton from "../global/VBButton.astro";
+
 export interface ServiceCard {
   title: string;
   /** Card text (HTML). */
@@ -10,154 +13,140 @@ export interface ServiceCard {
   /** Small heading above the checklist, e.g. "Focus areas". */
   label?: string;
   items?: string[];
-  link?: { href: string; text: string; external?: boolean };
+  link?: {
+    href: string;
+    text: string;
+    external?: boolean;
+  };
 }
+
 interface Props {
   title: string;
   intro?: string;
   cards: ServiceCard[];
   /** Optional button under the cards. */
-  button?: { text: string; href: string };
+  button?: {
+    text: string;
+    href: string;
+  };
 }
+
 const { title, intro, cards, button } = Astro.props;
 ---
 
-<div
-  class="vb-element vb-element-b302700 e-flex e-con-boxed e-con e-parent"
-  data-id="b302700"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-02d74ab e-con-full e-flex e-con e-child"
-      data-id="02d74ab"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-8371361 vb-widget vb-widget-heading"
-        data-id="8371361"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="heading.default"
-      >
-        <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">{title}</h2></div>
-      </div>
+<section class="w-full bg-white py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-vb px-5 sm:px-8 lg:px-10">
+
+    <!-- Section heading -->
+    <div class="mb-10 max-w-3xl sm:mb-14">
+      <h2 class="font-heading text-3xl font-bold leading-tight tracking-tight text-vb-navy sm:text-4xl lg:text-5xl">
+        {title}
+      </h2>
+
       {intro && (
-<div
-        class="vb-element vb-element-42e16a4 vb-widget vb-widget-text-editor"
-        data-id="42e16a4"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="text-editor.default"
-      >
-        <div class="vb-widget-container"><Fragment set:html={intro} /></div>
-      </div>
-)}
+        <div
+          class="mt-5 font-sans text-base leading-[1.85] text-vb-text [&_p]:mb-3 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-vb-navy"
+          set:html={intro}
+        />
+      )}
     </div>
-    <div
-      class="vb-element vb-element-302dbbd e-con-full e-grid e-con e-child"
-      data-id="302dbbd"
-      data-element_type="container"
-      data-e-type="container"
-    >
+
+    <!-- Service cards -->
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
       {cards.map((card) => (
-<div
-        class="vb-element vb-element-8b21586 e-con-full e-flex e-con e-child"
-        data-id="8b21586"
-        data-element_type="container"
-        data-e-type="container"
-        data-settings={'{"background_background":"gradient"}'}
-      >
-        <div
-          class="vb-element vb-element-525de68 e-con-full e-flex e-con e-child"
-          data-id="525de68"
-          data-element_type="container"
-          data-e-type="container"
-        >
+        <article class="flex h-full flex-col overflow-hidden rounded-vb-lg border border-slate-200 bg-gradient-to-br from-white via-white to-vb-blue-soft/60 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-vb-blue/30 hover:shadow-vb-card sm:p-7">
+
+          <!-- Card heading -->
+          <div class="mb-5 border-l-[3px] border-vb-blue pl-4">
+            <h3 class="!font-heading !text-xl !font-bold leading-snug text-vb-navy sm:text-2xl">
+              {card.title}
+            </h3>
+          </div>
+
+          <!-- Card description -->
           <div
-            class="vb-element vb-element-308682a vb-widget vb-widget-heading"
-            data-id="308682a"
-            data-element_type="widget"
-            data-e-type="widget"
-            data-widget_type="heading.default"
-          >
-            <div class="vb-widget-container">
-              <h2 class="vb-heading-title vb-size-default">{card.title}</h2>
+            class="font-sans text-sm leading-[1.85] text-vb-text [&_p]:mb-3 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-vb-navy"
+            set:html={card.text}
+          />
+
+          <!-- Optional link -->
+          {card.link && (
+            <p class="mt-4">
+              <a
+                href={card.link.href}
+                target={card.link.external ? "_blank" : undefined}
+                rel={card.link.external ? "noopener noreferrer" : undefined}
+                class="inline-flex items-center gap-2 font-sans text-sm font-semibold text-vb-blue transition-colors hover:text-vb-navy"
+              >
+                {card.link.text}
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  class="h-4 w-4 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12h14m-6-6 6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </p>
+          )}
+
+          <!-- Optional checklist -->
+          {card.items?.length ? (
+            <div class="mt-7 border-t border-slate-200/80 pt-5">
+
+              <h4 class="mb-4 !font-heading !text-sm !font-bold uppercase tracking-wider text-vb-navy">
+                {card.label ?? "Focus areas"}
+              </h4>
+
+              <ul class="space-y-3">
+                {card.items.map((item) => (
+                  <li class="flex items-start gap-3 font-sans text-sm leading-relaxed text-vb-text">
+                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vb-blue-soft text-vb-blue">
+                      <svg
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        class="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="m4 10 4 4 8-8"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
             </div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-bfd7d54 vb-widget vb-widget-text-editor"
-          data-id="bfd7d54"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="text-editor.default"
-        >
-          <div class="vb-widget-container"><Fragment set:html={card.text} />{card.link && <p class="vb-sp-card-link"><a href={card.link.href} {...(card.link.external ? { target: "_blank", rel: "noopener" } : {})}>{card.link.text} →</a></p>}</div>
-        </div>
-        {card.items?.length ? (
-<>
-<div
-          class="vb-element vb-element-2571760 vb-widget vb-widget-text-editor"
-          data-id="2571760"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="text-editor.default"
-        >
-          <div class="vb-widget-container">{card.label ?? "Focus areas"}</div>
-        </div>
-        <div
-          class="vb-element vb-element-06178c0 vb-icon-list--layout-traditional vb-list-item-link-full_width vb-widget vb-widget-icon-list"
-          data-id="06178c0"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="icon-list.default"
-        >
-          <div class="vb-widget-container">
-            <ul class="vb-icon-list-items">
-              {card.items.map((item) => (
-<li class="vb-icon-list-item">
-                <span class="vb-icon-list-icon"> <i aria-hidden="true" class="far fa-check-circle"></i> </span>
-                <span class="vb-icon-list-text">{item}</span>
-              </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-</>
-) : null}
-      </div>
+          ) : null}
+
+        </article>
       ))}
     </div>
+
+    <!-- Optional CTA -->
     {button && (
-<div
-      class="vb-element vb-element-e7e3050 e-con-full e-flex e-con e-child"
-      data-id="e7e3050"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-2729c08 vb-align-center vb-widget vb-widget-button"
-        data-id="2729c08"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="button.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-button-wrapper">
-            <a class="vb-button vb-button-link vb-size-sm" href={button?.href}>
-              <span class="vb-button-content-wrapper">
-                <span class="vb-button-icon"> <i aria-hidden="true" class="teenyicon ti-phonecall"></i> </span>
-                <span class="vb-button-text">{button?.text}</span>
-              </span>
-            </a>
-          </div>
-        </div>
+      <div class="mt-12 flex justify-center sm:mt-14">
+        <VBButton
+          href={button.href}
+          label={button.text}
+          size="lg"
+          arrow={true}
+        />
       </div>
-    </div>
-)}
+    )}
+
   </div>
-</div>
+</section>

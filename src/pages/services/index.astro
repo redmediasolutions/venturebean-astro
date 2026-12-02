@@ -4,11 +4,12 @@
  * Content: "Our Services_Landing Page_V1_16thOct26" (client's Drive).
  * Built from the Consulting page's sections (src/components/service-pages/).
  */
-import Layout from '../layouts/Layout.astro';
-import ServiceHero from '../components/service-pages/ServiceHero.astro';
-import ServiceText from '../components/service-pages/ServiceText.astro';
-import ServiceAudience from '../components/service-pages/ServiceAudience.astro';
-import ServiceCta from '../components/service-pages/ServiceCta.astro';
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/service-pages/ServiceHero.astro';
+import ServiceText from '../../components/service-pages/ServiceText.astro';
+import ServiceAudience from '../../components/service-pages/ServiceAudience.astro';
+import ServiceCta from '../../components/service-pages/ServiceCta.astro';
+import GlobalHero from '../../components/global/global-hero.astro';
 
 const U = '/assets/uploads';
 ---
@@ -18,13 +19,15 @@ const U = '/assets/uploads';
   title="Business Consulting, Coaching & Organisational Development Services | VentureBean"
   description="VentureBean brings together business consulting, coaching, organisational development and assessment to improve performance, develop leaders and build organisations for growth."
   canonical="https://venturebean.com/services/"
-  image={`https://redmediaassets.s3.ap-south-1.amazonaws.com/venturebean/media/2026/11/1794440806342-vb-services.jpeg`}
+  image={`https://assets.redmediasolutions.in/venturebean/media/2026/11/1794440806342-vb-services.jpeg`}
 >
   <div data-vb-type="site-page" data-vb-id="19847" class="vb vb-19847 vb-service-page" data-vb-post-type="page">
-    <ServiceHero
+        <!-- HERO -->
+    <GlobalHero
       title="Business Consulting, Coaching and Organisational Development Services"
+      subtitle="VENTUREBEAN Solutions"
       description="Consulting, coaching, organisational development and assessment to improve performance, develop leaders and build organisations for growth."
-      image={`https://redmediaassets.s3.ap-south-1.amazonaws.com/venturebean/media/2026/11/1794440806342-vb-services.jpeg`}
+      image="https://assets.redmediasolutions.in/venturebean/media/2026/12/1796199304346-services-venturebean.webp"
       imageAlt="Business leaders | VentureBean"
       buttonText="Book a Discovery Call"
     />

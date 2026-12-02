@@ -4,14 +4,15 @@
  * Content: "Assessment Page_V1_16thOct26" (client's Drive).
  * Built from the Consulting page's sections (src/components/service-pages/).
  */
-import Layout from '../layouts/Layout.astro';
-import ServiceText from '../components/service-pages/ServiceText.astro';
-import ServiceCards from '../components/service-pages/ServiceCards.astro';
-import ServiceSteps from '../components/service-pages/ServiceSteps.astro';
-import ServiceTiles from '../components/service-pages/ServiceTiles.astro';
-import ServiceCta from '../components/service-pages/ServiceCta.astro';
-import ServiceFaqs from '../components/service-pages/ServiceFaqs.astro';
-import GlobalHero from '../components/global/global-hero.astro';
+import Layout from '../../layouts/Layout.astro';
+import ServiceText from '../../components/service-pages/ServiceText.astro';
+import ServiceCards from '../../components/service-pages/ServiceCards.astro';
+import ServiceSteps from '../../components/service-pages/ServiceSteps.astro';
+import ServiceTiles from '../../components/service-pages/ServiceTiles.astro';
+import ServiceCta from '../../components/service-pages/ServiceCta.astro';
+import ServiceFaqs from '../../components/service-pages/ServiceFaqs.astro';
+import GlobalHero from '../../components/global/global-hero.astro';
+import Faqs from '../../components/global/Faqs.astro';
 
 const U = '/assets/uploads';
 
@@ -51,7 +52,7 @@ const faqs = [
     <GlobalHero
     title="Leadership Assessment for Individuals, Teams and Organisations"
     description="Understand Capabilities. Identify Gaps. Develop Leaders."
-    image="https://redmediaassets.s3.ap-south-1.amazonaws.com/venturebean/media/2026/11/1794444386756-vb-assessment.jpeg"
+    image="https://assets.redmediasolutions.in/venturebean/media/2026/11/1794444386756-vb-assessment.jpeg"
  />
  
     <ServiceText
@@ -198,6 +199,10 @@ const faqs = [
       buttonHref="/contact-us/"
     />
 
-    <ServiceFaqs faqs={faqs} />
+      <Faqs
+  eyebrow="Coaching FAQs"
+  title="Frequently Asked Questions"
+  faqs={faqs}
+/>
   </div>
 </Layout>

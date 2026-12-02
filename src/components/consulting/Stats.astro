@@ -1,90 +1,39 @@
+
 ---
 /**
  * Consulting page: stats section.
  */
+
+const stats = [
+  {
+    value: "14+",
+    label: "Years of Consulting",
+  },
+  {
+    value: "300+",
+    label: "Global Clients",
+  },
+  {
+    value: "6+",
+    label: "Global Markets",
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-8c6c180 e-grid e-con-boxed e-con e-child"
-  data-id="8c6c180"
-  data-element_type="container"
-  data-e-type="container"
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-42c8cc9 vb-invisible vb-widget vb-widget-counter"
-      data-id="42c8cc9"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-settings={'{"_animation":"slideInUp"}'}
-      data-widget_type="counter.default"
-    >
-      <div class="vb-widget-container">
-        <div class="vb-counter">
-          <div class="vb-counter-title">Years of Consulting</div>
-          <div class="vb-counter-number-wrapper">
-            <span class="vb-counter-number-prefix"></span>
-            <span
-              class="vb-counter-number"
-              data-duration="2000"
-              data-to-value="14"
-              data-from-value="0"
-              data-delimiter=",">0</span
-            >
-            <span class="vb-counter-number-suffix">+</span>
-          </div>
-        </div>
+<section class="w-full bg-vb-navy px-5 py-9 sm:px-8 sm:py-11">
+  <div class="mx-auto grid w-full max-w-[1400px] grid-cols-1 divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+
+    {stats.map((stat) => (
+      <div class="flex flex-col items-center justify-center px-5 py-5 text-center sm:py-2">
+        <span class="font-heading text-4xl font-bold leading-none text-white sm:text-5xl lg:text-6xl">
+          {stat.value}
+        </span>
+
+        <span class="mt-3 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white/75 sm:text-sm">
+          {stat.label}
+        </span>
       </div>
-    </div>
-    <div
-      class="vb-element vb-element-9205243 vb-invisible vb-widget vb-widget-counter"
-      data-id="9205243"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-settings={'{"_animation":"slideInUp"}'}
-      data-widget_type="counter.default"
-    >
-      <div class="vb-widget-container">
-        <div class="vb-counter">
-          <div class="vb-counter-title">Global Clients</div>
-          <div class="vb-counter-number-wrapper">
-            <span class="vb-counter-number-prefix"></span>
-            <span
-              class="vb-counter-number"
-              data-duration="2000"
-              data-to-value="300"
-              data-from-value="0"
-              data-delimiter=",">0</span
-            >
-            <span class="vb-counter-number-suffix">+</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div
-      class="vb-element vb-element-65fed85 vb-invisible vb-widget vb-widget-counter"
-      data-id="65fed85"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-settings={'{"_animation":"slideInUp"}'}
-      data-widget_type="counter.default"
-    >
-      <div class="vb-widget-container">
-        <div class="vb-counter">
-          <div class="vb-counter-title">Global Markets</div>
-          <div class="vb-counter-number-wrapper">
-            <span class="vb-counter-number-prefix"></span>
-            <span
-              class="vb-counter-number"
-              data-duration="2000"
-              data-to-value="6"
-              data-from-value="0"
-              data-delimiter=",">0</span
-            >
-            <span class="vb-counter-number-suffix">+</span>
-          </div>
-        </div>
-      </div>
-    </div>
+    ))}
+
   </div>
-</div>
+</section>

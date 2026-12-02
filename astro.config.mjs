@@ -28,6 +28,11 @@ export default defineConfig({
     '/consulting-case-studies/': '/case-studies/consulting/',
     '/reach-us/': '/contact-us/',
     '/contact/': '/contact-us/',
+    '/business-consulting/': '/services/consulting/',
+    '/coaching/': '/services/coaching/',
+    '/organisational-development/': '/services/organisational-development/',
+    '/assessments/': '/services/assessments/',
+    '/venturebean-solutions-page/': '/solutions/',
   },
 
   build: {

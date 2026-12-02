@@ -1,135 +1,112 @@
+
 ---
 /**
- * Coaching page: “Experiential Learning Games” section.
+ * Coaching page – Experiential Learning Games
+ * Astro + Tailwind CSS v4
+ * Protected against legacy global CSS overrides.
  */
+
+const games = [
+  {
+    title: "CRISIS",
+    href: "/crisis/",
+    image: "/assets/uploads/2024/07/crisis.png",
+    alt: "",
+  },
+  {
+    title: "Angels18",
+    href: "/angels-18/",
+    image: "/assets/uploads/2024/07/angles18.png",
+    alt: "Aerial View of Mountainous Terrain with Map Overlay |venturebean",
+  },
+  {
+    title: "36 Hours",
+    href: "/36-hours/",
+    image: "/assets/uploads/2024/07/36-hours.png",
+    alt: "Creative Time Management Concept Art,36 hours |venturebean",
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-a0f25e9 e-flex e-con-boxed e-con e-parent"
-  data-id="a0f25e9"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-c1742de e-con-full e-flex e-con e-child"
-      data-id="c1742de"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-543727d vb-widget vb-widget-heading"
-        data-id="543727d"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="heading.default"
-      >
-        <div class="vb-widget-container">
-          <h2 class="vb-heading-title vb-size-default">Experiential <br />Learning Games</h2>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-f213ebc vb-widget vb-widget-text-editor"
-        data-id="f213ebc"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="text-editor.default"
-      >
-        <div class="vb-widget-container">
-          <p>
-            Our experiential learning sessions use an immersive, high-energy simulation that brings out the natural
-            leadership styles, decision-making patterns, and team dynamics. Each session is followed by a facilitated
-            debrief that connects these real-time behaviours to workplace realities – turning insights into actionable
-            growth.
-          </p>
-        </div>
-      </div>
+<section class="isolate !relative !w-full !overflow-hidden !bg-vb-light !py-16 sm:!py-20 lg:!py-24">
+  <div class="!relative !mx-auto !w-full !max-w-vb !px-5 sm:!px-8 lg:!px-10">
+
+    <!-- Section heading and introduction -->
+    <div class="!mx-auto !mb-12 !max-w-4xl !text-center sm:!mb-14">
+
+      <span class="!mb-4 !inline-flex !items-center !gap-3 !font-sans !text-xs !font-bold !uppercase !tracking-[0.2em] !text-vb-blue">
+        <span class="!block !h-[2px] !w-9 !bg-vb-blue"></span>
+        Experiential Learning
+        <span class="!block !h-[2px] !w-9 !bg-vb-blue"></span>
+      </span>
+
+      <h2 class="!m-0 !font-heading !text-3xl !font-bold !leading-tight !tracking-tight !text-vb-navy sm:!text-4xl lg:!text-5xl">
+        Experiential Learning Games
+      </h2>
+
+      <p class="!mx-auto !mt-5 !mb-0 !max-w-4xl !font-sans !text-base !font-normal !leading-[1.9] !text-vb-text sm:!text-lg">
+        Our experiential learning sessions use an immersive, high-energy simulation that brings out the natural
+        leadership styles, decision-making patterns, and team dynamics. Each session is followed by a facilitated
+        debrief that connects these real-time behaviours to workplace realities – turning insights into actionable
+        growth.
+      </p>
+
     </div>
-    <div
-      class="vb-element vb-element-7c56aac e-con-full e-grid e-con e-child"
-      data-id="7c56aac"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-39a0234 vb-position-top vb-widget vb-widget-image-box"
-        data-id="39a0234"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a href="/crisis/" tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="350"
-                  height="150"
-                  src="/assets/uploads/2024/07/crisis.png"
-                  class="attachment-full size-full site-image-17754"
-                  alt=""
-                /></a>
-            </figure><div class="vb-image-box-content">
-              <h3 class="vb-image-box-title"><a href="/crisis/">CRISIS</a></h3>
-            </div>
+
+    <!-- Learning game cards -->
+    <div class="!grid !grid-cols-1 !gap-6 sm:!grid-cols-2 lg:!grid-cols-3 lg:!gap-8">
+
+      {games.map((game) => (
+        <a
+          href={game.href}
+          aria-label={`Explore ${game.title}`}
+          class="group !relative !block !overflow-hidden !rounded-vb-lg !border-0 !bg-white !p-0 !text-left !no-underline !shadow-sm !transition-all !duration-300 hover:!-translate-y-2 hover:!shadow-vb-card"
+        >
+          <!-- Image container -->
+          <div class="!relative !block !aspect-[7/5] !w-full !overflow-hidden !bg-vb-navy">
+
+            <img
+              src={game.image}
+              alt={game.alt}
+              loading="lazy"
+              decoding="async"
+              width="700"
+              height="500"
+              class="!absolute !inset-0 !m-0 !block !h-full !w-full !max-w-none !border-0 !object-cover !p-0 !transition-transform !duration-700 group-hover:!scale-105"
+            />
+
           </div>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-454f247 vb-position-top vb-widget vb-widget-image-box"
-        data-id="454f247"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a href="/angels-18/" tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="350"
-                  height="150"
-                  src="/assets/uploads/2024/07/angles18.png"
-                  class="attachment-full size-full site-image-17759"
-                  alt="Aerial View of Mountainous Terrain with Map Overlay |venturebean"
-                /></a>
-            </figure><div class="vb-image-box-content">
-              <h3 class="vb-image-box-title"><a href="/angels-18/">Angels18</a></h3>
-            </div>
+
+          <!-- Card footer -->
+          <div class="!flex !min-h-[76px] !items-center !justify-between !gap-4 !border-0 !bg-white !px-6 !py-4 sm:!px-7">
+
+            <h3 class="!m-0 !p-0 !font-heading !text-xl !font-bold !leading-tight !text-vb-navy sm:!text-2xl">
+              {game.title}
+            </h3>
+
+            <span class="!flex !size-10 !shrink-0 !items-center !justify-center !rounded-full !border-0 !bg-vb-blue-soft !p-0 !text-vb-blue !transition-all !duration-300 group-hover:!bg-vb-blue group-hover:!text-white">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                class="!block !size-5 !transition-transform !duration-300 group-hover:!translate-x-1"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12h14m-6-6 6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+            </span>
+
           </div>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-f1c90f3 vb-position-top vb-widget vb-widget-image-box"
-        data-id="f1c90f3"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a href="/36-hours/" tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="350"
-                  height="150"
-                  src="/assets/uploads/2024/07/36-hours.png"
-                  class="attachment-full size-full site-image-17758"
-                  alt="Creative Time Management Concept Art,36 hours |venturebean"
-                /></a>
-            </figure><div class="vb-image-box-content">
-              <h3 class="vb-image-box-title"><a href="/36-hours/">36 Hours</a></h3>
-            </div>
-          </div>
-        </div>
-      </div>
+        </a>
+      ))}
+
     </div>
   </div>
-</div>
+</section>

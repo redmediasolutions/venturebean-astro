@@ -1,304 +1,204 @@
+
 ---
 /**
- * Coaching page: “Our Lead Coach: Mathew Isac” section.
+ * Coaching page – Our Lead Coach: Mathew Isac
+ * Astro + Tailwind CSS v4
  */
+
+import VBButton from "../global/VBButton.astro";
+
+const stats = [
+  { value: "6+", label: "Years of Coaching" },
+  { value: "3,000+", label: "Coaching Hours" },
+  { value: "Global", label: "Clients" },
+];
+
+const credentials = [
+  "ICF-PCC Credentialed Coach",
+  "Certified Practitioner",
+  "Certified Super Coach in Competency-Based Interviewing Skills",
+  "Trained on Capstone Business Leadership",
+];
+
+const practitionerAreas = [
+  "Motivations Factor",
+  "M-Code (deployed by NASA)",
+  "GiANT",
+];
+
+const gallery = [
+  {
+    src: "/assets/uploads/2026/07/WhatsApp-Image-2026-07-28-at-3.35.49-PM.jpeg",
+    alt: "Mathew Isac coaching and leadership",
+  },
+  {
+    src: "/assets/uploads/2026/07/Screenshot-2026-07-28-154825.png",
+    alt: "Mathew Isac professional profile",
+  },
+  {
+    src: "/assets/uploads/2026/07/WhatsApp-Image-2026-07-28-at-3.35.49-PM-1.jpeg",
+    alt: "Mathew Isac coaching experience",
+  },
+  {
+    src: "/assets/uploads/2025/08/ICF-Credentials-and-Standards-scaled.jpg",
+    alt: "ICF Credentials and Standards",
+  },
+  {
+    src: "/assets/uploads/2025/07/Black-Belt-Certificate-e1755093647826.webp",
+    alt: "Mathew Isac – Black Belt in Business Process Improvement",
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-86e1f98 e-flex e-con-boxed e-con e-parent"
-  data-id="86e1f98"
-  data-element_type="container"
-  data-e-type="container"
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-70eb2ed e-con-full e-flex e-con e-child"
-      data-id="70eb2ed"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-d3630e5 e-con-full vb-hidden-mobile e-flex e-con e-child"
-        data-id="d3630e5"
-        data-element_type="container"
-        data-e-type="container"
-        data-settings={'{"background_background":"classic"}'}
-      >
-      </div>
-      <div
-        class="vb-element vb-element-6da5ad6 e-con-full e-flex e-con e-child"
-        data-id="6da5ad6"
-        data-element_type="container"
-        data-e-type="container"
-      >
-        <div
-          class="vb-element vb-element-74adde6 vb-widget vb-widget-heading"
-          data-id="74adde6"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="heading.default"
-        >
-          <div class="vb-widget-container">
-            <h2 class="vb-heading-title vb-size-default">Our Lead Coach: Mathew Isac</h2>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-aa11869 vb-widget vb-widget-text-editor"
-          data-id="aa11869"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="text-editor.default"
-        >
-          <div class="vb-widget-container">
-            <p class="p1">Growth-Centered Coaching Through Leadership, Transition, Complexity, Change</p>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-772f622 e-con-full vb-hidden-desktop vb-hidden-tablet e-flex e-con e-child"
-          data-id="772f622"
-          data-element_type="container"
-          data-e-type="container"
-          data-settings={'{"background_background":"classic"}'}
-        >
-        </div>
-        <div
-          class="vb-element vb-element-3d6f17f e-con-full e-grid e-con e-child"
-          data-id="3d6f17f"
-          data-element_type="container"
-          data-e-type="container"
-        >
-          <div
-            class="vb-element vb-element-ba7d8da vb-invisible vb-widget vb-widget-counter"
-            data-id="ba7d8da"
-            data-element_type="widget"
-            data-e-type="widget"
-            data-settings={'{"_animation":"slideInUp"}'}
-            data-widget_type="counter.default"
-          >
-            <div class="vb-widget-container">
-              <div class="vb-counter">
-                <div class="vb-counter-title">Years of Coaching</div>
-                <div class="vb-counter-number-wrapper">
-                  <span class="vb-counter-number-prefix"></span>
-                  <span
-                    class="vb-counter-number"
-                    data-duration="2000"
-                    data-to-value="6"
-                    data-from-value="0"
-                    data-delimiter=",">0</span
-                  >
-                  <span class="vb-counter-number-suffix">+</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            class="vb-element vb-element-ec7d9f9 vb-invisible vb-widget vb-widget-counter"
-            data-id="ec7d9f9"
-            data-element_type="widget"
-            data-e-type="widget"
-            data-settings={'{"_animation":"slideInUp"}'}
-            data-widget_type="counter.default"
-          >
-            <div class="vb-widget-container">
-              <div class="vb-counter">
-                <div class="vb-counter-title">Coaching Hours</div>
-                <div class="vb-counter-number-wrapper">
-                  <span class="vb-counter-number-prefix"></span>
-                  <span
-                    class="vb-counter-number"
-                    data-duration="2000"
-                    data-to-value="3000"
-                    data-from-value="0"
-                    data-delimiter=",">0</span
-                  >
-                  <span class="vb-counter-number-suffix">+</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            class="vb-element vb-element-6e8132d e-con-full e-flex e-con e-child"
-            data-id="6e8132d"
-            data-element_type="container"
-            data-e-type="container"
-          >
-            <div
-              class="vb-element vb-element-e39191d vb-widget vb-widget-heading"
-              data-id="e39191d"
-              data-element_type="widget"
-              data-e-type="widget"
-              data-widget_type="heading.default"
-            >
-              <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">Global Clients</h2></div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-747936f vb-widget vb-widget-text-editor"
-          data-id="747936f"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="text-editor.default"
-        >
-          <div class="vb-widget-container">
-            <p>
-              <span style="font-weight: 400;"
-                >Combination of managing business, 6-Sigma capability and coaching experience.&nbsp;</span>
-            </p><p>
-              <span style="font-weight: 400;"
-                >Alumnus of IIM-Ahmedabad, (batch of 1992), 33+ years of industry experience, P&amp;L Leadership.</span>
-            </p><p>
-              <span style="font-weight: 400;"
-                >Works with CXOs, founders, senior leaders, professionals, teams, covering large organisations and Small
-                &amp; Medium Businesses, across India and globally (US, EMEA, APAC).&nbsp;</span>
-            </p><p>
-              <strong>Mathew’s Coaching credentials as Credentialed Executive, Leadership and Business Coach:</strong>
-            </p><ul>
-              <li style="font-weight: 400;" aria-level="1">
-                <span style="font-weight: 400;">ICF-PCC Credentialed Coach&nbsp;</span>
-              </li><li style="font-weight: 400;" aria-level="1">
-                <span style="font-weight: 400;">Certified Practitioner&nbsp;</span><ul>
-                  <li style="font-weight: 400;" aria-level="2">
-                    <span style="font-weight: 400;">Motivations Factor&nbsp;</span>
-                  </li><li style="font-weight: 400;" aria-level="2">
-                    <span style="font-weight: 400;">M-Code (deployed by NASA)</span>
-                  </li><li style="font-weight: 400;" aria-level="2">
-                    <span style="font-weight: 400;"><span style="font-weight: 400;">GiANT</span></span>
-                  </li>
-                </ul>
-              </li><li style="font-weight: 400;" aria-level="1">
-                <span style="font-weight: 400;">Certified Super Coach in Competency-Based Interviewing Skills</span>
-              </li><li style="font-weight: 400;" aria-level="1">
-                <span style="font-weight: 400;">Trained on Capstone Business Leadership</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-de8f070 vb-widget vb-widget-gallery"
-          data-id="de8f070"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-settings={'{"gallery_layout":"masonry","columns":3,"gap":{"unit":"px","size":22,"sizes":[]},"lazyload":"yes","columns_tablet":2,"columns_mobile":1,"gap_tablet":{"unit":"px","size":10,"sizes":[]},"gap_mobile":{"unit":"px","size":10,"sizes":[]},"link_to":"file","overlay_background":"yes","content_hover_animation":"fade-in"}'}
-          data-widget_type="gallery.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-gallery__container">
-              <a
-                class="e-gallery-item vb-gallery-item vb-animated-content"
-                href="/assets/uploads/2026/07/WhatsApp-Image-2026-07-28-at-3.35.49-PM.jpeg"
-                data-vb-open-lightbox="yes"
-                data-vb-lightbox-slideshow="de8f070"
-                data-vb-lightbox-title="WhatsApp Image 2026-07-28 at 3.35.49 PM"
-                data-e-action-hash="#vb-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MjY1ODksInVybCI6Imh0dHBzOlwvXC92ZW50dXJlYmVhbi5jb21cL3dwLWNvbnRlbnRcL3VwbG9hZHNcLzIwMjZcLzA3XC9XaGF0c0FwcC1JbWFnZS0yMDI2LTA3LTI4LWF0LTMuMzUuNDktUE0uanBlZyIsInNsaWRlc2hvdyI6ImRlOGYwNzAifQ%3D%3D"
-              >
-                <div
-                  class="e-gallery-image vb-gallery-item__image"
-                  data-thumbnail="/assets/uploads/2026/07/WhatsApp-Image-2026-07-28-at-3.35.49-PM-232x300.jpeg"
-                  data-width="232"
-                  data-height="300"
-                  aria-label=""
-                  role="img"
-                >
-                </div>
-                <div class="vb-gallery-item__overlay"></div>
-              </a>
-              <a
-                class="e-gallery-item vb-gallery-item vb-animated-content"
-                href="/assets/uploads/2026/07/Screenshot-2026-07-28-154825.png"
-                data-vb-open-lightbox="yes"
-                data-vb-lightbox-slideshow="de8f070"
-                data-vb-lightbox-title="Screenshot 2026-07-28 154825"
-                data-e-action-hash="#vb-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MjY1OTAsInVybCI6Imh0dHBzOlwvXC92ZW50dXJlYmVhbi5jb21cL3dwLWNvbnRlbnRcL3VwbG9hZHNcLzIwMjZcLzA3XC9TY3JlZW5zaG90LTIwMjYtMDctMjgtMTU0ODI1LnBuZyIsInNsaWRlc2hvdyI6ImRlOGYwNzAifQ%3D%3D"
-              >
-                <div
-                  class="e-gallery-image vb-gallery-item__image"
-                  data-thumbnail="/assets/uploads/2026/07/Screenshot-2026-07-28-154825-400x282.png"
-                  data-width="400"
-                  data-height="282"
-                  aria-label=""
-                  role="img"
-                >
-                </div>
-                <div class="vb-gallery-item__overlay"></div>
-              </a>
-              <a
-                class="e-gallery-item vb-gallery-item vb-animated-content"
-                href="/assets/uploads/2026/07/WhatsApp-Image-2026-07-28-at-3.35.49-PM-1.jpeg"
-                data-vb-open-lightbox="yes"
-                data-vb-lightbox-slideshow="de8f070"
-                data-vb-lightbox-title="WhatsApp Image 2026-07-28 at 3.35.49 PM (1)"
-                data-e-action-hash="#vb-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MjY1ODgsInVybCI6Imh0dHBzOlwvXC92ZW50dXJlYmVhbi5jb21cL3dwLWNvbnRlbnRcL3VwbG9hZHNcLzIwMjZcLzA3XC9XaGF0c0FwcC1JbWFnZS0yMDI2LTA3LTI4LWF0LTMuMzUuNDktUE0tMS5qcGVnIiwic2xpZGVzaG93IjoiZGU4ZjA3MCJ9"
-              >
-                <div
-                  class="e-gallery-image vb-gallery-item__image"
-                  data-thumbnail="/assets/uploads/2026/07/WhatsApp-Image-2026-07-28-at-3.35.49-PM-1-388x300.jpeg"
-                  data-width="388"
-                  data-height="300"
-                  aria-label=""
-                  role="img"
-                >
-                </div>
-                <div class="vb-gallery-item__overlay"></div>
-              </a>
-              <a
-                class="e-gallery-item vb-gallery-item vb-animated-content"
-                href="/assets/uploads/2025/08/ICF-Credentials-and-Standards-scaled.jpg"
-                data-vb-open-lightbox="yes"
-                data-vb-lightbox-slideshow="de8f070"
-                data-vb-lightbox-title="ICF Credentials and Standards"
-                data-e-action-hash="#vb-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MjE5MTEsInVybCI6Imh0dHBzOlwvXC92ZW50dXJlYmVhbi5jb21cL3dwLWNvbnRlbnRcL3VwbG9hZHNcLzIwMjVcLzA4XC9JQ0YtQ3JlZGVudGlhbHMtYW5kLVN0YW5kYXJkcy1zY2FsZWQuanBnIiwic2xpZGVzaG93IjoiZGU4ZjA3MCJ9"
-              >
-                <div
-                  class="e-gallery-image vb-gallery-item__image"
-                  data-thumbnail="/assets/uploads/2025/08/ICF-Credentials-and-Standards-388x300.jpg"
-                  data-width="388"
-                  data-height="300"
-                  aria-label="Mathew Isac – Certified Leadership Coach (PCC, IIM-A) | VentureBean"
-                  role="img"
-                >
-                </div>
-                <div class="vb-gallery-item__overlay"></div>
-              </a>
-              <a
-                class="e-gallery-item vb-gallery-item vb-animated-content"
-                href="/assets/uploads/2025/07/Black-Belt-Certificate-e1755093647826.webp"
-                data-vb-open-lightbox="yes"
-                data-vb-lightbox-slideshow="de8f070"
-                data-vb-lightbox-title="Black Belt Certificate"
-                data-e-action-hash="#vb-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MjA4OTUsInVybCI6Imh0dHBzOlwvXC92ZW50dXJlYmVhbi5jb21cL3dwLWNvbnRlbnRcL3VwbG9hZHNcLzIwMjVcLzA3XC9CbGFjay1CZWx0LUNlcnRpZmljYXRlLWUxNzU1MDkzNjQ3ODI2LndlYnAiLCJzbGlkZXNob3ciOiJkZThmMDcwIn0%3D"
-              >
-                <div
-                  class="e-gallery-image vb-gallery-item__image"
-                  data-thumbnail="/assets/uploads/2025/07/Black-Belt-Certificate-e1755093647826-400x295.webp"
-                  data-width="400"
-                  data-height="295"
-                  aria-label="Mathew Isac – Black Belt in Business Process Improvement | VentureBean"
-                  role="img"
-                >
-                </div>
-                <div class="vb-gallery-item__overlay"></div>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+<section class="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-vb px-5 sm:px-8 lg:px-10">
+
+    <!-- Section heading -->
+    <div class="mb-12 max-w-3xl">
+      <span class="mb-4 inline-flex items-center gap-3 font-sans text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+        <span class="h-[2px] w-9 bg-vb-blue"></span>
+        Meet Our Coach
+      </span>
+
+      <h2 class="font-heading text-3xl font-bold leading-tight tracking-tight text-vb-navy sm:text-4xl lg:text-5xl">
+        Our Lead Coach: Mathew Isac
+      </h2>
+
+      <p class="mt-4 font-sans text-lg font-semibold leading-relaxed text-vb-blue sm:text-xl">
+        Growth-Centered Coaching Through Leadership, Transition, Complexity, Change
+      </p>
     </div>
-    <div
-      class="vb-element vb-element-f9f929d vb-align-left vb-widget vb-widget-button"
-      data-id="f9f929d"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="button.default"
-    >
-      <div class="vb-widget-container">
-        <div class="vb-button-wrapper">
-          <a class="vb-button vb-button-link vb-size-sm" href="/contact-us/">
-            <span class="vb-button-content-wrapper"> <span class="vb-button-text">Book a Discovery Call</span> </span>
-          </a>
-        </div>
-      </div>
-    </div>
+
+    <!-- Main profile -->
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+
+      <!-- Founder portrait -->
+<div class="group relative min-h-[380px] overflow-hidden rounded-vb-lg bg-vb-navy sm:min-h-[480px] lg:min-h-full">
+  <img
+    src="https://assets.redmediasolutions.in/venturebean/media/2026/12/1796202365179-mathew-isac-venturebean.webp"
+    alt="Mathew Isac – VentureBean Lead Coach"
+    loading="lazy"
+    class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+  />
+
+  <div class="absolute inset-0 bg-gradient-to-t from-vb-navy/85 via-transparent to-transparent"></div>
+
+  <div class="absolute bottom-0 left-0 right-0 p-7 sm:p-9">
+    <p class="font-heading text-2xl font-bold text-white sm:text-3xl">
+      Mathew Isac
+    </p>
+    <p class="mt-2 font-sans text-sm text-white/80">
+      Executive, Leadership & Business Coach
+    </p>
   </div>
 </div>
+
+      <!-- Profile information -->
+      <div class="flex flex-col justify-center">
+
+        <!-- Statistics -->
+        <div class="mb-9 grid grid-cols-3 gap-3 border-b border-vb-blue-soft pb-8 sm:gap-6">
+          {stats.map((stat) => (
+            <div>
+              <p class="font-heading text-2xl font-bold text-vb-blue sm:text-3xl lg:text-4xl">
+                {stat.value}
+              </p>
+              <p class="mt-2 font-sans text-xs font-medium leading-snug text-vb-text sm:text-sm">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <!-- Biography -->
+        <div class="space-y-5 font-sans text-[15px] leading-[1.85] text-vb-text sm:text-base">
+          <p>
+            Combination of managing business, 6-Sigma capability and coaching experience.
+          </p>
+
+          <p>
+            Alumnus of IIM-Ahmedabad, (batch of 1992), 33+ years of industry experience, P&L Leadership.
+          </p>
+
+          <p>
+            Works with CXOs, founders, senior leaders, professionals, teams, covering large organisations and Small & Medium Businesses, across India and globally (US, EMEA, APAC).
+          </p>
+        </div>
+
+        <!-- Credentials -->
+        <div class="mt-8">
+          <h3 class="font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+            Mathew’s Coaching Credentials
+          </h3>
+
+          <p class="mt-2 font-sans text-sm leading-relaxed text-vb-text">
+            Credentialed Executive, Leadership and Business Coach
+          </p>
+
+          <ul class="mt-5 space-y-3">
+            {credentials.map((credential, index) => (
+              <li class="flex items-start gap-3 font-sans text-sm leading-relaxed text-vb-text sm:text-base">
+                <span class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vb-blue-soft text-vb-blue">
+                  <svg viewBox="0 0 20 20" fill="none" class="h-3 w-3" aria-hidden="true">
+                    <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span>
+                  {credential}
+                  {index === 1 && (
+                    <ul class="mt-3 space-y-2 border-l-2 border-vb-blue-soft pl-4">
+                      {practitionerAreas.map((area) => (
+                        <li>{area}</li>
+                      ))}
+                    </ul>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-9">
+          <VBButton
+            href="/contact-us/"
+            label="Book a Discovery Call"
+            size="md"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Credentials and experience gallery -->
+    <div class="mt-16 border-t border-vb-blue-soft pt-12 sm:mt-20">
+      <h3 class="mb-7 font-heading text-2xl font-bold text-vb-navy sm:text-3xl">
+        Credentials & Experience
+      </h3>
+
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {gallery.map((item) => (
+          <a
+            href={item.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group relative block aspect-[4/3] overflow-hidden rounded-vb bg-vb-light"
+            aria-label={`View ${item.alt}`}
+          >
+            <img
+              src={item.src}
+              alt={item.alt}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 flex items-center justify-center bg-vb-navy/0 transition-colors duration-300 group-hover:bg-vb-navy/30">
+              <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7 text-white opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>

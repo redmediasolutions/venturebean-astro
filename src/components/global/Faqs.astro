@@ -1,0 +1,109 @@
+
+---
+/**
+ * Global reusable FAQ accordion.
+ * Astro + Tailwind CSS v4
+ *
+ * Supports both data formats:
+ * { question, answer }
+ * { q, a }
+ */
+
+interface FAQItem {
+  question?: string;
+  answer?: string;
+  q?: string;
+  a?: string;
+}
+
+interface Props {
+  title?: string;
+  eyebrow?: string;
+  faqs: FAQItem[];
+}
+
+const {
+  title = "Frequently Asked Questions",
+  eyebrow = "FAQs",
+  faqs,
+} = Astro.props;
+---
+
+<section class="!relative !w-full !bg-vb-light !px-5 !py-14 sm:!px-8 sm:!py-16 lg:!py-20">
+  <div class="!mx-auto !w-full !max-w-vb">
+
+    <!-- Section heading -->
+    <div class="!mx-auto !mb-9 !max-w-3xl !text-center sm:!mb-12">
+      <span class="!mb-2 !inline-block !font-sans !text-xs !font-bold !uppercase !tracking-[0.18em] !text-vb-blue">
+        {eyebrow}
+      </span>
+
+      <h2 class="!m-0 !font-heading !text-3xl !font-bold !leading-tight !text-vb-navy sm:!text-4xl lg:!text-5xl">
+        {title}
+      </h2>
+    </div>
+
+    <!-- FAQ accordion -->
+    <div class="!mx-auto !w-full !max-w-5xl !space-y-3">
+
+      {faqs.map((faq, index) => (
+        <details
+          class="group !w-full !overflow-hidden !rounded-xl !border !border-slate-200 !bg-white !shadow-sm !transition-all !duration-300 open:!border-vb-blue/30 open:!shadow-vb-card"
+          name="venturebean-faq"
+          open={index === 0}
+        >
+
+          <!-- Question and arrow -->
+          <summary class="!grid !w-full !cursor-pointer !list-none !grid-cols-[minmax(0,1fr)_36px] !items-center !gap-4 !px-5 !py-5 sm:!px-7 sm:!py-6 [&::-webkit-details-marker]:!hidden">
+
+            <!-- Question -->
+            <span class="!flex !min-w-0 !items-center !gap-4">
+
+              <span class="!hidden !shrink-0 !font-sans !text-xs !font-bold !tracking-wider !text-vb-blue/60 sm:!block">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <span class="!block !min-w-0 !font-heading !text-base !font-bold !leading-snug !text-vb-navy !transition-colors group-open:!text-vb-blue sm:!text-lg">
+                {faq.question ?? faq.q ?? ""}
+              </span>
+
+            </span>
+
+            <!-- Arrow: fixed right column -->
+            <span class="!flex !size-9 !shrink-0 !items-center !justify-center !justify-self-end !rounded-full !bg-vb-blue-soft !text-vb-blue !transition-all !duration-300 group-open:!rotate-180 group-open:!bg-vb-blue group-open:!text-white">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                class="!block !size-5"
+                aria-hidden="true"
+              >
+                <path
+                  d="m6 9 6 6 6-6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+            </span>
+
+          </summary>
+
+          <!-- Answer -->
+          <div class="!grid !grid-cols-[minmax(0,1fr)_36px] !gap-4 !px-5 !pb-5 sm:!px-7 sm:!pb-6">
+            <div class="!min-w-0 !border-t !border-slate-100 !pt-4 sm:!pl-9 sm:!pt-5">
+              <p class="!m-0 !font-sans !text-sm !font-normal !leading-[1.9] !text-vb-text sm:!text-base">
+                {faq.answer ?? faq.a ?? ""}
+              </p>
+            </div>
+            <span aria-hidden="true"></span>
+          </div>
+
+        </details>
+      ))}
+
+    </div>
+  </div>
+</section>

@@ -1,219 +1,121 @@
+
 ---
 /**
- * Coaching page: “Our Coaching Expertise” section.
+ * Coaching page – Our Coaching Expertise
+ * Astro + Tailwind CSS v4
  */
+
+const specialisations = [
+  {
+    title: "Executive Coaching",
+    href: "#executive",
+    image: "/assets/uploads/2025/06/2-1.jpeg",
+    alt: "Team Coaching Session with Business Group | VentureBean",
+  },
+  {
+    title: "Leadership Coaching",
+    href: "#leadership",
+    image: "/assets/uploads/2025/08/Solutions01.jpg",
+    alt: "Leadership Coaching",
+  },
+  {
+    title: "Business Coaching",
+    href: "#business",
+    image: "/assets/uploads/2025/06/coaching.jpg",
+    alt: "Group Coaching Workshop in Progress | VentureBean",
+  },
+  {
+    title: "Sales/Performance Coaching",
+    href: "#sales",
+    image: "/assets/uploads/2025/08/business-consultation.jpg",
+    alt: "Executive Meeting with Business Reports and Laptops | VentureBean",
+  },
+  {
+    title: "Career/Transition Coaching",
+    href: "#career",
+    image: "/assets/uploads/2025/11/leadership-scaled.avif",
+    alt: "Career and Transition Coaching",
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-3095393 e-flex e-con-boxed e-con e-parent"
+<section
   id="our-expertise"
-  data-id="3095393"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
+  class="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
 >
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-4d8b7d5 vb-widget vb-widget-heading"
-      data-id="4d8b7d5"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="heading.default"
-    >
-      <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">Our Coaching Expertise</h2></div>
+  <div class="mx-auto w-full max-w-vb px-5 sm:px-8 lg:px-10">
+
+    <!-- Section heading -->
+    <div class="max-w-4xl">
+      <span class="mb-4 inline-flex items-center gap-3 font-sans text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+        <span class="h-[2px] w-9 bg-vb-blue"></span>
+        What We Specialise In
+      </span>
+
+      <h2 class="font-heading text-3xl font-bold leading-tight tracking-tight text-vb-navy sm:text-4xl lg:text-5xl">
+        Our Coaching Expertise
+      </h2>
+
+      <p class="mt-4 font-heading text-xl font-semibold leading-snug text-vb-blue sm:text-2xl">
+        Customised Coaching Solutions for Tangible, Time-bound Outcomes
+      </p>
+
+      <p class="mt-6 max-w-3xl font-sans text-[15px] leading-[1.9] text-vb-text sm:text-base">
+        We recognise that every leadership journey is unique, and therefore our coaching specialisations are designed
+        to address diverse business and individual challenges with precision and purpose. Whether you’re driving
+        strategic change, building high-performance teams, or elevating individual leadership, our engagements are
+        aligned to deliver meaningful experiential impact.
+      </p>
     </div>
-    <div
-      class="vb-element vb-element-8e20389 vb-widget vb-widget-text-editor"
-      data-id="8e20389"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="text-editor.default"
+
+
+<!-- Coaching specialisations -->
+<div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 lg:mt-16">
+  {specialisations.map((item) => (
+    <a
+      href={item.href}
+      class="group relative block aspect-[4/5] min-w-0 overflow-hidden rounded-vb-lg bg-vb-navy shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-vb-card"
     >
-      <div class="vb-widget-container"><p>Customised Coaching Solutions for Tangible, Time-bound Outcomes</p></div>
-    </div>
-    <div
-      class="vb-element vb-element-acee43f vb-widget vb-widget-text-editor"
-      data-id="acee43f"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="text-editor.default"
-    >
-      <div class="vb-widget-container">
-        <p>
-          We recognise that every leadership journey is unique, and therefore our coaching specialisations are designed
-          to address diverse business and individual challenges with precision and purpose. Whether you’re driving
-          strategic change, building high-performance teams, or elevating individual leadership, our engagements are
-          aligned to deliver meaningful experiential impact.
-        </p>
-      </div>
-    </div>
-    <div
-      class="vb-element vb-element-ec4fa05 e-con-full e-grid e-con e-child"
-      data-id="ec4fa05"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-59ffdf4 vb-position-top vb-widget vb-widget-image-box"
-        data-id="59ffdf4"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a href="#executive" tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="2048"
-                  height="1148"
-                  src="/assets/uploads/2025/06/2-1.jpeg"
-                  class="attachment-full size-full site-image-20180"
-                  alt="Team Coaching Session with Business Group | VentureBean"
-                  srcset="/assets/uploads/2025/06/2-1.jpeg 2048w, /assets/uploads/2025/06/2-1-400x224.jpeg 400w, /assets/uploads/2025/06/2-1-1300x729.jpeg 1300w, /assets/uploads/2025/06/2-1-768x431.jpeg 768w, /assets/uploads/2025/06/2-1-1536x861.jpeg 1536w"
-                  sizes="(max-width: 2048px) 100vw, 2048px"
-                /></a>
-            </figure><div class="vb-image-box-content">
-              <h3 class="vb-image-box-title"><a href="#executive">Executive Coaching&#x200b;</a></h3>
-            </div>
-          </div>
+      <!-- Full-card background image -->
+      <img
+        src={item.image}
+        alt={item.alt}
+        loading="lazy"
+        decoding="async"
+        class="!absolute inset-0 h-full w-full !object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+      />
+
+      <!-- Gradient overlay -->
+      <div class="absolute inset-0 bg-gradient-to-t from-vb-navy/95 via-vb-navy/35 to-transparent transition-all duration-500 group-hover:from-vb-navy/90"></div>
+
+      <!-- Card content -->
+      <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+        <h3 class="font-heading text-xl font-bold leading-tight text-white sm:text-2xl">
+          {item.title}
+        </h3>
+
+        <div class="mt-4 flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-wider text-vb-blue-light transition-all duration-300 group-hover:gap-3">
+          Explore
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            class="h-4 w-4"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 10H16M16 10L10 4M16 10L10 16"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </div>
       </div>
-      <div
-        class="vb-element vb-element-17d5fc3 vb-position-top vb-widget vb-widget-image-box"
-        data-id="17d5fc3"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a href="#leadership" tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="2560"
-                  height="1440"
-                  src="/assets/uploads/2025/08/Solutions01.jpg"
-                  class="attachment-full size-full site-image-22191"
-                  alt=""
-                  srcset="/assets/uploads/2025/08/Solutions01.jpg 2560w, /assets/uploads/2025/08/Solutions01-400x225.jpg 400w, /assets/uploads/2025/08/Solutions01-1300x731.jpg 1300w, /assets/uploads/2025/08/Solutions01-768x432.jpg 768w, /assets/uploads/2025/08/Solutions01-1536x864.jpg 1536w, /assets/uploads/2025/08/Solutions01-2048x1152.jpg 2048w"
-                  sizes="(max-width: 2560px) 100vw, 2560px"
-                /></a>
-            </figure><div class="vb-image-box-content">
-              <h3 class="vb-image-box-title"><a href="#leadership">Leadership Coaching&#x200b;</a></h3>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-377e294 vb-position-top vb-widget vb-widget-image-box"
-        data-id="377e294"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a href="#business" tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="2560"
-                  height="1440"
-                  src="/assets/uploads/2025/06/coaching.jpg"
-                  class="attachment-full size-full site-image-22249"
-                  alt="Group Coaching Workshop in Progress | VentureBean"
-                  srcset="/assets/uploads/2025/06/coaching.jpg 2560w, /assets/uploads/2025/06/coaching-400x225.jpg 400w, /assets/uploads/2025/06/coaching-1300x731.jpg 1300w, /assets/uploads/2025/06/coaching-768x432.jpg 768w, /assets/uploads/2025/06/coaching-1536x864.jpg 1536w, /assets/uploads/2025/06/coaching-2048x1152.jpg 2048w"
-                  sizes="(max-width: 2560px) 100vw, 2560px"
-                /></a>
-            </figure><div class="vb-image-box-content">
-              <h3 class="vb-image-box-title"><a href="#business">Business Coaching&#x200b;</a></h3>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-1f24cea vb-position-top vb-widget vb-widget-image-box"
-        data-id="1f24cea"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a href="#sales" tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="2560"
-                  height="1440"
-                  src="/assets/uploads/2025/08/business-consultation.jpg"
-                  class="attachment-full size-full site-image-22071"
-                  alt="Executive Meeting with Business Reports and Laptops | VentureBean"
-                  srcset="/assets/uploads/2025/08/business-consultation.jpg 2560w, /assets/uploads/2025/08/business-consultation-400x225.jpg 400w, /assets/uploads/2025/08/business-consultation-1300x731.jpg 1300w, /assets/uploads/2025/08/business-consultation-768x432.jpg 768w, /assets/uploads/2025/08/business-consultation-1536x864.jpg 1536w, /assets/uploads/2025/08/business-consultation-2048x1152.jpg 2048w"
-                  sizes="(max-width: 2560px) 100vw, 2560px"
-                /></a>
-            </figure><div class="vb-image-box-content">
-              <h3 class="vb-image-box-title"><a href="#sales">Sales/Performance Coaching&#x200b;</a></h3>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-7f5660b vb-position-top vb-widget vb-widget-image-box"
-        data-id="7f5660b"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a href="#career" tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="2560"
-                  height="1440"
-                  src="/assets/uploads/2025/11/leadership-scaled.avif"
-                  class="attachment-full size-full site-image-24019"
-                  alt=""
-                  srcset="/assets/uploads/2025/11/leadership-scaled.avif 2560w, /assets/uploads/2025/11/leadership-400x225.avif 400w, /assets/uploads/2025/11/leadership-1300x731.avif 1300w, /assets/uploads/2025/11/leadership-768x432.avif 768w, /assets/uploads/2025/11/leadership-1536x864.avif 1536w, /assets/uploads/2025/11/leadership-2048x1152.avif 2048w"
-                  sizes="(max-width: 2560px) 100vw, 2560px"
-                /></a>
-            </figure><div class="vb-image-box-content">
-              <h3 class="vb-image-box-title"><a href="#career">Career/Transition Coaching</a></h3>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    </a>
+  ))}
 </div>
 
-<style is:global>
-  /* Our Coaching Expertise: five boxes in a single row on desktop. */
-  .vb-element.vb-element-ec4fa05.e-con.e-grid.e-child {
-    --e-con-grid-template-columns: repeat(5, minmax(0, 1fr));
-    --e-con-grid-template-rows: repeat(1, auto);
-  }
 
-  @media (max-width: 1024px) {
-    .vb-element.vb-element-ec4fa05.e-con.e-grid.e-child {
-      --e-con-grid-template-columns: repeat(3, minmax(0, 1fr));
-      --e-con-grid-template-rows: auto;
-    }
-  }
-
-  @media (max-width: 767px) {
-    .vb-element.vb-element-ec4fa05.e-con.e-grid.e-child {
-      --e-con-grid-template-columns: repeat(1, minmax(0, 1fr));
-    }
-  }
-</style>
+  </div>
+</section>

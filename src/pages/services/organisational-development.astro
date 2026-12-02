@@ -4,15 +4,16 @@
  * Content: "Organisational Development Page_V1_16thOct26" (client's Drive).
  * Built from the Consulting page's sections (src/components/service-pages/).
  */
-import Layout from '../layouts/Layout.astro';
-import GlobalHero from '../components/global/global-hero.astro';
-import ServiceText from '../components/service-pages/ServiceText.astro';
-import ServiceAudience from '../components/service-pages/ServiceAudience.astro';
-import ServiceCards from '../components/service-pages/ServiceCards.astro';
-import ServiceTiles from '../components/service-pages/ServiceTiles.astro';
-import ServiceCta from '../components/service-pages/ServiceCta.astro';
-import ServiceFaqs from '../components/service-pages/ServiceFaqs.astro';
-import LearningGames from '../components/coaching/LearningGames.astro';
+import Layout from '../../layouts/Layout.astro';
+import GlobalHero from '../../components/global/global-hero.astro';
+import ServiceText from '../../components/service-pages/ServiceText.astro';
+import ServiceAudience from '../../components/service-pages/ServiceAudience.astro';
+import ServiceCards from '../../components/service-pages/ServiceCards.astro';
+import ServiceTiles from '../../components/service-pages/ServiceTiles.astro';
+import ServiceCta from '../../components/service-pages/ServiceCta.astro';
+import ServiceFaqs from '../../components/service-pages/ServiceFaqs.astro';
+import LearningGames from '../../components/coaching/LearningGames.astro';
+import Faqs from '../../components/global/Faqs.astro';
 
 const U = '/assets/uploads';
 const list = (s: string) => s.split(/,\s*|\s+and\s+(?=[^,]*$)/).map((x) => x.trim()).filter(Boolean).map((x) => x[0].toUpperCase() + x.slice(1));
@@ -133,7 +134,7 @@ const faqs = [
 <GlobalHero
     title="Organisational Development That Drives Business Performance"
     description="Align Leadership. Strengthen Teams. Improve Business Performance."
-    image="https://redmediaassets.s3.ap-south-1.amazonaws.com/venturebean/media/2026/11/1794444083057-organisational-developement.jpeg"
+    image="https://assets.redmediasolutions.in/venturebean/media/2026/11/1794444083057-organisational-developement.jpeg"
  />
 
     <ServiceText
@@ -219,6 +220,10 @@ const faqs = [
     />
 
     <LearningGames />
-    <ServiceFaqs faqs={faqs} />
+       <Faqs
+  eyebrow="Coaching FAQs"
+  title="Frequently Asked Questions"
+  faqs={faqs}
+/>
   </div>
 </Layout>

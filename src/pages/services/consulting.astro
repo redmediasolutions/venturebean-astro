@@ -1,0 +1,119 @@
+---
+/**
+ * Business Consulting page → /business-consulting/
+ * Each section lives in src/components/consulting/.
+ */
+
+import Layout from "../../layouts/Layout.astro";
+
+import HeroSlider from "../../components/consulting/HeroSlider.astro";
+import Intro from "../../components/consulting/Intro.astro";
+import BusinessGrowthConsulting from "../../components/consulting/BusinessGrowthConsulting.astro";
+import OurExpertise from "../../components/consulting/OurExpertise.astro";
+import Stats from "../../components/consulting/Stats.astro";
+import TalkToAConsultant from "../../components/consulting/TalkToAConsultant.astro";
+import WhoWeHelp from "../../components/consulting/WhoWeHelp.astro";
+import ConsultingVideos from "../../components/consulting/ConsultingVideos.astro";
+import ChallengesWeSolve from "../../components/consulting/ChallengesWeSolve.astro";
+import HowWeHelp from "../../components/consulting/HowWeHelp.astro";
+import OurApproach from "../../components/consulting/OurApproach.astro";
+import Frameworks from "../../components/consulting/Frameworks.astro";
+import WhyChooseUs from "../../components/consulting/WhyChooseUs.astro";
+import RelatedSolutions from "../../components/consulting/RelatedSolutions.astro";
+import OurServices from "../../components/consulting/OurServices.astro";
+import ServicesRowOne from "../../components/consulting/ServicesRowOne.astro";
+import ServicesRowTwo from "../../components/consulting/ServicesRowTwo.astro";
+import CallToAction from "../../components/consulting/CallToAction.astro";
+import GlobalHero from "../../components/global/global-hero.astro";
+import Faqs from "../../components/global/Faqs.astro";
+
+const faqs = [
+  {
+    question: "How can a business consultant help grow my business?",
+    answer:
+      "A business consultant identifies growth opportunities, improves processes, and develops strategies to increase revenue and performance.",
+  },
+  {
+    question: "What does a management consulting company do?",
+    answer:
+      "A management consulting company helps businesses solve strategic and operational challenges, improve processes, and drive sustainable growth.",
+  },
+  {
+    question: "When should a company hire a management consultant?",
+    answer:
+      "Businesses can benefit from management consulting when facing stagnant growth, inefficiencies, declining profitability, or strategic challenges.",
+  },
+  {
+    question: "Can management consulting help small and medium-sized businesses (SMBs)?",
+    answer:
+      "Yes. SMB consulting helps businesses improve efficiency, profitability, processes, and scalability.",
+  },
+  {
+    question: "How do business consultants create growth strategies?",
+    answer:
+      "Business consultants analyse business goals, market opportunities, customer needs, and internal capabilities to create effective growth strategies.",
+  },
+  {
+    question: "Can management consulting improve business profitability?",
+    answer:
+      "Yes. Management consulting can improve profitability by reducing inefficiencies, optimising processes, and identifying revenue opportunities.",
+  },
+  {
+    question: "What is the difference between business consulting and business coaching?",
+    answer:
+      "Business consulting focuses on solving business challenges and providing strategic solutions, while business coaching focuses on developing leaders and business owners.",
+  },
+  {
+    question: "How much does business consulting cost?",
+    answer:
+      "The cost of business consulting services varies based on the project’s scope, complexity, duration, and specific business requirements.",
+  },
+  {
+    question: "How do you approach a business consulting project?",
+    answer:
+      "We begin by understanding the business, diagnosing key challenges, developing solutions, supporting implementation, and tracking outcomes.",
+  },
+  {
+    question: "What are the key signs that a business needs consulting support?",
+    answer:
+      "Stagnant growth, declining profitability, inefficient processes, unclear strategy, and scaling challenges may indicate a need for business consulting support.",
+  },
+];
+
+---
+
+<Layout page="business-consulting">
+  <main
+    id="content"
+    class="w-full min-w-0 overflow-hidden bg-white"
+  >
+   <GlobalHero
+      title="Business Consulting"
+      subtitle="VENTUREBEAN Services"
+      description="Helping SMBs and growth-stage enterprises navigate growth, improve performance, and build scalable organisations."
+      image="https://assets.redmediasolutions.in/venturebean/media/2026/12/1796199905002-consulting.webp"
+      imageAlt="Business Consulting | VentureBean"
+      buttonText="Schedule a Call"
+    />
+    <Intro />
+    <Stats />
+    <TalkToAConsultant />
+    <WhoWeHelp />
+    <!-- <ConsultingVideos /> -->
+    <ChallengesWeSolve />
+    <HowWeHelp />
+    <OurApproach />
+    <Frameworks />
+    <WhyChooseUs />
+    <RelatedSolutions />
+    <OurServices />
+    <ServicesRowOne />
+    <ServicesRowTwo />
+    <CallToAction />
+    <Faqs
+  eyebrow="Have Questions?"
+  title="Frequently Asked Questions"
+  faqs={faqs}
+/>
+  </main>
+</Layout>

@@ -1,457 +1,131 @@
+
 ---
 /**
- * Coaching page: “FAQs” section.
+ * Coaching page – FAQs
+ * Astro + Tailwind CSS v4
  */
+
+const faqs = [
+  {
+    question: "What is executive coaching, and who is it for?",
+    answer:
+      "Executive coaching helps CXOs, senior leaders, executives, founders, and business owners improve leadership skills, decision-making, and professional performance.",
+  },
+  {
+    question: "How does leadership coaching improve leadership effectiveness?",
+    answer:
+      "Leadership coaching helps leaders strengthen communication, decision-making, self-awareness, and team management to lead more effectively.",
+  },
+  {
+    question:
+      "What is the difference between executive coaching, leadership coaching, and business coaching?",
+    answer:
+      "Executive coaching focuses on individual leadership performance, leadership coaching develops leadership capabilities, while business coaching helps owners and founders overcome business challenges and drive growth.",
+  },
+  {
+    question:
+      "How do leadership development programs improve organizational performance?",
+    answer:
+      "Leadership development programs build stronger leaders, improve team performance, enhance decision-making, and align leadership capabilities with organisational goals.",
+  },
+  {
+    question:
+      "How can coaching help founders and business owners scale their businesses?",
+    answer:
+      "Business coaching helps founders and business owners gain strategic clarity, improve decision-making, strengthen leadership, and build scalable processes for growth.",
+  },
+  {
+    question: "What results can I expect from executive coaching?",
+    answer:
+      "Executive coaching can help improve leadership effectiveness, decision-making, communication, confidence, self-awareness, and stakeholder management.",
+  },
+  {
+    question: "How do you measure the success of a coaching engagement?",
+    answer:
+      "Success is measured through defined goals, behavioural improvements, leadership effectiveness, stakeholder feedback, and progress against agreed development objectives.",
+  },
+  {
+    question: "What makes VentureBean's coaching approach different?",
+    answer:
+      "VentureBean combines personalised executive and leadership coaching with practical business insights, connecting individual development with organisational priorities and measurable outcomes.",
+  },
+  {
+    question: "How long does an executive coaching engagement usually last?",
+    answer:
+      "The duration depends on the individual’s goals and development needs, ranging from focused short-term engagements to longer-term leadership development programs.",
+  },
+  {
+    question: "How do I get started with VentureBean Coaching?",
+    answer:
+      "Start with a conversation to discuss your leadership or business goals and identify the right executive coaching, leadership coaching, or business coaching approach for your needs.",
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-13f06c9 e-flex e-con-boxed e-con e-parent"
-  data-id="13f06c9"
-  data-element_type="container"
-  data-e-type="container"
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-aa1263c vb-widget vb-widget-heading"
-      data-id="aa1263c"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="heading.default"
-    >
-      <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">FAQs</h2></div>
+<section class="w-full bg-vb-light py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-vb px-5 sm:px-8 lg:px-10">
+
+    <!-- Heading -->
+    <div class="mb-10 max-w-3xl sm:mb-14">
+      <span class="mb-4 inline-flex items-center gap-3 font-sans text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+        <span class="h-[2px] w-9 bg-vb-blue"></span>
+        Common Questions
+      </span>
+
+      <h2 class="font-heading text-3xl font-bold leading-tight tracking-tight text-vb-navy sm:text-4xl lg:text-5xl">
+        FAQs
+      </h2>
     </div>
-    <div
-      class="vb-element vb-element-bff130f vb-widget vb-widget-n-accordion"
-      data-id="bff130f"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-settings={'{"default_state":"expanded","max_items_expended":"one","n_accordion_animation_duration":{"unit":"ms","size":400,"sizes":[]}}'}
-      data-widget_type="nested-accordion.default"
-    >
-      <div class="vb-widget-container">
-        <div
-          class="e-n-accordion"
-          aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys"
+
+    <!-- FAQ accordion -->
+    <div class="mx-auto max-w-4xl space-y-3">
+      {faqs.map((faq, index) => (
+        <details
+          class="group overflow-hidden rounded-vb-lg border border-slate-200 bg-white shadow-sm transition-all duration-300 open:border-vb-blue/30 open:shadow-vb-card"
+          open={index === 0}
         >
-          <details id="e-n-accordion-item-2010" class="e-n-accordion-item" open="">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="1"
-              tabindex="0"
-              aria-expanded="true"
-              aria-controls="e-n-accordion-item-2010"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">What is executive coaching, and who is it for?</div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-5 sm:px-7 sm:py-6 [&::-webkit-details-marker]:hidden">
+
+            <span class="flex items-start gap-4">
+              <span class="mt-0.5 hidden font-sans text-xs font-bold tracking-wider text-vb-blue/60 sm:block">
+                {String(index + 1).padStart(2, "0")}
               </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2010"
-              class="vb-element vb-element-ae12880 e-con-full e-flex e-con e-child"
-              data-id="ae12880"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-d32bddc vb-widget vb-widget-text-editor"
-                data-id="d32bddc"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Executive coaching helps CXOs, senior leaders, executives, founders, and business owners improve
-                    leadership skills, decision-making, and professional performance.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2011" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="2"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2011"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  How does leadership coaching improve leadership effectiveness?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
+
+              <span class="font-heading text-lg font-bold leading-snug text-vb-navy transition-colors group-open:text-vb-blue sm:text-xl">
+                {faq.question}
               </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2011"
-              class="vb-element vb-element-38a3d7d e-con-full e-flex e-con e-child"
-              data-id="38a3d7d"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-539f729 vb-widget vb-widget-text-editor"
-                data-id="539f729"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
+            </span>
+
+            <!-- Expand / collapse icon -->
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-vb-blue-soft text-vb-blue transition-all duration-300 group-open:rotate-180 group-open:bg-vb-blue group-open:text-white">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                class="h-5 w-5"
+                aria-hidden="true"
               >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Leadership coaching helps leaders strengthen communication, decision-making, self-awareness, and
-                    team management to lead more effectively.
-                  </p>
-                </div>
-              </div>
+                <path
+                  d="m6 9 6 6 6-6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </summary>
+
+          <!-- Answer -->
+          <div class="px-5 pb-6 sm:px-7 sm:pb-7">
+            <div class="border-t border-slate-100 pt-5 sm:ml-9">
+              <p class="font-sans text-sm leading-[1.9] text-vb-text sm:text-base">
+                {faq.answer}
+              </p>
             </div>
-          </details>
-          <details id="e-n-accordion-item-2012" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="3"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2012"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  What is the difference between executive coaching, leadership coaching, and business coaching?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2012"
-              class="vb-element vb-element-134a0c1 e-con-full e-flex e-con e-child"
-              data-id="134a0c1"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-6afe90b vb-widget vb-widget-text-editor"
-                data-id="6afe90b"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Executive coaching focuses on individual leadership performance, leadership coaching develops
-                    leadership capabilities, while business coaching helps owners and founders overcome business
-                    challenges and drive growth.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2013" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="4"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2013"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  How do leadership development programs improve organizational performance?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2013"
-              class="vb-element vb-element-0e5c005 e-con-full e-flex e-con e-child"
-              data-id="0e5c005"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-e616760 vb-widget vb-widget-text-editor"
-                data-id="e616760"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Leadership development programs build stronger leaders, improve team performance, enhance
-                    decision-making, and align leadership capabilities with organisational goals.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2014" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="5"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2014"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  How can coaching help founders and business owners scale their businesses?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2014"
-              class="vb-element vb-element-d117aef e-con-full e-flex e-con e-child"
-              data-id="d117aef"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-4c692ca vb-widget vb-widget-text-editor"
-                data-id="4c692ca"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Business coaching helps founders and business owners gain strategic clarity, improve
-                    decision-making, strengthen leadership, and build scalable processes for growth.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2015" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="6"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2015"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  What results can I expect from executive coaching?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2015"
-              class="vb-element vb-element-b708d83 e-con-full e-flex e-con e-child"
-              data-id="b708d83"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-fd3201b vb-widget vb-widget-text-editor"
-                data-id="fd3201b"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Executive coaching can help improve leadership effectiveness, decision-making, communication,
-                    confidence, self-awareness, and stakeholder management.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2016" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="7"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2016"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  How do you measure the success of a coaching engagement?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2016"
-              class="vb-element vb-element-3a3724e e-con-full e-flex e-con e-child"
-              data-id="3a3724e"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-03d747a vb-widget vb-widget-text-editor"
-                data-id="03d747a"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Success is measured through defined goals, behavioural improvements, leadership effectiveness,
-                    stakeholder feedback, and progress against agreed development objectives.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2017" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="8"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2017"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  What makes VentureBean's coaching approach different?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2017"
-              class="vb-element vb-element-e155d33 e-con-full e-flex e-con e-child"
-              data-id="e155d33"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-47c5258 vb-widget vb-widget-text-editor"
-                data-id="47c5258"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    VentureBean combines personalised executive and leadership coaching with practical business
-                    insights, connecting individual development with organisational priorities and measurable outcomes.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2018" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="9"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2018"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">
-                  How long does an executive coaching engagement usually last?
-                </div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2018"
-              class="vb-element vb-element-8b987e8 e-con-full e-flex e-con e-child"
-              data-id="8b987e8"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-03b1e4c vb-widget vb-widget-text-editor"
-                data-id="03b1e4c"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    The duration depends on the individual’s goals and development needs, ranging from focused
-                    short-term engagements to longer-term leadership development programs.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-          <details id="e-n-accordion-item-2019" class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="10"
-              tabindex="-1"
-              aria-expanded="false"
-              aria-controls="e-n-accordion-item-2019"
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">How do I get started with VentureBean Coaching?</div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-              aria-labelledby="e-n-accordion-item-2019"
-              class="vb-element vb-element-b9b0dd7 e-con-full e-flex e-con e-child"
-              data-id="b9b0dd7"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-7584897 vb-widget vb-widget-text-editor"
-                data-id="7584897"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container">
-                  <p class="p1">
-                    Start with a conversation to discuss your leadership or business goals and identify the right
-                    executive coaching, leadership coaching, or business coaching approach for your needs.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-        </div>
-      </div>
+          </div>
+        </details>
+      ))}
     </div>
+
   </div>
-</div>
+</section>

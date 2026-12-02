@@ -33,7 +33,7 @@ export const navigation: NavItem[] = [
       { label: "Coaching", href: "/coaching/" },
       {
         label: "Organisational Development",
-        href: "/organisational-development/",
+        href: "/services/organisational-development/",
       },
       { label: "Assessments", href: "/assessments/" },
     ],

@@ -1,0 +1,127 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+
+const gameImage = "/assets/uploads/2024/07/angles18.png";
+
+const gameDetails = [
+  "10th. May, 12 pm: Peak climbing season on Mount Olympus soaring 19,000 feet above the clouds. There are several climbers queued up near the summit.",
+  "10th May, 2 pm: Dark clouds blow in over the horizon with gale force winds that whip the snow and ice into a fierce storm. Visibility drops to a few inches. On the icy peak fifty climbers are struck by the disaster.",
+  "11th May: Word of the storm reaches the participants at the Emergency Control at Base Camp. Rescue teams are quickly assembled. The immediate mission is to search for and rescue the survivors. Conditions do not permit helicopters. The mission needs to be accomplished on foot.",
+];
+
+const methods = [
+  "Plan the mission strategy, form teams, assign roles, get supplies, select the optimum route, and execute the rescue mission in a constantly changing environment.",
+  "Take quick decisions, deal with the uncertain environment and work together to succeed in their mission.",
+  "Reflection on behavior and performance",
+  "Detailed debrief",
+  "Contextualizing behavior and debrief to the work context",
+];
+
+const outcomes = [
+  "Understand the importance of strategic planning and plan monitoring",
+  "Appreciate the value of informed decision making",
+  "Discover biases, personal approaches and styles that may impede clear decision making",
+  "Effectively communicate and convince stakeholders of decisions",
+  "Evaluate and manage uncertainty",
+  "Take optimum decisions in a changing environment",
+  "Understand the importance of taking calculated risks",
+  "Appreciate the importance of team work and collaboration in goal achievement",
+];
+---
+
+<Layout
+  page="clients"
+  description="An experiential management board game focused on strategic planning, data-driven decision making, managing uncertainty and taking calculated risks."
+>
+  <main class="!w-full !bg-white">
+
+    <!-- Page heading -->
+    <section class="!w-full !bg-white">
+      <div class="mx-auto w-full max-w-vb px-5 py-8 text-center sm:px-8 sm:py-10">
+        <h1 class="m-0 font-heading text-3xl font-bold leading-tight text-vb-navy sm:text-4xl lg:text-5xl">
+          Management Board Games
+        </h1>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="!w-full !bg-vb-light">
+      <div class="mx-auto grid w-full max-w-vb grid-cols-1 items-center gap-8 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-14">
+
+        <div class="order-2 max-w-xl lg:order-1">
+          <h2 class="m-0 font-heading text-3xl font-bold leading-tight text-vb-navy sm:text-4xl">
+            ANGELS18
+          </h2>
+
+          <p class="mb-0 mt-3 font-sans text-sm leading-[1.8] text-vb-text sm:text-base">
+            Plan a rescue operation on foot to Mount Olympus @ 19,000 feet looking for survivors of a climbing expedition. Learning outcomes include strategic planning, data-driven decision making, managing uncertainty and taking calculated risks.
+          </p>
+        </div>
+
+        <div class="order-1 w-full lg:order-2">
+          <div class="relative aspect-[7/5] w-full overflow-hidden rounded-vb-lg bg-vb-navy">
+            <img
+              src={gameImage}
+              alt="Angels18 management board game"
+              width="900"
+              height="640"
+              loading="eager"
+              decoding="async"
+              class="absolute inset-0 m-0 block h-full w-full max-w-none object-cover"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-vb-navy/20"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Game content -->
+    <section class="!w-full !bg-white">
+      <div class="mx-auto w-full max-w-5xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+
+        <!-- The Game -->
+        <section class="mb-10">
+          <h3 class="mb-4 mt-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+            The Game
+          </h3>
+
+          <ul class="m-0 list-disc space-y-2 pl-7 font-sans text-sm leading-[1.8] text-vb-text sm:text-base">
+            {gameDetails.map((item) => (
+              <li class="pl-1">{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- The Method -->
+        <section class="mb-10">
+          <h3 class="mb-4 mt-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+            The Method
+          </h3>
+
+          <ul class="m-0 list-disc space-y-1.5 pl-7 font-sans text-sm leading-[1.8] text-vb-text sm:text-base">
+            {methods.map((item) => (
+              <li class="pl-1">{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Learning Outcomes -->
+        <section>
+          <h3 class="mb-4 mt-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+            The Learning Outcomes
+          </h3>
+
+          <ul class="m-0 list-disc space-y-1.5 pl-7 font-sans text-sm leading-[1.8] text-vb-text sm:text-base">
+            {outcomes.map((item) => (
+              <li class="pl-1">{item}</li>
+            ))}
+          </ul>
+        </section>
+
+      </div>
+    </section>
+
+  </main>
+</Layout>

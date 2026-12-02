@@ -1,42 +1,32 @@
 ---
 /**
- * Consulting page: “Talk to a Growth Consultant” section.
+ * Consulting page: Talk to a Growth Consultant section.
  */
+
+import VBButton from "../../components/global/VBButton.astro";
 ---
 
-<div
-  class="vb-element vb-element-80cc9f1 e-flex e-con-boxed e-con e-parent"
-  data-id="80cc9f1"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-4c6bc1f vb-widget vb-widget-heading"
-      data-id="4c6bc1f"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="heading.default"
-    >
-      <div class="vb-widget-container">
-        <h2 class="vb-heading-title vb-size-default">Talk to a Growth Consultant</h2>
-      </div>
+<section class="w-full bg-vb-blue-soft px-5 py-8 sm:px-8 sm:py-10">
+  <div class="mx-auto flex w-full max-w-[1400px] flex-col items-center justify-between gap-6 rounded-xl bg-vb-navy px-6 py-8 text-center sm:px-10 md:flex-row md:text-left lg:px-12">
+
+    <div class="max-w-2xl">
+      <span class="font-sans text-xs font-bold uppercase tracking-[0.16em] text-vb-blue-light">
+        Let's grow together
+      </span>
+
+      <h2 class="mt-2 font-heading text-2xl font-bold leading-tight !text-white sm:text-3xl lg:text-4xl">
+        Talk to a Growth Consultant
+      </h2>
     </div>
-    <div
-      class="vb-element vb-element-13698af vb-align-left vb-widget vb-widget-button"
-      data-id="13698af"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="button.default"
-    >
-      <div class="vb-widget-container">
-        <div class="vb-button-wrapper">
-          <a class="vb-button vb-button-link vb-size-sm" href="/contact-us/">
-            <span class="vb-button-content-wrapper"> <span class="vb-button-text">Book a Discovery Call</span> </span>
-          </a>
-        </div>
-      </div>
-    </div>
+
+    <VBButton
+      href="/coaching/#call"
+      label="Book a Discovery Call"
+      invert={true}
+      size="md"
+      arrow={true}
+      class="shrink-0"
+    />
+
   </div>
-</div>
+</section>

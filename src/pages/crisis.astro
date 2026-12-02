@@ -1,0 +1,129 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+/**
+ * C.R.I.S.I.S. – Management Board Game
+ * VentureBean | Astro + Tailwind CSS v4
+ */
+
+const gameImage = "/assets/uploads/2024/07/crisis.png";
+
+const gameDetails = [
+  "Participants are part of an elite special task force who are called in to run rescue operations in an earthquake-hit city for 6 days.",
+  "As part of their mission they have to save lives build shelters and cater to the needs of the affected people.",
+];
+
+const methods = [
+  "Experiential learning and facilitated delivery.",
+  "Extremely engaging experience allowing participants to be their natural selves.",
+  "An open environment which does not judge a certain behavior as ‘good’ or ‘bad’ – making learning and reflecting more comfortable.",
+];
+
+const outcomes = [
+  "Decision Making",
+  "Collaboration and Joint Problem Solving",
+  "Dealing with Change",
+  "Optimum use of resources",
+  "Negotiation",
+  "Situational Leadership",
+  "Profitability",
+];
+---
+
+<Layout
+page="clients"
+  description="Experience C.R.I.S.I.S., an immersive management board game designed to develop decision-making, collaborative problem-solving and situational leadership."
+>
+  <main class="!w-full !bg-white">
+
+    <!-- Page heading -->
+    <section class="!w-full !bg-white">
+      <div class="mx-auto w-full max-w-vb px-5 pb-8 pt-12 text-center sm:px-8 sm:pt-16 sm:pb-10">
+        <h1 class="m-0 font-heading text-3xl font-bold leading-tight text-vb-navy sm:text-4xl lg:text-5xl">
+          Management Board Games
+        </h1>
+      </div>
+    </section>
+
+    <!-- Game introduction -->
+    <section class="!w-full !bg-vb-light">
+      <div class="mx-auto grid w-full max-w-vb grid-cols-1 items-center gap-8 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-14">
+
+        <!-- Introduction -->
+        <div class="order-2 max-w-xl lg:order-1">
+          <h2 class="m-0 font-heading text-3xl font-bold leading-tight text-vb-navy sm:text-4xl">
+            CRISIS
+          </h2>
+
+          <p class="mb-0 mt-3 font-sans text-sm leading-[1.8] text-vb-text sm:text-base">
+            You are part of a rescue mission in an earthquake-hit zone, to save lives and rehabilitate victims, under stress of time, economy and communication. Learning outcomes include decision making, collaborative problem solving and situational leadership.
+          </p>
+        </div>
+
+        <!-- Game image -->
+        <div class="order-1 w-full lg:order-2">
+          <div class="relative aspect-[7/5] w-full overflow-hidden rounded-vb-lg bg-vb-navy">
+            <img
+              src={gameImage}
+              alt="C.R.I.S.I.S. management board game"
+              width="900"
+              height="640"
+              loading="eager"
+              decoding="async"
+              class="absolute inset-0 m-0 block h-full w-full max-w-none object-cover"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-vb-navy/20"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Game information -->
+    <section class="!w-full !bg-white">
+      <div class="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8 sm:py-14 lg:py-16">
+
+        <!-- The Game -->
+        <section class="mb-10">
+          <h3 class="mb-4 mt-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+            The Game
+          </h3>
+
+          <ul class="m-0 list-disc space-y-2 pl-7 font-sans text-sm leading-[1.8] text-vb-text sm:text-base">
+            {gameDetails.map((item) => (
+              <li class="pl-1">{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- The Method -->
+        <section class="mb-10">
+          <h3 class="mb-4 mt-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+            The Method
+          </h3>
+
+          <ul class="m-0 list-disc space-y-2 pl-7 font-sans text-sm leading-[1.8] text-vb-text sm:text-base">
+            {methods.map((item) => (
+              <li class="pl-1">{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Learning Outcomes -->
+        <section>
+          <h3 class="mb-4 mt-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+            The Learning Outcomes
+          </h3>
+
+          <ul class="m-0 list-disc space-y-1.5 pl-7 font-sans text-sm leading-[1.8] text-vb-text sm:text-base">
+            {outcomes.map((item) => (
+              <li class="pl-1">{item}</li>
+            ))}
+          </ul>
+        </section>
+
+      </div>
+    </section>
+
+  </main>
+</Layout>

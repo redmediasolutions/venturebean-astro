@@ -22,7 +22,7 @@ come from the Content Manager admin panel (Firebase).
 
 ## Where the logo images live
 
-All client logos are stored on Amazon S3 (bucket `redmediaassets`, folder `venturebean/logos/`):
+All client logos are stored on Cloudflare R2 (bucket `red-media=-ssets`, folder `venturebean/logos/`):
 
 - Logos added in the Content Manager (Media / featured image) are uploaded straight to S3.
 - Logos that were imported earlier into Firebase Storage were moved with

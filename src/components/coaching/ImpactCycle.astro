@@ -1,453 +1,158 @@
+
 ---
 /**
- * Coaching page: “The 5-Step Coaching Impact Cycle” section.
+ * Coaching page – The 5-Step Coaching Impact Cycle
+ * Astro + Tailwind CSS v4
  */
+
+const steps = [
+  {
+    number: "01",
+    title: "Baseline",
+    icon: "search",
+    points: [
+      "Understand your context: Identify current challenges, evaluate current competencies, behaviours",
+    ],
+  },
+  {
+    number: "02",
+    title: "Benchmark",
+    icon: "check",
+    points: [
+      "Define focus areas: Prioritise what will create the most impact",
+      "Clarify Vision, values, goals",
+    ],
+  },
+  {
+    number: "03",
+    title: "Analyse, Action Plan",
+    icon: "clipboard",
+    points: [
+      "Work through real situations: Apply insights directly to ongoing business decisions",
+      "Identify impact on business, self and development areas",
+      "Create SMART goals, action plans",
+    ],
+  },
+  {
+    number: "04",
+    title: "Implement",
+    icon: "clipboard",
+    points: [
+      "Build new patterns: Strengthen behaviours that improve outcomes",
+    ],
+  },
+  {
+    number: "05",
+    title: "Sustain",
+    icon: "chart",
+    points: [
+      "Track progress: Measure improvement in decision-making and execution",
+      "Embed learning and outcomes into leadership routines",
+    ],
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-f859073 e-flex e-con-boxed e-con e-parent"
-  data-id="f859073"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-4882a8c vb-widget vb-widget-heading"
-      data-id="4882a8c"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="heading.default"
-    >
-      <div class="vb-widget-container">
-        <h2 class="vb-heading-title vb-size-default">The 5-Step Coaching Impact Cycle</h2>
-      </div>
+<section class="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-vb px-5 sm:px-8 lg:px-10">
+
+    <!-- Section heading -->
+    <div class="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
+      <span class="mb-4 inline-flex items-center gap-3 font-sans text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+        <span class="h-[2px] w-9 bg-vb-blue"></span>
+        Our Coaching Framework
+        <span class="h-[2px] w-9 bg-vb-blue"></span>
+      </span>
+
+      <h2 class="font-heading text-3xl font-bold leading-tight tracking-tight text-vb-navy sm:text-4xl lg:text-5xl">
+        The 5-Step Coaching Impact Cycle
+      </h2>
+
+      <p class="mt-5 font-heading text-xl font-semibold text-vb-text sm:text-2xl">
+        From Insight to <span class="text-vb-blue">Impact</span>.
+        From Potential to <span class="text-vb-blue">Performance</span>.
+      </p>
     </div>
-    <div
-      class="vb-element vb-element-e8a7dde vb-widget vb-widget-text-editor"
-      data-id="e8a7dde"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="text-editor.default"
-    >
-      <div class="vb-widget-container">
-        <p>
-          From Insight to&nbsp;<span
-            class="text-brand-blue font-bold cursor-text"
-            contenteditable="true"
-            spellcheck="false"
-            data-stitch-editable-idx="6"
-            data-stitch-added-classes="cursor-text">Impact</span
-          >. From Potential to&nbsp;<span
-            class="text-brand-blue font-bold cursor-text"
-            contenteditable="true"
-            spellcheck="false"
-            data-stitch-editable-idx="7"
-            data-stitch-added-classes="cursor-text">Performance</span
-          >.
-        </p>
-      </div>
-    </div>
-    <div
-      class="vb-element vb-element-0d1d226 e-con-full e-grid e-con e-child"
-      data-id="0d1d226"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-4f19294 e-con-full e-flex e-con e-child"
-        data-id="4f19294"
-        data-element_type="container"
-        data-e-type="container"
-        data-settings={'{"background_background":"classic"}'}
-      >
-        <div
-          class="vb-element vb-element-42b401e vb-view-framed vb-shape-circle vb-widget vb-widget-icon"
-          data-id="42b401e"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="icon.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-icon-wrapper">
-              <div class="vb-icon"><i aria-hidden="true" class="fas fa-search"></i></div>
-            </div>
+
+    <!-- Five steps -->
+    <div class="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+
+      {steps.map((step) => (
+        <article class="group relative flex min-w-0 flex-col rounded-vb-lg border border-slate-200 bg-white px-5 py-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-vb-blue/30 hover:shadow-vb-card sm:px-6">
+
+          <!-- Step icon -->
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-vb-blue/20 bg-vb-blue-soft text-vb-blue transition-all duration-300 group-hover:border-vb-blue group-hover:bg-vb-blue group-hover:text-white">
+
+            {step.icon === "search" && (
+              <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8" />
+                <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            )}
+
+            {step.icon === "check" && (
+              <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                <path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+
+            {step.icon === "clipboard" && (
+              <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" aria-hidden="true">
+                <rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.8" />
+                <path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 14h7M8.5 18h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            )}
+
+            {step.icon === "chart" && (
+              <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" aria-hidden="true">
+                <path d="M3 20h18M5 16l5-5 4 3 6-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M15 6h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
           </div>
-        </div>
-        <div
-          class="vb-element vb-element-6cce421 vb-widget vb-widget-heading"
-          data-id="6cce421"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="heading.default"
-        >
-          <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">Baseline</h2></div>
-        </div>
-        <div
-          class="vb-element vb-element-5532c09 vb-widget-divider--view-line vb-widget vb-widget-divider"
-          data-id="5532c09"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="divider.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-divider"><span class="vb-divider-separator"> </span></div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-4dac2a4 vb-widget vb-widget-text-editor"
-          data-id="4dac2a4"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="text-editor.default"
-        >
-          <div class="vb-widget-container">
-            <ul>
-              <li>Understand your context: Identify current challenges, evaluate current competencies, behaviours</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-279ea06 e-con-full e-flex e-con e-child"
-        data-id="279ea06"
-        data-element_type="container"
-        data-e-type="container"
-        data-settings={'{"background_background":"classic"}'}
-      >
-        <div
-          class="vb-element vb-element-8c5deb9 vb-view-framed vb-shape-circle vb-widget vb-widget-icon"
-          data-id="8c5deb9"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="icon.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-icon-wrapper">
-              <div class="vb-icon"><i aria-hidden="true" class="far fa-check-circle"></i></div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-996edd6 vb-widget vb-widget-heading"
-          data-id="996edd6"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="heading.default"
-        >
-          <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">Benchmark</h2></div>
-        </div>
-        <div
-          class="vb-element vb-element-3fa2013 vb-widget-divider--view-line vb-widget vb-widget-divider"
-          data-id="3fa2013"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="divider.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-divider"><span class="vb-divider-separator"> </span></div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-77158c5 vb-widget vb-widget-text-editor"
-          data-id="77158c5"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="text-editor.default"
-        >
-          <div class="vb-widget-container">
-            <ul>
-              <li>Define focus areas: Prioritise what will create the most impact</li><li>
-                Clarify Vision, values, goals
+
+          <!-- Step number -->
+          <span class="mt-5 text-center font-sans text-[11px] font-bold tracking-[0.18em] text-vb-blue/60">
+            STEP {step.number}
+          </span>
+
+          <!-- Step title -->
+          <h3 class="mt-2 min-h-12 text-center font-heading text-xl font-bold leading-tight text-vb-navy">
+            {step.title}
+          </h3>
+
+          <!-- Divider -->
+          <div class="mx-auto my-4 h-[2px] w-12 bg-vb-blue/40 transition-all duration-300 group-hover:w-20 group-hover:bg-vb-blue"></div>
+
+          <!-- Step descriptions -->
+          <ul class="space-y-3 font-sans text-sm leading-[1.7] text-vb-text">
+            {step.points.map((point) => (
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.65em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-vb-blue">
+                {point}
               </li>
-            </ul>
-          </div>
+            ))}
+          </ul>
+
+        </article>
+      ))}
+
+    </div>
+
+    <!-- Closing statement -->
+    <div class="mt-10 rounded-vb-lg border border-vb-blue/10 bg-vb-blue-soft px-6 py-7 sm:mt-12 sm:px-9 sm:py-8">
+      <div class="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-vb-blue text-white">
+          <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" aria-hidden="true">
+            <path d="M3 17 9 11l4 4 8-9M15 6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </div>
-      </div>
-      <div
-        class="vb-element vb-element-ccf1d24 e-con-full e-flex e-con e-child"
-        data-id="ccf1d24"
-        data-element_type="container"
-        data-e-type="container"
-        data-settings={'{"background_background":"classic"}'}
-      >
-        <div
-          class="vb-element vb-element-1a13304 vb-view-framed vb-shape-circle vb-widget vb-widget-icon"
-          data-id="1a13304"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="icon.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-icon-wrapper">
-              <div class="vb-icon"><i aria-hidden="true" class="fas fa-clipboard-check"></i></div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-69fbf5a vb-widget vb-widget-heading"
-          data-id="69fbf5a"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="heading.default"
-        >
-          <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">Analyse, Action Plan</h2></div>
-        </div>
-        <div
-          class="vb-element vb-element-6b1e68f vb-widget-divider--view-line vb-widget vb-widget-divider"
-          data-id="6b1e68f"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="divider.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-divider"><span class="vb-divider-separator"> </span></div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-d555874 vb-widget vb-widget-text-editor"
-          data-id="d555874"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="text-editor.default"
-        >
-          <div class="vb-widget-container">
-            <ul>
-              <li>Work through real situations: Apply insights directly to ongoing business decisions</li><li>
-                Identify impact on business, self and development areas
-              </li><li>Create SMART goals, action plans</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-c0d9b9f e-con-full e-flex e-con e-child"
-        data-id="c0d9b9f"
-        data-element_type="container"
-        data-e-type="container"
-        data-settings={'{"background_background":"classic"}'}
-      >
-        <div
-          class="vb-element vb-element-714c5e6 vb-view-framed vb-shape-circle vb-widget vb-widget-icon"
-          data-id="714c5e6"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="icon.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-icon-wrapper">
-              <div class="vb-icon"><i aria-hidden="true" class="fas fa-clipboard-check"></i></div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-af6599b vb-widget vb-widget-heading"
-          data-id="af6599b"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="heading.default"
-        >
-          <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">Implement</h2></div>
-        </div>
-        <div
-          class="vb-element vb-element-65a2949 vb-widget-divider--view-line vb-widget vb-widget-divider"
-          data-id="65a2949"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="divider.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-divider"><span class="vb-divider-separator"> </span></div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-0f265de vb-widget vb-widget-text-editor"
-          data-id="0f265de"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="text-editor.default"
-        >
-          <div class="vb-widget-container">
-            <ul><li>Build new patterns: Strengthen behaviours that improve outcomes</li></ul>
-          </div>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-62a1574 e-con-full e-flex e-con e-child"
-        data-id="62a1574"
-        data-element_type="container"
-        data-e-type="container"
-        data-settings={'{"background_background":"classic"}'}
-      >
-        <div
-          class="vb-element vb-element-51a2b42 vb-view-framed vb-shape-circle vb-widget vb-widget-icon"
-          data-id="51a2b42"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="icon.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-icon-wrapper">
-              <div class="vb-icon"><i aria-hidden="true" class="fas fa-clipboard-check"></i></div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-909f25f vb-widget vb-widget-heading"
-          data-id="909f25f"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="heading.default"
-        >
-          <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">Sustain</h2></div>
-        </div>
-        <div
-          class="vb-element vb-element-4b98c98 vb-widget-divider--view-line vb-widget vb-widget-divider"
-          data-id="4b98c98"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="divider.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-divider"><span class="vb-divider-separator"> </span></div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-adf9f73 vb-widget vb-widget-text-editor"
-          data-id="adf9f73"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="text-editor.default"
-        >
-          <div class="vb-widget-container">
-            <ul>
-              <li>Track progress: Measure improvement in decision-making and execution</li><li>
-                Embed learning and outcomes into leadership routines
-              </li>
-            </ul>
-          </div>
-        </div>
+
+        <h3 class="font-heading text-xl font-bold leading-relaxed text-vb-navy sm:text-2xl">
+          This ensures coaching translates into visible, measurable change
+        </h3>
       </div>
     </div>
-    <div
-      class="vb-element vb-element-40ca526 e-con-full e-flex e-con e-child"
-      data-id="40ca526"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-c1ab280 vb-position-inline-start vb-view-default vb-mobile-position-block-start vb-widget vb-widget-icon-box"
-        data-id="c1ab280"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="icon-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-icon-box-wrapper">
-            <div class="vb-icon-box-icon">
-              <span class="vb-icon"> <i aria-hidden="true" class="fas fa-chart-line"></i> </span>
-            </div>
-            <div class="vb-icon-box-content">
-              <h3 class="vb-icon-box-title">
-                <span> This ensures coaching translates into visible, measurable change </span>
-              </h3>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+
   </div>
-</div>
-
-<style is:global>
-  /* 5-Step Coaching Impact Cycle: fix overflowing card content and padding. */
-  .vb-element.vb-element-0d1d226.e-con.e-grid {
-    --e-con-grid-template-columns: repeat(5, minmax(0, 1fr));
-    --e-con-grid-template-rows: auto;
-    --gap: 20px 20px;
-    --row-gap: 20px;
-    --column-gap: 20px;
-    align-items: stretch;
-  }
-
-  .vb-element.vb-element-0d1d226 > .vb-element.e-con.e-child {
-    --padding-top: 28px;
-    --padding-bottom: 24px;
-    --padding-left: 20px;
-    --padding-right: 20px;
-    --justify-content: flex-start;
-    --gap: 12px 12px;
-    --row-gap: 12px;
-    min-width: 0;
-    height: 100%;
-    overflow-wrap: anywhere;
-  }
-
-  /* Step headings: no fixed 44px line-height, no negative margins. */
-  .vb-element.vb-element-0d1d226 .vb-widget-heading > .vb-widget-container {
-    margin: 0 !important;
-  }
-  .vb-element.vb-element-0d1d226 .vb-widget-heading .vb-heading-title {
-    line-height: 1.3 !important;
-    text-align: center;
-  }
-
-  .vb-element.vb-element-0d1d226 .vb-widget-divider > .vb-widget-container {
-    margin: 0 !important;
-  }
-
-  /* Bullet lists: remove negative margins that pushed text outside the card. */
-  .vb-element.vb-element-0d1d226 .vb-widget-text-editor {
-    width: 100%;
-  }
-  .vb-element.vb-element-0d1d226 .vb-widget-text-editor > .vb-widget-container {
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  .vb-element.vb-element-0d1d226 .vb-widget-text-editor ul {
-    margin: 0;
-    padding-left: 1.1rem;
-  }
-  .vb-element.vb-element-0d1d226 .vb-widget-text-editor li {
-    line-height: 1.5;
-  }
-  .vb-element.vb-element-0d1d226 .vb-widget-text-editor li + li {
-    margin-top: 6px;
-  }
-
-  /* Byline box below the cards ("This ensures coaching translates..."). */
-  .vb-element.vb-element-40ca526.e-con.e-child {
-    --padding-top: 20px;
-    --padding-bottom: 20px;
-    --padding-left: 24px;
-    --padding-right: 24px;
-    --align-items: center;
-    --margin-top: 32px;
-  }
-  .vb-element.vb-element-c1ab280 .vb-icon-box-title {
-    margin: 0;
-    line-height: 1.4;
-  }
-
-  @media (max-width: 767px) {
-    .vb-element.vb-element-40ca526.e-con.e-child {
-      --padding-left: 18px;
-      --padding-right: 18px;
-    }
-    .vb-element.vb-element-c1ab280 .vb-icon-box-title {
-      font-size: 17px !important;
-    }
-  }
-
-  @media (max-width: 1200px) {
-    .vb-element.vb-element-0d1d226.e-con.e-grid {
-      --e-con-grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 767px) {
-    .vb-element.vb-element-0d1d226.e-con.e-grid {
-      --e-con-grid-template-columns: repeat(1, minmax(0, 1fr));
-    }
-  }
-</style>
+</section>

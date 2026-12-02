@@ -1,87 +1,102 @@
+
 ---
 /**
- * Heading and icon tiles (same design as "Why Businesses Choose VentureBean"
- * on the Consulting page). Icons are Font Awesome classes.
+ * Reusable heading and icon tiles.
+ * Astro + Tailwind CSS v4
  */
+
 interface Props {
   title: string;
   subtitle?: string;
-  tiles: { icon: string; text: string }[];
+  tiles: {
+    icon: string;
+    text: string;
+  }[];
 }
-const { title, subtitle = '', tiles } = Astro.props;
+
+const { title, subtitle = "", tiles } = Astro.props;
 ---
 
-<div
-  class="vb-element vb-element-6d8363c e-flex e-con-boxed e-con e-parent"
-  data-id="6d8363c"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-<div
-      class="vb-element vb-element-2cfa71a e-con-full e-flex e-con e-child"
-      data-id="2cfa71a"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-978a0c7 vb-widget vb-widget-heading"
-        data-id="978a0c7"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="heading.default"
-      >
-        <div class="vb-widget-container">
-          <h2 class="vb-heading-title vb-size-default">{title}</h2>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-5530fd4 vb-widget vb-widget-heading"
-        data-id="5530fd4"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="heading.default"
-      >
-        <div class="vb-widget-container">
-          <h3 class="vb-heading-title vb-size-default">{subtitle}</h3>
-        </div>
-      </div>
+<section class="w-full overflow-hidden bg-vb-navy py-16 text-white sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-vb px-5 sm:px-8 lg:px-10">
+
+    <!-- Section heading -->
+    <div class="mb-10 max-w-3xl sm:mb-14">
+      <h2 class="font-heading text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+        {title}
+      </h2>
+
+      {subtitle && (
+        <p class="mt-5 !font-heading !text-lg !font-medium leading-relaxed text-white/75 sm:text-xl">
+          {subtitle}
+        </p>
+      )}
     </div>
-<div
-      class="vb-element vb-element-e67ade1 e-con-full e-grid e-con e-child"
-      data-id="e67ade1"
-      data-element_type="container"
-      data-e-type="container"
-    >
-{tiles.map((tile) => (
-<div
-        class="vb-element vb-element-843794b e-con-full e-flex e-con e-child"
-        data-id="843794b"
-        data-element_type="container"
-        data-e-type="container"
-        data-settings={'{"background_background":"classic"}'}
-      >
-        <div
-          class="vb-element vb-element-4a2464a vb-view-default vb-position-block-start vb-mobile-position-block-start vb-widget vb-widget-icon-box"
-          data-id="4a2464a"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="icon-box.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-icon-box-wrapper">
-              <div class="vb-icon-box-icon">
-                <span class="vb-icon"> <i aria-hidden="true" class={tile.icon}></i> </span>
-              </div>
-              <div class="vb-icon-box-content">
-                <h3 class="vb-icon-box-title"><span>{tile.text}</span></h3>
-              </div>
-            </div>
+
+    <!-- Icon tiles -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {tiles.map((tile, index) => (
+        <article class="group flex min-h-[150px] items-center gap-5 rounded-vb-lg border border-white/10 bg-white/[0.06] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-vb-blue-light/40 hover:bg-white/[0.10] hover:shadow-lg sm:p-7">
+
+          <!-- Icon -->
+          <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-vb-blue/30 text-vb-blue-light transition-all duration-300 group-hover:bg-vb-blue group-hover:text-white">
+            {tile.icon === "growth" && (
+              <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7" aria-hidden="true">
+                <path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M15 7h4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+
+            {tile.icon === "leadership" && (
+              <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M4.5 20a7.5 7.5 0 0 1 15 0M12 2v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            )}
+
+            {tile.icon === "strategy" && (
+              <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+              </svg>
+            )}
+
+            {tile.icon === "team" && (
+              <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7" aria-hidden="true">
+                <circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 15a5 5 0 0 1 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            )}
+
+            {tile.icon === "performance" && (
+              <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7" aria-hidden="true">
+                <path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+
+            {tile.icon === "transformation" && (
+              <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7" aria-hidden="true">
+                <path d="M20 7h-6V1M4 17h6v6M5.6 9a7 7 0 0 1 11.7-2L20 9M4 15l2.7 2a7 7 0 0 0 11.7-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+
+            {!["growth", "leadership", "strategy", "team", "performance", "transformation"].includes(tile.icon) && (
+              <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
           </div>
-        </div>
-      </div>
-))}
-</div>
+
+          <!-- Tile text -->
+          <h3 class="!font-heading !text-lg !font-medium leading-snug text-white transition-colors group-hover:text-vb-blue-light sm:text-xl">
+            {tile.text}
+          </h3>
+
+        </article>
+      ))}
+    </div>
+
   </div>
-</div>
+</section>

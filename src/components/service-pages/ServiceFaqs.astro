@@ -1,85 +1,91 @@
+
 ---
 /**
- * Frequently asked questions (same design as the Consulting page FAQs).
+ * Reusable FAQ accordion.
+ * Astro + Tailwind CSS v4
  */
+
 interface Props {
   title?: string;
-  faqs: { q: string; a: string }[];
+  faqs: {
+    q: string;
+    a: string;
+  }[];
 }
-const { title = 'Frequently Asked Questions', faqs } = Astro.props;
+
+const { title = "Frequently Asked Questions", faqs } = Astro.props;
 ---
 
-<div
-  class="vb-element vb-element-47dbeb7 e-flex e-con-boxed e-con e-child"
-  data-id="47dbeb7"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-8951d33 vb-widget vb-widget-heading"
-      data-id="8951d33"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="heading.default"
-    >
-      <div class="vb-widget-container">
-        <h2 class="vb-heading-title vb-size-default">{title}</h2>
-      </div>
+<section class="w-full bg-vb-light py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-vb px-5 sm:px-8 lg:px-10">
+
+    <!-- Section heading -->
+    <div class="mb-10 max-w-3xl sm:mb-14">
+      <span class="mb-4 inline-flex items-center gap-3 font-sans text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+        <span class="h-[2px] w-9 bg-vb-blue"></span>
+        FAQs
+      </span>
+
+      <h2 class="font-heading text-3xl font-bold leading-tight tracking-tight text-vb-navy sm:text-4xl lg:text-5xl">
+        {title}
+      </h2>
     </div>
-    <div
-      class="vb-element vb-element-bef772c vb-widget vb-widget-n-accordion"
-      data-id="bef772c"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-settings={'{"default_state":"expanded","max_items_expended":"one","n_accordion_animation_duration":{"unit":"ms","size":400,"sizes":[]}}'}
-      data-widget_type="nested-accordion.default"
-    >
-      <div class="vb-widget-container">
-        <div
-          class="e-n-accordion"
-          aria-label="Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys"
+
+    <!-- FAQ accordion -->
+    <div class="mx-auto max-w-4xl space-y-3">
+      {faqs.map((faq, index) => (
+        <details
+          class="group overflow-hidden rounded-vb-lg border border-slate-200 bg-white shadow-sm transition-all duration-300 open:border-vb-blue/30 open:shadow-vb-card"
+          name="venturebean-faq"
+          open={index === 0}
         >
-{faqs.map((faq) => (
-<details class="e-n-accordion-item">
-            <summary
-              class="e-n-accordion-item-title"
-              data-accordion-index="1"
-              tabindex="0"
-              aria-expanded="false"
-             
-            >
-              <span class="e-n-accordion-item-title-header"
-                ><div class="e-n-accordion-item-title-text">{faq.q}</div></span
-              >
-              <span class="e-n-accordion-item-title-icon">
-                <span class="e-opened"><i aria-hidden="true" class="fas fa-minus"></i></span>
-                <span class="e-closed"><i aria-hidden="true" class="fas fa-plus"></i></span>
-              </span>
-            </summary>
-            <div
-              role="region"
-             
-              class="vb-element vb-element-c0d6ede e-con-full e-flex e-con e-child"
-              data-id="c0d6ede"
-              data-element_type="container"
-              data-e-type="container"
-            >
-              <div
-                class="vb-element vb-element-7470105 vb-widget vb-widget-text-editor"
-                data-id="7470105"
-                data-element_type="widget"
-                data-e-type="widget"
-                data-widget_type="text-editor.default"
-              >
-                <div class="vb-widget-container"><p>{faq.a}</p></div>
-              </div>
+  
+<summary class="!grid !w-full !grid-cols-[minmax(0,1fr)_36px] !items-center !gap-4 !cursor-pointer !list-none !px-5 !py-5 sm:!px-7 sm:!py-6 [&::-webkit-details-marker]:!hidden">
+
+  <!-- Question and number -->
+  <span class="!flex !min-w-0 !items-center !gap-4">
+    <span class="!hidden !shrink-0 !font-sans !text-xs !font-bold !tracking-wider !text-vb-blue/60 sm:!block">
+      {String(index + 1).padStart(2, "0")}
+    </span>
+
+    <span class="!block !min-w-0 !font-heading !text-lg !font-bold !leading-snug !text-vb-navy !transition-colors group-open:!text-vb-blue sm:!text-xl">
+      {faq.q}
+    </span>
+  </span>
+
+  <!-- Arrow: fixed right column -->
+  <span class="!flex !size-9 !shrink-0 !items-center !justify-center !justify-self-end !rounded-full !bg-vb-blue-soft !text-vb-blue !transition-all !duration-300 group-open:!rotate-180 group-open:!bg-vb-blue group-open:!text-white">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      class="!block !size-5"
+      aria-hidden="true"
+    >
+      <path
+        d="m6 9 6 6 6-6"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </span>
+
+</summary>
+
+
+
+          <!-- Answer -->
+          <div class="px-5 pb-6 sm:px-7 sm:pb-7">
+            <div class="border-t border-slate-100 pt-5 sm:ml-9">
+              <p class="font-sans text-sm leading-[1.9] text-vb-text sm:text-base">
+                {faq.a}
+              </p>
             </div>
-          </details>
-))}
-</div>
-      </div>
+          </div>
+        </details>
+      ))}
     </div>
+
   </div>
-</div>
+</section>

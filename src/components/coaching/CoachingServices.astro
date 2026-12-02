@@ -1,58 +1,136 @@
+
 ---
 /**
- * Coaching page: “Our Coaching services” section.
+ * Coaching page – Our Coaching Services
+ * Includes all coaching programmes.
+ * Astro + Tailwind CSS v4
  */
+
+import ProgramSection from "./ProgramSection.astro";
+
+const programs = [
+  {
+    id: "executive",
+    title: "Executive Coaching",
+    description:
+      "Helps leaders strengthen their ability to manage complexity, lead teams effectively, and make better business decisions.",
+    idealFor: [
+      "CEOs and Managing Director",
+      "Business Heads",
+      "Functional Leaders",
+    ],
+    areas: [
+      "Strategic leadership",
+      "Executive presence",
+      "Leadership communication",
+      "Stakeholder management",
+      "Team alignment",
+      "Decision making",
+      "Conflict management",
+      "Performance leadership",
+      "Leadership effectiveness",
+      "Organaisational infuence",
+    ],
+  },
+  {
+    id: "leadership",
+    title: "Leadership Coaching",
+    description:
+      "Helps professionals improve their ability to lead teams, manage performance, communicate clearly, and build ownership across functions.",
+    idealFor: [
+      "Senior Managers",
+      "Department Heads",
+      "First-Time Managers",
+    ],
+    areas: [
+      "Team leadership",
+      "Communication skills",
+      "Performance management",
+      "Delegation",
+      "Accountability",
+      "Collaboration",
+      "Leadership confidence",
+      "Time & priority management",
+    ],
+  },
+  {
+    id: "business",
+    title: "Business Coaching",
+    description:
+      "Business coaching to build, scale, and lead impactfully, while managing change for sustainable growth.",
+    idealFor: [],
+    areas: [],
+  },
+  {
+    id: "sales",
+    title: "Sales/Performance Coaching",
+    description:
+      "Sales and performance coaching.",
+    idealFor: [],
+    areas: [],
+  },
+  {
+    id: "career",
+    title: "Career/Transition Coaching",
+    description:
+      "Career and transition coaching.",
+    idealFor: [],
+    areas: [],
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-d17be3e e-flex e-con-boxed e-con e-parent"
-  data-id="d17be3e"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-0467c19 e-con-full e-flex e-con e-child"
-      data-id="0467c19"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-39952e6 vb-widget vb-widget-heading"
-        data-id="39952e6"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="heading.default"
-      >
-        <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">Our Coaching services</h2></div>
+<!-- Coaching Services Introduction -->
+<section class="w-full bg-white py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-vb px-2 sm:px-8 lg:px-10">
+
+    <div class="grid grid-cols-1 gap-2 lg:grid-cols-[0.7fr_1.3fr] lg:gap-5">
+
+      <!-- Heading -->
+      <div>
+        <span class="mb-4 inline-flex items-center gap-3 font-sans text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+          <span class="h-[2px] w-9 bg-vb-blue"></span>
+          Our Approach
+        </span>
+
+        <h2 class="font-heading text-3xl font-bold leading-tight tracking-tight text-vb-navy sm:text-4xl lg:text-5xl">
+          Our Coaching Services
+        </h2>
       </div>
-      <div
-        class="vb-element vb-element-e8421ed vb-widget vb-widget-text-editor"
-        data-id="e8421ed"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="text-editor.default"
-      >
-        <div class="vb-widget-container">
-          <p>
-            <span style="font-weight: 400;"
-              >Our coaching build the capabilities required for sustainable business growth, leadership excellence, and
-              long-term performance.
-            </span><span style="font-weight: 400;"
-              >We focus on practical, high-impact competencies enabling individuals, teams, businesses and teams to
-              thrive in dynamic environments.
-            </span><span style="font-weight: 400;"
-              >Each program is structured and customised for based on our proprietary Coaching Methodology after
-              Baselining and Benchmarking, to align with the specific needs, goals and context of the individual or
-              organisation.</span>
-          </p><p>
-            <span style="font-weight: 400;"
-              >The programs outlined below represent key areas of focus and can be adapted, combined, or expanded to
-              meet specific individual, team, or organisational requirements.</span>
-          </p>
-        </div>
+
+      <!-- Description -->
+      <div class="space-y-6 font-sans text-[15px] leading-[1.9] text-vb-text sm:text-base">
+        <p>
+          Our coaching build the capabilities required for sustainable business growth, leadership excellence, and
+          long-term performance. We focus on practical, high-impact competencies enabling individuals, teams,
+          businesses and teams to thrive in dynamic environments.
+        </p>
+
+        <p>
+          Each program is structured and customised for based on our proprietary Coaching Methodology after
+          Baselining and Benchmarking, to align with the specific needs, goals and context of the individual or
+          organisation.
+        </p>
+
+        <p>
+          The programs outlined below represent key areas of focus and can be adapted, combined, or expanded to
+          meet specific individual, team, or organisational requirements.
+        </p>
       </div>
+
     </div>
   </div>
+</section>
+
+<!-- Coaching Programmes -->
+<div class="w-full">
+  {programs.map((program) => (
+    <ProgramSection
+      id={program.id}
+      title={program.title}
+      description={program.description}
+      idealFor={program.idealFor}
+      areas={program.areas}
+    />
+  ))}
 </div>

@@ -1,45 +1,64 @@
+
 ---
 /**
- * Consulting page: frameworks section.
+ * Consulting page: Frameworks section.
  */
+
+const frameworks = [
+  "PPTG Framework",
+  "DMAICR Methodology",
+  "Business Scalability Assessment",
+  "Z Framework",
+];
 ---
 
-<div
-  class="vb-element vb-element-045dab9 e-flex e-con-boxed e-con e-parent"
-  data-id="045dab9"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-bd6f4a8 vb-widget__width-initial vb-widget vb-widget-text-editor"
-      data-id="bd6f4a8"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="text-editor.default"
-    >
-      <div class="vb-widget-container">
-        <p class="p1">
-          Our consulting engagements are supported by VentureBean’s proprietary frameworks and methodologies, including
-          the <span class="s1"><b>PPTG Framework</b></span>, DMAICR Methodology, <span class="s1"
-            ><b>Business Scalability Assessment</b></span
-          >, and <span class="s1"><b>Z Framework</b></span>.
-        </p><p class="p1">
-          These frameworks help organisations improve business performance, strengthen leadership capability, optimise
-          operations, and build scalable businesses. The result is a practical, outcome-focused consulting approach that
-          helps businesses improve performance, strengthen leadership, optimise operations, and build sustainable
-          growth.
+<section class="w-full bg-white px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
+  <div class="mx-auto grid w-full max-w-[1400px] gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
+
+    <!-- Introduction -->
+    <div>
+      <span class="font-sans text-xs font-bold uppercase tracking-[0.18em] text-vb-blue">
+        Our Methodologies
+      </span>
+
+      <h2 class="mt-3 !font-heading !text-3xl !font-bold leading-tight text-vb-navy sm:text-4xl">
+        Frameworks That Drive Sustainable Business Growth
+      </h2>
+
+      <div class="mt-6 space-y-5 font-sans text-base leading-relaxed text-vb-text sm:text-lg">
+        <p>
+          Our consulting engagements are supported by VentureBean’s proprietary frameworks and methodologies,
+          including the <strong class="font-semibold text-vb-navy">PPTG Framework</strong>,
+          DMAICR Methodology,
+          <strong class="font-semibold text-vb-navy">Business Scalability Assessment</strong>,
+          and <strong class="font-semibold text-vb-navy">Z Framework</strong>.
+        </p>
+
+        <p>
+          These frameworks help organisations improve business performance, strengthen leadership capability,
+          optimise operations, and build scalable businesses. The result is a practical, outcome-focused consulting
+          approach that helps businesses improve performance, strengthen leadership, optimise operations, and build
+          sustainable growth.
         </p>
       </div>
     </div>
-    <div
-      class="vb-element vb-element-52c7203 e-con-full e-flex e-con e-child"
-      data-id="52c7203"
-      data-element_type="container"
-      data-e-type="container"
-      data-settings={'{"background_background":"classic"}'}
-    >
+
+    <!-- Framework cards -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {frameworks.map((framework, index) => (
+        <div class="group relative flex min-h-36 flex-col justify-between overflow-hidden rounded-xl border border-vb-blue/10 bg-vb-blue-soft p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-vb-card">
+          <span class="font-heading text-3xl font-bold text-vb-blue/20">
+            0{index + 1}
+          </span>
+
+          <h3 class="mt-6 font-heading text-xl font-bold leading-snug text-vb-navy transition-colors group-hover:text-vb-blue">
+            {framework}
+          </h3>
+
+          <span class="absolute -bottom-8 -right-6 size-24 rounded-full border-[14px] border-vb-blue/5 transition-transform duration-300 group-hover:scale-125"></span>
+        </div>
+      ))}
     </div>
+
   </div>
-</div>
+</section>

@@ -1,0 +1,123 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+
+const gameImage = "/assets/uploads/2024/07/36-hours.png";
+
+const gameDetails = [
+  "The construction of a dam on the river Samastha has endangered the entire Tavanshi Forest, including the survival of a lost tribe.",
+  "As part of a rescue attempt, participants need to plan and execute an expedition in the hope of gathering evidence, sighting the tribe and returning to base camp with conclusive evidence.",
+  "Participants have to team up, carefully choose their routes, supplies, and the team strategy to battle out the various forces of nature, as they rough it out in the jungle.",
+];
+
+const methods = [
+  "Extremely high energy game play",
+  "Reflection on behavior & performance",
+  "Detailed and contextual debrief",
+];
+
+const outcomes = [
+  "Planning & goal setting",
+  "Effective time management",
+  "Effective management of resources",
+  "Situational leadership",
+  "Balancing individual goals and team goals",
+  "Re-scheduling and planning real time",
+];
+---
+
+<Layout
+  page="clients"
+  description="An immersive management board game focused on planning, goal setting, time management and balancing individual and team goals."
+>
+  <main class="!w-full !bg-white">
+
+    <!-- Page heading -->
+    <section class="!w-full !bg-white">
+      <div class="mx-auto w-full max-w-vb px-5 py-8 text-center sm:px-8 sm:py-10">
+        <h1 class="m-0 font-heading text-3xl font-bold leading-tight text-vb-navy sm:text-4xl lg:text-5xl">
+          Management Board Games
+        </h1>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="!w-full !bg-vb-light">
+      <div class="mx-auto grid w-full max-w-vb grid-cols-1 items-center gap-8 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-14">
+
+        <div class="order-2 max-w-xl lg:order-1">
+          <h2 class="m-0 font-heading text-3xl font-bold leading-tight text-vb-navy sm:text-4xl">
+            36 HOURS
+          </h2>
+
+          <p class="mb-0 mt-3 font-sans text-sm leading-[1.8] text-vb-text sm:text-base">
+            Be part of a rescue expedition to a remote tribal area to conserve the environment. Learning outcomes include Planning, goal setting, time management and balancing individual and team goals.
+          </p>
+        </div>
+
+        <div class="order-1 w-full lg:order-2">
+          <div class="relative aspect-[7/5] w-full overflow-hidden rounded-vb-lg bg-vb-navy">
+            <img
+              src={gameImage}
+              alt="36 Hours management board game"
+              width="900"
+              height="640"
+              loading="eager"
+              decoding="async"
+              class="absolute inset-0 m-0 block h-full w-full max-w-none object-cover"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-vb-navy/20"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Game content -->
+    <section class="!w-full !bg-white">
+      <div class="mx-auto w-full max-w-5xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+
+        <!-- The Game -->
+        <section class="mb-10">
+          <h3 class="mb-4 mt-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+            The Game
+          </h3>
+
+          <ul class="m-0 list-disc space-y-2 pl-7 font-sans text-sm leading-[1.8] text-vb-text sm:text-base">
+            {gameDetails.map((item) => (
+              <li class="pl-1">{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- The Method -->
+        <section class="mb-10">
+          <h3 class="mb-4 mt-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+            The Method
+          </h3>
+
+          <ul class="m-0 list-disc space-y-1.5 pl-7 font-sans text-sm leading-[1.8] text-vb-text sm:text-base">
+            {methods.map((item) => (
+              <li class="pl-1">{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Learning Outcomes -->
+        <section>
+          <h3 class="mb-4 mt-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+            The Learning Outcomes
+          </h3>
+
+          <ul class="m-0 list-disc space-y-1.5 pl-7 font-sans text-sm leading-[1.8] text-vb-text sm:text-base">
+            {outcomes.map((item) => (
+              <li class="pl-1">{item}</li>
+            ))}
+          </ul>
+        </section>
+
+      </div>
+    </section>
+
+  </main>
+</Layout>
