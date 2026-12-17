@@ -1,0 +1,721 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+
+const assessmentSteps = [
+  {
+    number: "01",
+    title: "Define Scope and Context",
+    description:
+      "Understand the organisation, its objectives, operating environment, and the areas to be assessed.",
+    icon: "◎",
+  },
+  {
+    number: "02",
+    title: "Evaluate Across PPTG",
+    description:
+      "Assess People, Process, Technology, and Governance to understand organisational readiness.",
+    icon: "◉",
+  },
+  {
+    number: "03",
+    title: "Score Readiness for Scale",
+    description:
+      "Evaluate each dimension against practical criteria to establish a clear readiness score.",
+    icon: "◷",
+  },
+  {
+    number: "04",
+    title: "Aggregate and Analyse",
+    description:
+      "Bring individual scores together to identify patterns, strengths, and areas requiring attention.",
+    icon: "▥",
+  },
+  {
+    number: "05",
+    title: "Identify Risks and Opportunities",
+    description:
+      "Highlight capability gaps, operational constraints, and opportunities to improve performance.",
+    icon: "⌕",
+  },
+  {
+    number: "06",
+    title: "Deliver Insights and Roadmap",
+    description:
+      "Translate the findings into practical recommendations and a prioritised roadmap for action.",
+    icon: "↗",
+  },
+];
+
+const dimensions = [
+  { name: "Organisation", score: 60, color: "#2563eb", angle: -90 },
+  { name: "Sales", score: 54, color: "#4d9b36", angle: -30 },
+  { name: "Fulfilment", score: 55, color: "#0891b2", angle: 30 },
+  { name: "Delivery", score: 40, color: "#7441a5", angle: 90 },
+  { name: "People & Culture", score: 65, color: "#ea580c", angle: 150 },
+  { name: "Finance", score: 74, color: "#e4a300", angle: 210 },
+];
+
+const readinessLevels = [
+  {
+    name: "Below 50",
+    label: "Red",
+    description: "High Risk",
+    color: "red",
+    summary:
+      "Existing gaps are likely to impact business growth. These areas require immediate attention.",
+    points: [
+      "High likelihood of disruption",
+      "Critical gaps in capability or alignment",
+      "Immediate corrective action required",
+    ],
+  },
+  {
+    name: "50 to 80",
+    label: "Amber",
+    description: "Moderate Readiness",
+    color: "amber",
+    summary:
+      "Growth is possible but will face friction without focused improvements.",
+    points: [
+      "Some gaps and inconsistencies",
+      "Performance may vary under pressure",
+      "Targeted improvements recommended",
+    ],
+  },
+  {
+    name: "Above 80",
+    label: "Green",
+    description: "Strong Foundation",
+    color: "green",
+    summary:
+      "Systems and structures are aligned to support sustainable growth.",
+    points: [
+      "Low risk of disruption",
+      "Strong capability and alignment",
+      "Well-positioned to scale sustainably",
+    ],
+  },
+];
+
+const gains = [
+  {
+    title: "Scalability Insights",
+    description: "Understand your organisation's readiness to grow.",
+    icon: "▦",
+  },
+  {
+    title: "Risk and Gap Visibility",
+    description: "Identify constraints before they affect performance.",
+    icon: "◉",
+  },
+  {
+    title: "Clear Priorities",
+    description: "Know where to focus time, effort, and investment.",
+    icon: "◎",
+  },
+  {
+    title: "Prioritised Roadmap",
+    description: "Translate assessment findings into practical actions.",
+    icon: "↗",
+  },
+  {
+    title: "Operational Focus",
+    description: "Strengthen the systems that support execution.",
+    icon: "◩",
+  },
+  {
+    title: "Sustainable Growth",
+    description: "Build the foundations for long-term performance.",
+    icon: "♧",
+  },
+];
+
+const useCases = [
+  "Before expanding into new markets or segments",
+  "During periods of rapid business growth",
+  "When evaluating the feasibility of a major investment",
+  "When leadership and organisational capacity need review",
+  "When systems and processes become stretched",
+  "Before making major strategic or operational changes",
+];
+
+const colorStyles = {
+  red: {
+    bg: "bg-red-600",
+    light: "bg-red-50",
+    text: "text-red-700",
+    border: "border-red-200",
+  },
+  amber: {
+    bg: "bg-amber-500",
+    light: "bg-amber-50",
+    text: "text-amber-700",
+    border: "border-amber-200",
+  },
+  green: {
+    bg: "bg-green-600",
+    light: "bg-green-50",
+    text: "text-green-700",
+    border: "border-green-200",
+  },
+};
+---
+
+<Layout title="case-study" page="knowledge-hub">
+  <main>
+    <!-- HERO -->
+    <section class="relative isolate overflow-hidden bg-vb-navy text-white">
+      <div class="absolute inset-0 -z-10">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#08082f]/95 via-[#101044]/85 to-[#101044]/55"></div>
+        <div class="absolute right-0 top-0 h-full w-2/3 bg-[radial-gradient(ellipse_at_center,rgba(81,105,180,0.25),transparent_65%)]"></div>
+        <div class="absolute -right-10 top-0 hidden h-full w-1/2 -skew-x-12 border-x border-white/10 bg-white/[0.025] lg:block"></div>
+      </div>
+
+      <div class="mx-auto flex min-h-[360px] w-full max-w-vb items-center px-5 py-20 sm:px-8 lg:min-h-[420px]">
+        <div class="max-w-3xl">
+          <span class="inline-flex rounded-full bg-emerald-500/15 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-emerald-300 ring-1 ring-emerald-400/30">
+            Organisational readiness and growth
+          </span>
+
+          <h1 class="mt-6 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+            Scalability Assessment Framework
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
+            A structured assessment to understand how ready your organisation
+            is to scale, identify constraints, and build a stronger foundation
+            for sustainable growth.
+          </p>
+
+          <a
+            href="#assessment"
+            class="mt-8 inline-flex items-center gap-2 rounded-md bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-emerald-500"
+          >
+            Explore the framework
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="bg-[#eeeeee] px-5 py-8 sm:px-8">
+      <div class="mx-auto w-full max-w-vb">
+        <a
+          href="/toolkit/"
+          class="inline-flex items-center gap-2 rounded-md border border-vb-navy/30 bg-white px-4 py-2 text-xs font-semibold text-vb-navy transition hover:border-vb-navy hover:bg-vb-navy hover:text-white"
+        >
+          ← Back to Toolkit
+        </a>
+
+        <div class="mt-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+          <h2 class="text-2xl font-bold text-vb-navy">
+            The Pressure of Unchecked Growth
+          </h2>
+
+          <p class="mt-4 text-sm leading-7 text-vb-text">
+            Growth creates opportunity, but it also places pressure on the
+            systems, people, processes, and structures that support an
+            organisation. Without understanding its readiness, an organisation
+            can expand faster than its ability to manage complexity.
+          </p>
+
+          <p class="mt-3 text-sm leading-7 text-vb-text">
+            The Scalability Assessment Framework provides a structured way
+            to understand where your organisation stands today, identify
+            potential constraints, and determine what needs to strengthen
+            before the next stage of growth.
+          </p>
+
+          <p class="mt-3 text-sm font-semibold text-vb-navy">
+            What this framework does
+          </p>
+          <p class="mt-2 text-sm leading-7 text-vb-text">
+            It evaluates organisational readiness across People, Process,
+            Technology, and Governance, bringing together insights into a
+            consolidated view of scalability and preparedness.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW THE ASSESSMENT WORKS -->
+    <section id="assessment" class="scroll-mt-24 bg-[#f3f4f6] px-5 py-14 sm:px-8 lg:py-20">
+      <div class="mx-auto w-full max-w-vb">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold text-vb-navy sm:text-4xl">
+            How the Assessment Works
+          </h2>
+          <p class="mt-3 text-sm text-vb-text">
+            A structured, evidence-based evaluation across the organisation
+            through the PPTG lens.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+          {assessmentSteps.map((step, index) => (
+            <article class="relative rounded-lg border border-gray-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-vb-card">
+              <div class="flex items-center justify-between">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full border border-vb-blue/30 bg-vb-blue-soft text-xl text-vb-blue">
+                  {step.icon}
+                </span>
+                <span class="text-xs font-bold text-gray-400">{step.number}</span>
+              </div>
+
+              <h3 class="mt-5 text-base font-bold leading-snug text-vb-navy">
+                {step.title}
+              </h3>
+              <p class="mt-3 text-xs leading-6 text-vb-text">
+                {step.description}
+              </p>
+              {index < assessmentSteps.length - 1 && (
+                <span class="absolute -right-3 top-10 z-10 hidden text-lg text-vb-blue xl:block" aria-hidden="true">→</span>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <div class="mt-8 rounded-lg bg-white p-6">
+          <p class="text-sm leading-7 text-vb-text">
+            The assessment brings together insights from across the
+            organisation. It considers current performance, identifies
+            areas of strength and vulnerability, and translates the findings
+            into a practical view of organisational readiness.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCORING DASHBOARD -->
+    <section class="bg-[#eeeeee] px-5 py-12 sm:px-8 lg:py-20">
+      <div class="mx-auto w-full max-w-vb space-y-10">
+        <!-- Radar chart card -->
+        <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+          <div class="text-center">
+            <span class="inline-flex rounded-full bg-vb-blue-soft px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-vb-blue">
+              Illustrative example
+            </span>
+            <h2 class="mt-3 text-3xl font-bold text-vb-navy sm:text-4xl">
+              How We Score
+            </h2>
+            <p class="mt-2 text-base text-vb-text">
+              Scoring every function. Seeing the whole picture.
+            </p>
+          </div>
+
+          <div class="mt-8 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_260px]">
+            <div class="mx-auto w-full max-w-[580px]">
+              <svg
+                viewBox="0 0 520 440"
+                role="img"
+                aria-label="Illustrative radar chart showing scores across six organisational functions"
+                class="h-auto w-full"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g fill="none" stroke="#dce1e8" stroke-width="1">
+                  <polygon points="260,65 355,120 355,230 260,285 165,230 165,120" />
+                  <polygon points="260,105 330,145 330,225 260,265 190,225 190,145" />
+                  <polygon points="260,145 305,171 305,220 260,245 215,220 215,171" />
+                  <polygon points="260,185 280,197 280,220 260,231 240,220 240,197" />
+                  <path d="M260 65 V285 M165 120 L355 230 M355 120 L165 230 M165 120 L355 230" />
+                </g>
+
+                <g fill="#626575" font-size="10" text-anchor="middle">
+                  <text x="260" y="51">100</text>
+                  <text x="260" y="92">80</text>
+                  <text x="260" y="132">60</text>
+                  <text x="260" y="172">40</text>
+                  <text x="260" y="212">20</text>
+                  <text x="260" y="302">0</text>
+                </g>
+
+                <polygon
+                  points="260,137 311,151 312,214 260,241 198,194 190,161"
+                  fill="#f5b942"
+                  fill-opacity=".18"
+                  stroke="#e7a51c"
+                  stroke-width="3"
+                />
+
+                <g fill="#e7a51c">
+                  <circle cx="260" cy="137" r="5" />
+                  <circle cx="311" cy="151" r="5" />
+                  <circle cx="312" cy="214" r="5" />
+                  <circle cx="260" cy="241" r="5" />
+                  <circle cx="198" cy="194" r="5" />
+                  <circle cx="190" cy="161" r="5" />
+                </g>
+
+                <g font-size="12" font-weight="700" text-anchor="middle">
+                  <text x="260" y="25" fill="#2563eb">Organisation · 60</text>
+                  <text x="390" y="112" fill="#4d9b36">Sales · 54</text>
+                  <text x="390" y="249" fill="#0891b2">Fulfilment · 55</text>
+                  <text x="260" y="340" fill="#7441a5">Delivery · 40</text>
+                  <text x="105" y="249" fill="#ea580c">People & Culture · 65</text>
+                  <text x="105" y="112" fill="#d39a00">Finance · 74</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="space-y-5">
+              <div class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700">●</span>
+                <div>
+                  <h3 class="text-sm font-bold text-vb-navy">Scored 0–100</h3>
+                  <p class="mt-1 text-xs leading-5 text-vb-text">
+                    Each area is assessed against key criteria across the PPTG framework.
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-100 text-orange-700">◷</span>
+                <div>
+                  <h3 class="text-sm font-bold text-vb-navy">Spider Chart View</h3>
+                  <p class="mt-1 text-xs leading-5 text-vb-text">
+                    See how each function scores and where gaps exist.
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-purple-100 text-purple-700">✣</span>
+                <div>
+                  <h3 class="text-sm font-bold text-vb-navy">Easy to Compare</h3>
+                  <p class="mt-1 text-xs leading-5 text-vb-text">
+                    Compare functions, identify pressure points, and track improvement.
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">◎</span>
+                <div>
+                  <h3 class="text-sm font-bold text-vb-navy">Clarity That Drives Action</h3>
+                  <p class="mt-1 text-xs leading-5 text-vb-text">
+                    Turn scores into insights and priorities.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 border-t border-gray-100 pt-6">
+            <h3 class="text-center text-sm font-bold text-vb-navy">
+              Scoring and Readiness Levels
+            </h3>
+            <div class="mt-5 grid gap-3 sm:grid-cols-3">
+              {readinessLevels.map((level) => {
+                const style = colorStyles[level.color as keyof typeof colorStyles];
+                return (
+                  <div class={`rounded-lg ${style.light} p-4`}>
+                    <div class="flex items-center justify-between">
+                      <span class={`text-sm font-bold ${style.text}`}>{level.name}</span>
+                      <span class={`rounded-full px-2 py-1 text-[10px] font-bold text-white ${style.bg}`}>{level.label}</span>
+                    </div>
+                    <p class={`mt-3 text-sm font-bold ${style.text}`}>{level.description}</p>
+                    <p class="mt-2 text-xs leading-5 text-vb-text">{level.summary}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <!-- Readiness framework -->
+        <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+          <div class="flex items-center gap-4">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-vb-navy text-2xl text-white">
+              ◷
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-vb-navy sm:text-3xl">
+                Scoring & Readiness Framework
+              </h2>
+              <p class="mt-1 text-sm leading-6 text-vb-text">
+                The results are translated into a clear scoring system that
+                highlights levels of risk and preparedness across the organisation.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-7 grid gap-0 overflow-hidden rounded-lg border border-gray-200 md:grid-cols-3">
+            {readinessLevels.map((level) => {
+              const style = colorStyles[level.color as keyof typeof colorStyles];
+              return (
+                <div class={`border-b md:border-b-0 md:border-r last:border-r-0 ${style.border}`}>
+                  <div class={`${style.bg} px-4 py-4 text-center text-white`}>
+                    <p class="text-sm font-bold uppercase">{level.name}</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider">{level.label}</p>
+                  </div>
+                  <div class={`p-5 ${style.light}`}>
+                    <div class="text-center">
+                      <span class={`text-3xl font-bold ${style.text}`}>
+                        {level.color === "red" ? "!" : level.color === "amber" ? "◷" : "✓"}
+                      </span>
+                      <h3 class={`mt-2 text-sm font-bold uppercase ${style.text}`}>
+                        {level.description}
+                      </h3>
+                    </div>
+                    <p class="mt-4 min-h-16 text-xs leading-6 text-vb-text">
+                      {level.summary}
+                    </p>
+                    <ul class="mt-4 space-y-3 border-t border-gray-200 pt-4">
+                      {level.points.map((point) => (
+                        <li class="flex items-start gap-2 text-xs leading-5 text-vb-text">
+                          <span class={`font-bold ${style.text}`}>•</span>
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div class="mt-6 grid gap-4 rounded-lg bg-[#f4f6fa] p-5 sm:grid-cols-2">
+            <div>
+              <h3 class="text-sm font-bold text-vb-navy">Scores Are Aggregated</h3>
+              <p class="mt-2 text-xs leading-6 text-vb-text">
+                Scores are combined to provide both a detailed view of
+                individual scoring points and an overall view of scalability readiness.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-vb-navy">Insights Become Action</h3>
+              <p class="mt-2 text-xs leading-6 text-vb-text">
+                The results create a clear visual and actionable representation
+                of organisational readiness, enabling leadership teams to
+                prioritise effectively.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT YOU GAIN -->
+    <section class="bg-[#eeeeee] px-5 py-16 sm:px-8 lg:py-20">
+      <div class="mx-auto w-full max-w-vb rounded-xl bg-vb-navy px-6 py-10 text-white shadow-lg sm:px-10 sm:py-12">
+        <div class="text-center">
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">
+            What You Gain
+          </h2>
+          <p class="mt-3 text-sm text-white/70">
+            Practical insights that help your organisation move forward with confidence.
+          </p>
+        </div>
+
+        <div class="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+          {gains.map((gain) => (
+            <div class="flex items-start gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-green-600/20 text-xl text-green-400">
+                {gain.icon}
+              </span>
+              <div>
+                <h3 class="text-sm font-bold text-white">{gain.title}</h3>
+                <p class="mt-1 text-xs leading-5 text-white/70">{gain.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- WHEN TO USE IT -->
+    <section class="bg-white px-5 py-16 sm:px-8 lg:py-20">
+      <div class="mx-auto w-full max-w-vb">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+            Make informed decisions
+          </p>
+          <h2 class="mt-3 text-3xl font-bold text-vb-navy sm:text-4xl">
+            When to Use It
+          </h2>
+          <p class="mt-4 text-sm leading-7 text-vb-text">
+            The assessment provides valuable insight at important moments
+            in an organisation's growth journey.
+          </p>
+        </div>
+
+        <div class="mx-auto mt-9 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {useCases.map((item) => (
+            <div class="flex min-h-24 items-center rounded-lg border border-gray-200 bg-[#f5f6f8] p-5 transition duration-300 hover:border-vb-blue/40 hover:bg-vb-blue-soft">
+              <p class="text-sm font-medium leading-6 text-vb-navy">{item}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- MULTI-LOCATION GROWTH -->
+    <section class="bg-[#eeeeee] px-5 py-14 sm:px-8 lg:py-20">
+      <div class="mx-auto grid w-full max-w-vb items-center gap-7 rounded-xl bg-white p-5 shadow-sm sm:p-7 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
+        <div class="relative flex min-h-[250px] items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-vb-navy via-vb-blue to-[#8ca9e8]">
+          <div class="absolute inset-0 opacity-20">
+            <div class="absolute -right-12 -top-12 h-64 w-64 rounded-full border border-white"></div>
+            <div class="absolute -right-2 top-0 h-48 w-48 rounded-full border border-white"></div>
+          </div>
+          <div class="relative p-8 text-center text-white">
+            <span class="text-6xl">⌂</span>
+            <p class="mt-4 text-xl font-bold">Scale with Confidence</p>
+            <p class="mt-2 text-sm text-white/75">Build for your next stage of growth</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">
+            Growth opportunity
+          </p>
+          <h2 class="mt-3 text-2xl font-bold text-vb-navy sm:text-3xl">
+            Multi-Location Growth Through Stronger Systems
+          </h2>
+          <p class="mt-4 text-sm leading-7 text-vb-text">
+            A multi-location organisation requires the right systems,
+            structures, and capabilities to maintain consistency as it grows.
+            What works at one location may not automatically translate across
+            multiple teams, markets, or operating environments.
+          </p>
+          <p class="mt-3 text-sm leading-7 text-vb-text">
+            The Scalability Assessment helps identify whether the organisation
+            has the operational foundations, leadership capability, and
+            governance needed to expand without losing control.
+          </p>
+          <p class="mt-3 text-sm leading-7 text-vb-text">
+            By addressing these areas early, organisations can build a more
+            consistent and sustainable approach to expansion.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECTS WITH OTHER FRAMEWORKS -->
+    <section class="bg-white px-5 py-16 sm:px-8 lg:py-20">
+      <div class="mx-auto w-full max-w-vb">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold text-vb-navy sm:text-4xl">
+            How This Connects with Other Frameworks
+          </h2>
+          <p class="mt-3 text-sm leading-7 text-vb-text">
+            The Scalability Assessment works alongside VentureBean's other
+            frameworks to create a more complete view of organisational growth.
+          </p>
+        </div>
+
+        <div class="mx-auto mt-9 grid max-w-4xl gap-4 sm:grid-cols-2">
+          <a
+            href="/pptg-framework/"
+            class="group rounded-xl border border-gray-200 bg-[#f5f6f8] p-6 transition duration-300 hover:-translate-y-1 hover:border-vb-blue/40 hover:shadow-vb-card"
+          >
+            <h3 class="text-xl font-bold text-vb-navy group-hover:text-vb-blue">
+              PPTG Framework →
+            </h3>
+            <p class="mt-3 text-sm leading-7 text-vb-text">
+              Understand organisational readiness through People, Process,
+              Technology, and Governance. The PPTG Framework provides the
+              foundational dimensions used to evaluate organisational capability.
+            </p>
+          </a>
+
+          <a
+            href="/z-framework/"
+            class="group rounded-xl border border-gray-200 bg-[#f5f6f8] p-6 transition duration-300 hover:-translate-y-1 hover:border-vb-blue/40 hover:shadow-vb-card"
+          >
+            <h3 class="text-xl font-bold text-vb-navy group-hover:text-vb-blue">
+              Z-Framework →
+            </h3>
+            <p class="mt-3 text-sm leading-7 text-vb-text">
+              Move from reflection and assessment to building a clear execution
+              plan and identifying the support needed to achieve sustainable growth.
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT STEP -->
+    <section class="bg-white px-5 py-16 text-center sm:px-8 lg:py-24">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl font-bold text-vb-navy sm:text-4xl">
+          Take the Next Step
+        </h2>
+        <p class="mt-5 text-sm leading-7 text-vb-text">
+          If you are planning to scale or looking to understand whether your
+          organisation is ready for its next stage of growth, a structured
+          assessment can provide the clarity you need.
+        </p>
+
+        <a
+          href="/contact/"
+          class="mt-8 inline-flex items-center justify-center rounded-md bg-vb-navy px-8 py-3.5 text-sm font-semibold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:bg-vb-blue hover:shadow-lg"
+        >
+          Book a Scalability Assessment
+          <span class="ml-2" aria-hidden="true">→</span>
+        </a>
+
+        <p class="mt-6 text-sm text-vb-text">
+          Understand your readiness. Identify your priorities. Plan your growth.
+        </p>
+      </div>
+    </section>
+
+    <!-- BACK TO TOOLKIT -->
+    <div class="bg-white px-5 pb-6 sm:px-8">
+      <div class="mx-auto w-full max-w-vb">
+        <a
+          href="/toolkit/"
+          class="inline-flex items-center gap-2 rounded-md border border-vb-navy/30 px-4 py-2 text-xs font-semibold text-vb-navy transition hover:bg-vb-navy hover:text-white"
+        >
+          ← Back to Toolkit
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    #assessment article {
+      animation: assessment-enter 600ms ease-out both;
+    }
+
+    #assessment article:nth-child(2) {
+      animation-delay: 70ms;
+    }
+
+    #assessment article:nth-child(3) {
+      animation-delay: 140ms;
+    }
+
+    #assessment article:nth-child(4) {
+      animation-delay: 210ms;
+    }
+
+    #assessment article:nth-child(5) {
+      animation-delay: 280ms;
+    }
+
+    #assessment article:nth-child(6) {
+      animation-delay: 350ms;
+    }
+  }
+
+  @keyframes assessment-enter {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>

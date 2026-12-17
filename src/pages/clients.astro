@@ -6,26 +6,34 @@
 
 // Shows Content Manager data (client logos), so it renders on request.
 export const prerender = false;
-import Layout from '../layouts/Layout.astro';
-import HeroSliderDesktop from '../components/clients/HeroSliderDesktop.astro';
-import HeroSliderMobile from '../components/clients/HeroSliderMobile.astro';
-import EveryLogoTellsAStory from '../components/clients/EveryLogoTellsAStory.astro';
-import WhatClientsSoughtDesktop from '../components/clients/WhatClientsSoughtDesktop.astro';
-import WhatClientsSoughtMobile from '../components/clients/WhatClientsSoughtMobile.astro';
-import OurClients from '../components/clients/OurClients.astro';
-import DrivingGrowth from '../components/clients/DrivingGrowth.astro';
-//import ClientPageCtas from '../components/clients/ClientPageCtas.astro';
+
+import Layout from "../layouts/Layout.astro";
+import HeroSliderDesktop from "../components/clients/HeroSliderDesktop.astro";
+import HeroSliderMobile from "../components/clients/HeroSliderMobile.astro";
+import EveryLogoTellsAStory from "../components/clients/EveryLogoTellsAStory.astro";
+import WhatClientsSoughtDesktop from "../components/clients/WhatClientsSoughtDesktop.astro";
+import WhatClientsSoughtMobile from "../components/clients/WhatClientsSoughtMobile.astro";
+import OurClients from "../components/clients/OurClients.astro";
+import DrivingGrowth from "../components/clients/DrivingGrowth.astro";
+import GlobalHero from "../components/global/global-hero.astro";
+import ClientsGrid from "../components/client-logos/ClientsGrid.astro";
+// import ClientPageCtas from "../components/clients/ClientPageCtas.astro";
 ---
 
 <Layout page="clients">
-  <div data-vb-type="site-page" data-vb-id="12440" class="vb vb-12440" data-vb-post-type="page">
-    <HeroSliderDesktop />
-    <HeroSliderMobile />
+  <main class="w-full">
+      <GlobalHero
+      title="Clients"
+      subtitle="VENTUREBEAN"
+      description="Empowering Businesses, One Partnership at a Time."
+      image="https://assets.redmediasolutions.in/venturebean/media/2026/12/1797487233302-clients-1.webp"
+      imageAlt="Clients VentureBean | VentureBean"
+      showButton={false}
+    />
     <EveryLogoTellsAStory />
     <WhatClientsSoughtDesktop />
-    <WhatClientsSoughtMobile />
-    <OurClients />
+      <ClientsGrid />
     <DrivingGrowth />
     <!-- <ClientPageCtas /> -->
-  </div>
+  </main>
 </Layout>

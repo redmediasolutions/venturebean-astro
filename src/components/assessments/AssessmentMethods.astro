@@ -1,0 +1,127 @@
+---
+const title = "Our Assessment Methods";
+
+const intro = `
+  <p>VentureBean selects appropriate assessment tools and evaluation methods according to each engagement's objectives. These may include specialised assessments, behavioural event interviews and case-based discussions.</p>
+  <p><strong>Assessment tools.</strong> We collaborate with specialist providers to support individual, team and organisational development. Additional instruments, including Hogan Assessments and Gallup CliftonStrengths, may be considered where suitable and available through the relevant practitioner arrangements.</p>
+`;
+
+const methods = [
+  {
+    number: "01",
+    title: "Motivation Factor",
+    text: "The Motivation Factor assessment provides insights into motivational drivers and the conditions that support engagement. The findings can inform individual development and help organisations identify opportunities to strengthen motivation and performance.",
+    link: "https://motivationfactor.com/",
+    linkText: "Visit Motivation Factor",
+  },
+  {
+    number: "02",
+    title: "MCode (Motivation Code)",
+    text: "MCode explores the motivational patterns behind personally meaningful achievements. It helps individuals understand what energises them, how they contribute and which working conditions may enable them to perform at their best.",
+    link: "https://motivationcode.com/",
+    linkText: "Visit MCode",
+  },
+  {
+    number: "03",
+    title: "GiANT 5 Voices",
+    text: "GiANT’s 5 Voices assessment helps individuals understand their communication styles, leadership preferences and contributions within a team. The insights can inform leadership development, strengthen working relationships and help teams improve communication and collaboration.",
+    link: "https://www.giantworldwide.com/",
+    linkText: "Visit GiANT",
+  },
+];
+---
+
+<section class="relative overflow-hidden bg-white py-20 md:py-28">
+  <div class="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-vb-blue/5 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-vb px-5 sm:px-8 lg:px-10">
+    <!-- Introduction -->
+    <div class="mb-14 grid gap-8 lg:mb-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div>
+        <span class="mb-4 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-vb-blue">
+          <span class="h-[2px] w-8 bg-vb-blue"></span>
+          Our Approach
+        </span>
+
+        <h2 class="font-heading text-4xl font-bold leading-tight text-vb-navy sm:text-5xl">
+          {title}
+        </h2>
+      </div>
+
+      <div
+        class="assessment-method-intro space-y-5 text-base leading-8 text-vb-text"
+        set:html={intro}
+      ></div>
+    </div>
+
+    <!-- Assessment methods -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-7">
+      {methods.map((method) => (
+        <article class="group relative flex h-full flex-col overflow-hidden rounded-vb-lg border border-[#E2E6F0] bg-[#F8F9FC] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-vb-blue/30 hover:bg-white hover:shadow-vb-card md:p-8">
+          <div class="mb-8 flex items-center justify-between">
+            <span class="font-heading text-4xl font-bold text-vb-blue/20">
+              {method.number}
+            </span>
+
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-vb-blue-soft text-vb-blue transition-colors duration-300 group-hover:bg-vb-blue group-hover:text-white">
+              <svg
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </span>
+          </div>
+
+          <h3 class="font-heading text-2xl font-bold leading-tight text-vb-navy">
+            {method.title}
+          </h3>
+
+          <p class="mt-5 flex-1 text-sm leading-7 text-vb-text">
+            {method.text}
+          </p>
+
+          <div class="mt-8 border-t border-[#E2E6F0] pt-6">
+            <a
+              href={method.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-sm font-bold text-vb-blue transition-colors hover:text-vb-navy"
+            >
+              {method.linkText}
+              <svg
+                class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .assessment-method-intro :global(p + p) {
+    margin-top: 1.25rem;
+  }
+
+  .assessment-method-intro :global(strong) {
+    color: var(--color-vb-navy);
+    font-weight: 700;
+  }
+</style>

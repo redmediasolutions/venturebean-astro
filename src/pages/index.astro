@@ -8,42 +8,43 @@
 export const prerender = false;
 
 // Old WordPress-style search links (/?s=…) → the search page.
-const wpSearch = Astro.url.searchParams.get('s');
-if (wpSearch !== null) return Astro.redirect(`/search/?s=${encodeURIComponent(wpSearch)}`, 301);
-import Layout from '../layouts/Layout.astro';
-import HeroSlider from '../components/home/HeroSlider.astro';
-import Intro from '../components/home/Intro.astro';
-import TrustedStats from '../components/home/TrustedStats.astro';
-import WhyVentureBean from '../components/home/WhyVentureBean.astro';
-import IntroVideos from '../components/home/IntroVideos.astro';
-import HowWeHelp from '../components/home/HowWeHelp.astro';
-import BusinessConsulting from '../components/home/BusinessConsulting.astro';
-import CoachingAndOD from '../components/home/CoachingAndOD.astro';
-import IndustriesWeServe from '../components/home/IndustriesWeServe.astro';
-import ClientLogos from '../components/home/ClientLogos.astro';
-import KnowledgeHub from '../components/home/KnowledgeHub.astro';
-import Testimonials from '../components/home/Testimonials.astro';
-import MediaSpotlight from '../components/knowledge-hub/MediaSpotlight.astro';
-import SectionTitle from '../components/global/SectionTitle.astro';
+const wpSearch = Astro.url.searchParams.get("s");
+
+if (wpSearch !== null) {
+  return Astro.redirect(`/search/?s=${encodeURIComponent(wpSearch)}`, 301);
+}
+
+import Layout from "../layouts/Layout.astro";
+import HeroSlider from "../components/home/HeroSlider.astro";
+import Intro from "../components/home/Intro.astro";
+import TrustedStats from "../components/home/TrustedStats.astro";
+import WhyVentureBean from "../components/home/WhyVentureBean.astro";
+import IntroVideos from "../components/home/IntroVideos.astro";
+import HowWeHelp from "../components/home/HowWeHelp.astro";
+import IndustriesWeServe from "../components/home/IndustriesWeServe.astro";
+import ClientLogos from "../components/home/ClientLogos.astro";
+import Testimonials from "../components/home/Testimonials.astro";
+import MediaSpotlight from "../components/knowledge-hub/MediaSpotlight.astro";
+import SectionTitle from "../components/global/SectionTitle.astro";
 ---
 
 <Layout page="home">
-  <div data-vb-type="site-page" data-vb-id="6391" class="vb vb-6391" data-vb-post-type="page">
+  <main class="w-full">
     <HeroSlider />
     <Intro />
     <TrustedStats />
     <WhyVentureBean />
-    <IntroVideos />
+    <!-- <IntroVideos />  -->
     <HowWeHelp />
     <IndustriesWeServe />
     <ClientLogos />
     <SectionTitle
-  title="Knowledge Hub"
-  subtitle="Thinking that helps you decide better"
-  background="bg-gray-100"
-  compact
-/>
+      title="Knowledge Hub"
+      subtitle="Thinking that helps you decide better"
+      background="bg-gray-100"
+      compact
+    />
     <MediaSpotlight />
     <Testimonials />
-  </div>
+  </main>
 </Layout>

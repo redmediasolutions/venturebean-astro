@@ -3,14 +3,23 @@
  * Testimonials page → /testimonials/
  * Each section lives in src/components/testimonials/.
  */
-import Layout from '../layouts/Layout.astro';
-import HeroSlider from '../components/testimonials/HeroSlider.astro';
-import TestimonialCarousels from '../components/testimonials/TestimonialCarousels.astro';
+
+import Layout from "../layouts/Layout.astro";
+import HeroSlider from "../components/testimonials/HeroSlider.astro";
+import TestimonialCarousels from "../components/testimonials/TestimonialCarousels.astro";
+import GlobalHero from "../components/global/global-hero.astro";
 ---
 
 <Layout page="testimonials">
-  <div data-vb-type="site-page" data-vb-id="13201" class="vb vb-13201" data-vb-post-type="page">
-    <HeroSlider />
+  <main class="w-full">
+     <GlobalHero
+      title="Testimonials"
+      subtitle="VENTUREBEAN"
+      description="Voices of Trust. Stories of Success."
+      image="https://assets.redmediasolutions.in/venturebean/media/2026/12/1797416151878-testimonial.jpg"
+      imageAlt="Testimonials | VentureBean"
+      showButton={false}
+    />
     <TestimonialCarousels />
-  </div>
+  </main>
 </Layout>

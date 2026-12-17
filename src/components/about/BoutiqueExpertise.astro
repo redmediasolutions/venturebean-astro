@@ -1,103 +1,103 @@
+
 ---
 /**
- * About Us page: “Boutique Expertise with Enterprise-Level Thinking” section.
+ * About Us page:
+ * Boutique Expertise with Enterprise-Level Thinking
+ * Astro + Tailwind CSS v4
  */
+
+import VBButton from "../global/VBButton.astro";
+
+const capabilities = [
+  "Accelerate Growth & Scale with Confidence",
+  "Improve Profitability & Business Performance",
+  "Strengthen Leadership Capability & Succession Readiness",
+  "Build High-Performing Teams & Accountability",
+  "Align Strategy, Execution & Results",
+  "Lead Transformation for Sustainable Growth",
+];
 ---
 
-<div
-  class="vb-element vb-element-4e50995 e-flex e-con-boxed e-con e-parent"
-  data-id="4e50995"
-  data-element_type="container"
-  data-e-type="container"
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-28e5356 e-con-full e-flex e-con e-child"
-      data-id="28e5356"
-      data-element_type="container"
-      data-e-type="container"
-      data-settings={'{"background_background":"classic"}'}
-    >
-      <div
-        class="vb-element vb-element-be2e7ca vb-widget__width-initial vb-widget vb-widget-theme-site-logo vb-widget-image"
-        data-id="be2e7ca"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="theme-site-logo.default"
-      >
-        <div class="vb-widget-container">
-          <a href="/">
-            <img
-              decoding="async"
-              width="100"
-              height="100"
-              src="/assets/uploads/2023/03/Venture-bean-logo.svg"
-              class="attachment-full size-full site-image-23042"
-              alt=""
-            />
-          </a>
-        </div>
+<section class="w-full bg-white px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
+  <div class="mx-auto w-full max-w-vb">
+
+    <!-- Introduction -->
+    <div class="max-w-4xl">
+      <span class="text-xs font-bold uppercase tracking-[0.18em] text-vb-blue">
+        About VentureBean
+      </span>
+
+      <h2 class="mt-3 font-heading text-3xl font-bold leading-tight tracking-tight text-vb-navy sm:text-4xl lg:text-5xl">
+        Boutique Expertise with Enterprise-Level Thinking
+      </h2>
+
+      <div class="mt-5 grid gap-4 text-sm leading-7 text-vb-text sm:grid-cols-2 sm:gap-8 sm:text-base">
+        <p>
+          As a management consulting firm in Bangalore, we provide senior-level
+          attention, practical guidance and close collaboration throughout
+          every engagement, across global locations.
+        </p>
+
+        <p>
+          Clients work directly with experienced consultants and coaches who
+          understand the realities of growing businesses and the leadership
+          challenges that accompany growth.
+        </p>
       </div>
     </div>
-    <div
-      class="vb-element vb-element-673837a e-con-full e-flex e-con e-child"
-      data-id="673837a"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-02c4e90 vb-widget vb-widget-heading"
-        data-id="02c4e90"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="heading.default"
-      >
-        <div class="vb-widget-container">
-          <h2 class="vb-heading-title vb-size-default">Boutique Expertise with Enterprise-Level Thinking</h2>
-        </div>
+
+    <!-- Capabilities -->
+    <div class="mt-9 border-t border-slate-200 pt-7">
+      <div class="mb-5">
+        <h3 class="font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+          Our Integrated Approach
+        </h3>
+        <p class="mt-1 text-sm text-vb-text">
+          We help organisations build the capabilities needed for sustainable growth.
+        </p>
       </div>
-      <div
-        class="vb-element vb-element-be87462 vb-widget vb-widget-text-editor"
-        data-id="be87462"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="text-editor.default"
-      >
-        <div class="vb-widget-container">
-          <p>
-            As a management consulting firm in Bangalore, we provide senior-level attention, practical guidance and
-            close collaboration throughout every engagement, across global locations.
-          </p>
-          <p>
-            Clients work directly with experienced consultants and coaches who understand the realities of growing
-            businesses and the leadership challenges that accompany growth.
-          </p>
-          <p>Our integrated approach helps organisations:</p>
-          <ul>
-            <li>Accelerate Growth &amp; Scale with Confidence</li>
-            <li>Improve Profitability &amp; Business Performance</li>
-            <li>Strengthen Leadership Capability &amp; Succession Readiness</li>
-            <li>Build High-Performing Teams &amp; Accountability</li>
-            <li>Align Strategy, Execution &amp; Results</li>
-            <li>Lead Transformation for Sustainable Growth</li>
-          </ul>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-31b4f16 vb-align-left vb-widget vb-widget-button"
-        data-id="31b4f16"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="button.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-button-wrapper">
-            <a class="vb-button vb-button-link vb-size-sm" href="/contact-us/">
-              <span class="vb-button-content-wrapper"> <span class="vb-button-text">Reach Us</span> </span>
-            </a>
-          </div>
-        </div>
-      </div>
+
+      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {capabilities.map((item, index) => (
+          <li class="group flex items-start gap-3 rounded-lg border border-slate-200 bg-vb-light p-4 transition-all duration-300 hover:-translate-y-1 hover:border-vb-blue/40 hover:bg-white hover:shadow-vb-card">
+            <span class="flex size-7 shrink-0 items-center justify-center rounded-full !bg-vb-blue-soft !text-vb-blue transition-colors duration-300 group-hover:bg-vb-navy group-hover:text-white">
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                class="size-3.5"
+                aria-hidden="true"
+              >
+                <path
+                  d="m4 10 4 4 8-8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+
+            <span class="font-sans text-sm font-semibold leading-relaxed text-vb-navy">
+              {item}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
+
+    <!-- CTA -->
+    <div class="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p class="max-w-xl text-sm leading-6 text-vb-text">
+        Looking to strengthen your organisation and build what comes next?
+        Let's start a conversation.
+      </p>
+
+      <VBButton
+        href="/contact-us/"
+        label="Reach Us"
+        size="md"
+      />
+    </div>
+
   </div>
-</div>
+</section>

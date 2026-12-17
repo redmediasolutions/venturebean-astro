@@ -1,0 +1,183 @@
+
+---
+/**
+ * VentureBean – Organisational Development Focus Areas
+ * Self-contained Astro + Tailwind CSS v4 component.
+ */
+
+const focusAreas = [
+  {
+    title: "Leadership Alignment & Team Effectiveness",
+    text: "<p>Help leadership teams establish shared priorities, clarify expectations and work towards common business outcomes. Through facilitated workshops and team coaching, we strengthen trust, collective decision-making and leadership accountability.</p>",
+    items: [
+      "Leadership alignment",
+      "Executive team coaching",
+      "Shared priorities",
+      "Collective decision-making",
+      "Team effectiveness",
+    ],
+  },
+  {
+    title: "Cross-Functional Collaboration & Organisational Communication",
+    text: "<p>Improve coordination between departments, address working silos and establish clearer communication across teams. Help leaders manage interdependencies, resolve competing priorities and strengthen collaboration across the organisation.</p>",
+    items: [
+      "Cross-functional collaboration",
+      "Organisational communication",
+      "Conflict resolution",
+      "Stakeholder coordination",
+      "Interdepartmental effectiveness",
+    ],
+  },
+  {
+    title: "Role Clarity, Delegation & Succession Planning",
+    text: "<p>Establish clear roles, responsibilities, decision rights and accountability at different levels of the organisation. Strengthen delegation practices, reduce unnecessary escalation to senior leaders and prepare potential successors for critical positions.</p>",
+    items: [
+      "Role clarity",
+      "Decision authority",
+      "Delegation",
+      "Succession planning",
+      "Leadership pipeline",
+      "Leadership continuity",
+    ],
+  },
+  {
+    title: "People Management & Leadership Accountability",
+    text: "<p>Equip managers to set clear expectations, provide constructive feedback, manage performance and develop their teams. Strengthen ownership at every level by connecting individual responsibilities with team objectives and organisational goals.</p>",
+    items: [
+      "Manager effectiveness",
+      "People management",
+      "Performance management",
+      "Feedback and coaching skills",
+      "Accountability",
+      "Employee development",
+    ],
+  },
+  {
+    title: "Sales Leadership & Coaching",
+    text: "<p>Develop sales leaders who can coach their teams, strengthen sales execution and build consistent performance. Connect sales strategy with pipeline discipline, customer engagement and revenue objectives.</p><p>Help sales managers improve opportunity reviews, sales conversations, feedback and individual development. Equip sales professionals to strengthen consultative selling, value articulation, objection handling and negotiation.</p>",
+    items: [
+      "Sales leadership",
+      "Sales coaching",
+      "Pipeline management",
+      "Consultative selling",
+      "Customer engagement",
+      "Negotiation",
+      "Objection handling",
+      "Sales performance reviews",
+    ],
+  },
+  {
+    title: "Conflict Resolution, Psychological Safety & Inclusive Culture",
+    text: "<p>Help leaders navigate difficult conversations, manage disagreements constructively and build an environment where people can express concerns, contribute ideas and challenge assumptions respectfully. Combine psychological safety with clear expectations, responsible behaviour and performance accountability.</p>",
+    items: [
+      "Conflict resolution",
+      "Difficult conversations",
+      "Psychological safety",
+      "Inclusive leadership",
+      "Trust",
+      "Constructive challenge",
+      "Team culture",
+    ],
+  },
+];
+---
+
+<section class="w-full bg-white px-5 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+  <div class="mx-auto w-full max-w-vb">
+
+    <!-- Section Heading -->
+    <div class="mb-9 max-w-4xl sm:mb-12">
+
+      <div class="mb-4 flex items-center gap-3">
+        <span class="h-px w-9 bg-vb-blue"></span>
+        <span class="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-vb-blue">
+          Our Approach
+        </span>
+      </div>
+
+      <h2 class="font-heading !text-3xl font-bold leading-tight tracking-tight text-vb-navy sm:text-4xl lg:text-5xl">
+        Our Organisational Development Focus Areas
+      </h2>
+
+      <p class="mt-4 max-w-3xl font-sans text-sm leading-7 text-vb-text sm:text-base sm:leading-8">
+        We work across leadership, people and organisational effectiveness to strengthen the capabilities, relationships and practices that enable sustained business performance.
+      </p>
+
+      <div class="mt-6 h-1 w-14 rounded-full bg-vb-blue"></div>
+
+    </div>
+
+    <!-- Focus Area Cards -->
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+
+      {focusAreas.map((card, index) => (
+        <article class="group flex h-full min-w-0 flex-col overflow-hidden rounded-vb-lg border border-slate-200/80 bg-gradient-to-br from-white via-white to-vb-blue-soft/40 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-vb-blue/30 hover:shadow-vb-card sm:p-6">
+
+          <!-- Card Header -->
+          <div class="mb-4 flex items-start gap-4">
+
+            <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-vb-blue-soft font-heading text-sm font-bold text-vb-blue transition-colors duration-300 group-hover:bg-vb-navy group-hover:text-white">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            <div class="min-w-0 flex-1 border-l-[3px] border-vb-blue pl-3">
+              <h3 class="font-heading !text-xl font-bold leading-snug text-vb-navy">
+                {card.title}
+              </h3>
+            </div>
+
+          </div>
+
+          <!-- Description -->
+          <div
+            class="font-sans text-[13px] leading-6 text-vb-text sm:text-sm sm:leading-[1.8] [&_p]:mb-3 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-vb-navy"
+            set:html={card.text}
+          />
+
+          <!-- Focus Areas -->
+          <div class="mt-6 border-t border-slate-200/80 pt-5">
+
+            <h4 class="mb-4 font-heading !text-xs !font-bold uppercase tracking-[0.14em] text-vb-navy">
+              Focus Areas
+            </h4>
+
+            <ul class="space-y-2.5">
+              {card.items.map((item) => (
+                <li class="flex items-start gap-2.5 font-sans text-[13px] leading-5 text-vb-text">
+
+                  <span class="mt-0.5 flex size-[18px] shrink-0 items-center justify-center rounded-full bg-vb-blue-soft text-vb-blue">
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      class="size-3"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="m4 10 4 4 8-8"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+          </div>
+
+          <!-- Bottom Accent -->
+          <div class="mt-auto pt-6">
+            <div class="h-0.5 w-8 rounded-full bg-vb-blue/40 transition-all duration-300 group-hover:w-14 group-hover:bg-vb-blue"></div>
+          </div>
+
+        </article>
+      ))}
+
+    </div>
+
+  </div>
+</section>

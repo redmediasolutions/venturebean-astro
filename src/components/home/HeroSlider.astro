@@ -1,107 +1,333 @@
+
 ---
 /**
- * Home page: hero slider section.
+ * VentureBean – Premium Home Hero Slider
+ * Astro + Tailwind CSS v4
  */
+
+import VBButton from "../global/VBButton.astro";
+
+const slides = [
+  {
+    title: "Business Consulting",
+    description:
+      "Driving SMB Business Growth & Transformation through Strategy, Process Improvements, CXO Advisory",
+    image:
+      "https://assets.redmediasolutions.in/venturebean/media/2026/12/1797403303576-home-page-1-optimised.webp",
+    imageAlt: "Business Growth and Sustainability Concept | VentureBean",
+    buttonText: "Get Started",
+    buttonHref: "/business-consulting/",
+    subtitle: "Strategy. Performance. Transformation.",
+  },
+  {
+    title: "Executive, Leadership Coaching",
+    description:
+      "Enabling Growth for Professionals, Entrepreneurs & Teams Across SMBs, Family Businesses & Corporates",
+    image:
+      "https://assets.redmediasolutions.in/venturebean/media/2026/12/1797403382147-venturebean-coaching-optimised.webp",
+    imageAlt: "Sales Training and Coaching Workshop | VentureBean",
+    buttonText: "Start Your Journey",
+    buttonHref: "/coaching/",
+    subtitle: "People. Leadership. Potential.",
+  },
+  {
+    title: "Smart Growth Solutions",
+    description:
+      "Curated packages combining strategy, systems, and leadership development for measurable impact.",
+    image:
+      "https://assets.redmediasolutions.in/venturebean/media/2026/12/1797403442337-solutions-page-optimised.webp",
+    imageAlt:
+      "Smart growth solutions with strategy, systems, and leadership development",
+    buttonText: "Get Started",
+    buttonHref: "/venturebean-solutions-page/",
+    subtitle: "Integrated Solutions for Growth",
+  },
+  {
+    title: "Differentiators",
+    description:
+      "Data-Driven Consulting & Coaching Powered by 6-Sigma, SMART Goals, KPIs and ROI-Focused Growth.",
+    image:
+      "https://assets.redmediasolutions.in/venturebean/media/2026/12/1797403515749-venturebean-differentiators-3.webp",
+    imageAlt:
+      "Data-driven consulting with growth analytics and performance metrics",
+    buttonText: "See It In Action",
+    buttonHref: "/about-us/#guiding",
+    subtitle: "Insight. Execution. Measurable Impact.",
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-08745f3 e-con-full e-flex e-con e-parent"
-  data-id="08745f3"
-  data-element_type="container"
-  data-e-type="container"
+<section
+  id="home-hero"
+  class="group/hero relative isolate min-h-[390px] w-full overflow-hidden bg-vb-navy text-white sm:min-h-[420px] lg:min-h-[460px]"
+  aria-label="VentureBean featured services"
 >
-  <div
-    class="vb-element vb-element-0737d66 e-con-full e-flex e-con e-child"
-    data-id="0737d66"
-    data-element_type="container"
-    data-e-type="container"
-  >
-    <div
-      class="vb-element vb-element-690206c vb--v-position-bottom vb--h-position-center vb-arrows-position-inside vb-widget vb-widget-slides"
-      data-id="690206c"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-settings={'{"navigation":"arrows","autoplay_speed":4000,"autoplay":"yes","pause_on_hover":"yes","pause_on_interaction":"yes","infinite":"yes","transition":"slide","transition_speed":500}'}
-      data-widget_type="slides.default"
-    >
-      <div class="vb-widget-container">
-        <div class="vb-swiper">
-          <div
-            class="vb-slides-wrapper vb-main-swiper swiper"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Slides"
-            dir="ltr"
-            data-animation="fadeInUp"
-          >
-            <div class="swiper-wrapper vb-slides">
-              <div class="vb-repeater-item-0a583bb swiper-slide" role="group" aria-roledescription="slide">
-                <div
-                  class="swiper-slide-bg vb-ken-burns vb-ken-burns--in"
-                  role="img"
-                  aria-label="Business Growth and Sustainability Concept | venturebean"
-                >
-                </div><div class="vb-background-overlay"></div><div class="swiper-slide-inner">
-                  <div class="swiper-slide-contents">
-                    <div class="vb-slide-heading">Business Consulting</div><div class="vb-slide-description">
-                      Driving SMB Business Growth &amp; Transformation through Strategy, Process Improvements, CXO
-                      Advisory
-                    </div><a href="/business-consulting/" class="vb-button vb-slide-button vb-size-sm">Get Started</a>
-                  </div>
-                </div>
-              </div><div class="vb-repeater-item-1d1a4ec swiper-slide" role="group" aria-roledescription="slide">
-                <div
-                  class="swiper-slide-bg vb-ken-burns vb-ken-burns--in"
-                  role="img"
-                  aria-label="Sales Training and Coaching Workshop | VentureBean"
-                >
-                </div><div class="vb-background-overlay"></div><div class="swiper-slide-inner">
-                  <div class="swiper-slide-contents">
-                    <div class="vb-slide-heading">Executive, Leadership Coaching</div><div class="vb-slide-description">
-                      Enabling Growth for Professionals, Entrepreneurs &amp; Teams Across SMBs, Family Businesses &amp;
-                      Corporates
-                    </div><a href="/coaching/" class="vb-button vb-slide-button vb-size-sm">Start Your Journey</a>
-                  </div>
-                </div>
-              </div><div class="vb-repeater-item-93dc079 swiper-slide" role="group" aria-roledescription="slide">
-                <div
-                  class="swiper-slide-bg vb-ken-burns vb-ken-burns--in"
-                  role="img"
-                  aria-label="Smart growth solutions with strategy, systems, and leadership development |venturebean"
-                >
-                </div><div class="vb-background-overlay"></div><div class="swiper-slide-inner">
-                  <div class="swiper-slide-contents">
-                    <div class="vb-slide-heading">Smart Growth Solutions</div><div class="vb-slide-description">
-                      Curated packages combining strategy, systems, and leadership development for measurable impact.
-                    </div><a href="/venturebean-solutions-page/" class="vb-button vb-slide-button vb-size-sm"
-                      >Get Started</a>
-                  </div>
-                </div>
-              </div><div class="vb-repeater-item-05372a2 swiper-slide" role="group" aria-roledescription="slide">
-                <div
-                  class="swiper-slide-bg vb-ken-burns vb-ken-burns--in"
-                  role="img"
-                  aria-label="Data-driven consulting with growth analytics and performance metrics |venturebean"
-                >
-                </div><div class="vb-background-overlay"></div><div class="swiper-slide-inner">
-                  <div class="swiper-slide-contents">
-                    <div class="vb-slide-heading">Differentiators</div><div class="vb-slide-description">
-                      Data-Driven Consulting &amp; Coaching Powered by 6-Sigma, SMART Goals, KPIs and ROI-Focused
-                      Growth.
-                    </div><a href="/about-us/#guiding" class="vb-button vb-slide-button vb-size-sm">See It In Action</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="vb-swiper-button vb-swiper-button-prev" role="button" tabindex="0" aria-label="Previous slide">
-              <i aria-hidden="true" class="eicon-chevron-left"></i>
-            </div>
-            <div class="vb-swiper-button vb-swiper-button-next" role="button" tabindex="0" aria-label="Next slide">
-              <i aria-hidden="true" class="eicon-chevron-right"></i>
-            </div>
-          </div>
+  <!-- Background Slides -->
+  <div class="absolute inset-0 -z-30">
+    {slides.map((slide, index) => (
+      <div
+        class={`hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+          index === 0 ? "is-active opacity-100" : "opacity-0"
+        }`}
+        aria-hidden={index !== 0 ? "true" : "false"}
+      >
+        <div
+          class="hero-slide-image absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={`background-image: url("${slide.image}")`}
+          role="img"
+          aria-label={slide.imageAlt}
+        ></div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Background Overlays -->
+  <div class="absolute inset-0 -z-20 bg-gradient-to-r from-vb-navy/95 via-vb-navy/80 to-vb-navy/30"></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-vb-navy/65 via-transparent to-vb-navy/20"></div>
+
+  <!-- Slide Content -->
+  <div class="relative mx-auto flex min-h-[390px] w-full max-w-vb items-center px-6 pb-24 pt-16 sm:min-h-[420px] sm:px-8 sm:pb-24 lg:min-h-[460px] lg:px-10">
+
+    {slides.map((slide, index) => (
+      <div
+        class={`hero-content absolute left-6 right-6 top-1/2 max-w-[850px] -translate-y-1/2 transition-all duration-700 sm:left-8 sm:right-8 lg:left-10 ${
+          index === 0
+            ? "is-active visible translate-y-[-50%] opacity-100"
+            : "invisible translate-y-[-46%] opacity-0"
+        }`}
+        aria-hidden={index !== 0 ? "true" : "false"}
+      >
+        <!-- Eyebrow -->
+        <div class="mb-4 flex items-center gap-4 sm:mb-5">
+          <span class="h-[2px] w-11 bg-vb-blue-light"></span>
+
+          <span class="text-[10px] font-bold uppercase tracking-[2.5px] text-vb-blue-soft sm:text-xs sm:tracking-[3px]">
+            {slide.subtitle}
+          </span>
+        </div>
+
+        <!-- Heading -->
+        <h1 class="max-w-[820px] font-heading text-3xl font-bold leading-[1.12] tracking-[-1px] text-white sm:text-4xl md:text-5xl lg:text-[54px]">
+          {slide.title}
+        </h1>
+
+        <!-- Description -->
+        <p class="mt-4 max-w-[660px] text-sm leading-[1.75] text-white/90 sm:mt-5 sm:text-base md:text-lg">
+          {slide.description}
+        </p>
+
+        <!-- CTA -->
+        <div class="mt-6 md:mt-7">
+          <VBButton
+            href={slide.buttonHref}
+            label={slide.buttonText}
+            invert
+            size="lg"
+          />
         </div>
       </div>
-    </div>
+    ))}
+
   </div>
-</div>
+
+  <!-- Slider Controls -->
+  <div class="absolute bottom-0 left-0 right-0 z-20">
+
+    
+
+    <!-- Progress Bar -->
+    <div class="h-[3px] w-full bg-white/10">
+      <div class="hero-progress h-full w-0 bg-vb-blue-light"></div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  function initialiseHeroSlider() {
+    document.querySelectorAll("#home-hero").forEach((hero) => {
+      if (hero.getAttribute("data-initialized") === "true") return;
+
+      hero.setAttribute("data-initialized", "true");
+
+      const slides = Array.from(hero.querySelectorAll(".hero-slide"));
+      const contents = Array.from(hero.querySelectorAll(".hero-content"));
+      const indicators = Array.from(hero.querySelectorAll(".hero-indicator"));
+      const previous = hero.querySelector(".hero-prev");
+      const next = hero.querySelector(".hero-next");
+      const progress = hero.querySelector(".hero-progress");
+
+      if (!slides.length || !contents.length || !indicators.length) return;
+
+      const duration = 5000;
+
+      let current = 0;
+      let timer;
+      let startedAt = 0;
+      let remaining = duration;
+      let paused = false;
+
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+          const active = i === current;
+
+          slide.classList.toggle("is-active", active);
+          slide.classList.toggle("opacity-100", active);
+          slide.classList.toggle("opacity-0", !active);
+          slide.setAttribute("aria-hidden", String(!active));
+        });
+
+        contents.forEach((content, i) => {
+          const active = i === current;
+
+          content.classList.toggle("is-active", active);
+          content.classList.toggle("visible", active);
+          content.classList.toggle("invisible", !active);
+          content.classList.toggle("opacity-100", active);
+          content.classList.toggle("opacity-0", !active);
+          content.classList.toggle("translate-y-[-50%]", active);
+          content.classList.toggle("translate-y-[-46%]", !active);
+
+          content.setAttribute("aria-hidden", String(!active));
+        });
+
+        indicators.forEach((indicator, i) => {
+          const active = i === current;
+
+          indicator.classList.toggle("is-active", active);
+          indicator.classList.toggle("w-12", active);
+          indicator.classList.toggle("w-7", !active);
+          indicator.classList.toggle("bg-white", active);
+          indicator.classList.toggle("bg-white/40", !active);
+
+          indicator.setAttribute("aria-pressed", String(active));
+        });
+      }
+
+      function resetProgress(time = duration) {
+        if (!progress) return;
+
+        progress.style.transition = "none";
+        progress.style.width = `${((duration - time) / duration) * 100}%`;
+
+        void progress.offsetWidth;
+
+        progress.style.transition = `width ${time}ms linear`;
+        progress.style.width = "100%";
+      }
+
+      function stopTimer() {
+        if (timer) {
+          clearTimeout(timer);
+          timer = undefined;
+
+          remaining = Math.max(
+            0,
+            remaining - (performance.now() - startedAt),
+          );
+        }
+
+        if (progress) {
+          progress.style.transition = "none";
+          progress.style.width =
+            `${((duration - remaining) / duration) * 100}%`;
+        }
+      }
+
+      function startTimer() {
+        if (paused || document.hidden) return;
+
+        clearTimeout(timer);
+
+        startedAt = performance.now();
+        resetProgress(remaining);
+
+        timer = window.setTimeout(() => {
+          remaining = duration;
+          showSlide(current + 1);
+          startTimer();
+        }, remaining);
+      }
+
+      function navigate(index) {
+        remaining = duration;
+        showSlide(index);
+        startTimer();
+      }
+
+      previous?.addEventListener("click", () => navigate(current - 1));
+      next?.addEventListener("click", () => navigate(current + 1));
+
+      indicators.forEach((indicator, index) => {
+        indicator.addEventListener("click", () => navigate(index));
+      });
+
+      hero.addEventListener("mouseenter", () => {
+        paused = true;
+        stopTimer();
+      });
+
+      hero.addEventListener("mouseleave", () => {
+        paused = false;
+        startTimer();
+      });
+
+      hero.addEventListener("focusin", () => {
+        paused = true;
+        stopTimer();
+      });
+
+      hero.addEventListener("focusout", (event) => {
+        if (!hero.contains(event.relatedTarget)) {
+          paused = false;
+          startTimer();
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopTimer();
+        } else {
+          startTimer();
+        }
+      });
+
+      showSlide(0);
+      startTimer();
+    });
+  }
+
+  initialiseHeroSlider();
+  document.addEventListener("astro:page-load", initialiseHeroSlider);
+</script>
+
+<style>
+  .hero-slide.is-active .hero-slide-image {
+    animation: hero-ken-burns 7s ease-out both;
+  }
+
+  @keyframes hero-ken-burns {
+    from {
+      transform: scale(1);
+    }
+
+    to {
+      transform: scale(1.07);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide.is-active .hero-slide-image {
+      animation: none;
+    }
+
+    .hero-slide,
+    .hero-content,
+    .hero-indicator,
+    .hero-progress {
+      transition: none !important;
+    }
+  }
+</style>

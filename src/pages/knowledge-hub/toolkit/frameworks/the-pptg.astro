@@ -1,220 +1,481 @@
-
 ---
-import GlobalHero from "../../../../components/global/global-hero.astro";
-import PptgDimension from "../../../../components/knowledge-hub/toolkit/pptg/PptgDimension.astro";
-import PptgHowItComesTogether from "../../../../components/knowledge-hub/toolkit/pptg/PptgHowItComesTogether.astro";
-import PptgImplementationSteps from "../../../../components/knowledge-hub/toolkit/pptg/PptgImplementationSteps.astro";
-import ToolkitArticleIntro from "../../../../components/knowledge-hub/toolkit/pptg/ToolkitArticleIntro.astro";
-import PptgGrowthCTA from "../../../../components/knowledge-hub/toolkit/pptg/PptgGrowthCTA.astro";
 import Layout from "../../../../layouts/Layout.astro";
+
+const pillars = [
+  {
+    number: "01",
+    name: "People",
+    color: "green",
+    heading: "People who are accountable, capable, and aligned.",
+    intro:
+      "Organisations grow faster when their people are equipped to take ownership, work collaboratively, and translate shared ambition into meaningful performance.",
+    description:
+      "The PPTG framework recognises that sustainable growth begins with people. It focuses on developing leadership capability, building accountability, and creating the conditions in which individuals and teams can perform at their best.",
+    enables: [
+      "Clear accountability across teams",
+      "Focused capability and leadership development",
+      "Leadership aligned towards a common direction",
+    ],
+  },
+  {
+    number: "02",
+    name: "Process",
+    color: "blue",
+    heading: "Execution that is repeatable, predictable, and scalable.",
+    intro:
+      "Organisations scale effectively when their ways of working are clearly defined and consistently followed.",
+    description:
+      "The PPTG framework creates a consistent foundation for how work flows, decisions are made, and outcomes are measured. It connects strategy to everyday activity, helping teams operate with greater clarity, efficiency, and accountability.",
+    enables: [
+      "Consistent and efficient ways of working",
+      "Fewer unnecessary delays and bottlenecks",
+      "Clear visibility of work and outcomes",
+    ],
+  },
+  {
+    number: "03",
+    name: "Technology",
+    color: "purple",
+    heading: "Visibility, insight, and decisions that move the business forward.",
+    intro:
+      "Technology creates value when it strengthens the way people work, improves visibility, and supports execution.",
+    description:
+      "Within the PPTG framework, technology enables organisations to make informed decisions, connect information, and provide better visibility across teams and processes. It supports execution rather than becoming an end in itself.",
+    enables: [
+      "Better visibility into performance",
+      "Faster and more informed decisions",
+      "Systems that strengthen execution across the organisation",
+    ],
+  },
+  {
+    number: "04",
+    name: "Governance",
+    color: "orange",
+    heading: "Discipline, control, and momentum as the organisation grows.",
+    intro:
+      "Sustainable growth depends on structures that keep the organisation focused, responsible, and moving in the right direction.",
+    description:
+      "The PPTG framework establishes the oversight, accountability, and decision-making discipline required to maintain progress. It helps organisations manage risk, monitor performance, and ensure that growth remains aligned with strategic priorities.",
+    enables: [
+      "Timely and informed decisions",
+      "Clear visibility, risk and decision safeguards",
+      "Performance accountability at the organisational level",
+    ],
+  },
+];
+
+const steps = [
+  {
+    number: "1",
+    title: "Assessing",
+    description:
+      "Understand your organisation's current position, capabilities, and performance.",
+  },
+  {
+    number: "2",
+    title: "Identifying",
+    description:
+      "Identify the gaps, constraints, and opportunities that matter most.",
+  },
+  {
+    number: "3",
+    title: "Prioritising",
+    description:
+      "Prioritise the changes with the greatest potential to improve outcomes.",
+  },
+  {
+    number: "4",
+    title: "Assigning",
+    description:
+      "Assign ownership, establish accountability, and turn priorities into action.",
+  },
+];
+
+const colorStyles = {
+  green: {
+    border: "border-emerald-600",
+    text: "text-emerald-700",
+    light: "bg-emerald-50",
+    icon: "text-emerald-600",
+  },
+  blue: {
+    border: "border-blue-700",
+    text: "text-blue-700",
+    light: "bg-blue-50",
+    icon: "text-blue-700",
+  },
+  purple: {
+    border: "border-violet-700",
+    text: "text-violet-700",
+    light: "bg-violet-50",
+    icon: "text-violet-700",
+  },
+  orange: {
+    border: "border-orange-700",
+    text: "text-orange-700",
+    light: "bg-orange-50",
+    icon: "text-orange-700",
+  },
+};
 ---
 
-<Layout page="case-studies">
-  <main id="content" class="w-full min-w-0 overflow-hidden bg-white">
+<Layout title="case-study" page="knowledge-hub">
+  <main>
+    <!-- HERO -->
+    <section class="relative isolate overflow-hidden bg-vb-navy text-white">
+      <div class="absolute inset-0 -z-10">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#08082f] via-[#101044]/95 to-[#101044]/65"></div>
+        <div class="absolute -right-20 top-0 h-full w-2/3 bg-[radial-gradient(ellipse_at_center,rgba(81,105,180,0.22),transparent_65%)]"></div>
+        <div class="absolute -right-10 top-10 hidden h-72 w-72 rounded-full border border-white/10 lg:block"></div>
+        <div class="absolute right-20 top-20 hidden h-52 w-52 rounded-full border border-white/10 lg:block"></div>
+      </div>
 
-    <!-- =====================================================
-         1. HERO
-    ====================================================== -->
+      <div class="mx-auto flex min-h-[390px] w-full max-w-vb items-center px-5 py-20 sm:px-8 lg:min-h-[440px]">
+        <div class="max-w-3xl">
+          <span class="inline-flex rounded-full bg-emerald-500/15 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-emerald-300 ring-1 ring-emerald-400/30">
+            Framework for sustainable growth
+          </span>
 
-    <GlobalHero
-      title="The PPTG Framework"
-      subtitle="PROPRIETARY METHODOLOGY"
-      description="The operating system that helps organisations build disciplined execution and achieve sustainable growth."
-      image="https://assets.redmediasolutions.in/venturebean/media/2026/11/1795108908064-foundation.webp"
-      showButton={false}
-    />
+          <h1 class="mt-6 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+            PPTG Framework
+          </h1>
 
-    <!-- =====================================================
-         2. ARTICLE INTRODUCTION - GREY
-    ====================================================== -->
+          <p class="mt-5 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
+            The integrated framework that brings together People, Process,
+            Technology, and Governance to build organisations that perform,
+            adapt, and grow with confidence.
+          </p>
 
-    <section class="w-full bg-[#eeeeee]">
-      <ToolkitArticleIntro>
-        <p>
-          Sustainable growth is built deliberately. The PPTG Framework is
-          VentureBean’s operating system for building organisations that
-          scale with control, clarity, and confidence. It aligns People,
-          Process, Technology, and Governance into a unified execution
-          system so that strategy translates into daily decisions and
-          measurable results.
-        </p>
-
-        <p>
-          By integrating these four dimensions, the PPTG Framework helps
-          organisations shift from fragmented effort and reactive
-          management to consistent, repeatable, and scalable performance.
-        </p>
-      </ToolkitArticleIntro>
+          <a
+            href="#framework"
+            class="mt-8 inline-flex items-center gap-2 rounded-md bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-emerald-500"
+          >
+            Explore the framework
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <!-- =====================================================
-         3. FRAMEWORK DIAGRAM - WHITE
-    ====================================================== -->
-
-    <section class="w-full bg-white px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+    <!-- INTRODUCTION -->
+    <section class="bg-[#eeeeee] px-5 py-10 sm:px-8">
       <div class="mx-auto w-full max-w-vb">
-        <img
-          src="https://assets.redmediasolutions.in/venturebean/media/2026/11/1795109541900-pptg-image.webp"
-          alt="The four pillars of the PPTG Framework: People, Process, Technology and Governance"
-          width="1300"
-          height="438"
-          loading="lazy"
-          decoding="async"
-          class="mx-auto h-auto w-full max-w-3xl object-contain"
-        />
+        <a
+          href="/toolkit/"
+          class="inline-flex items-center gap-2 rounded-md border border-vb-navy/30 bg-white px-4 py-2 text-xs font-semibold text-vb-navy transition hover:border-vb-navy hover:bg-vb-navy hover:text-white"
+        >
+          <span aria-hidden="true">←</span>
+          Back to Toolkit
+        </a>
+
+        <div class="mt-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+          <p class="text-sm leading-7 text-vb-text sm:text-base">
+            Sustainable growth is built on a deliberate framework. The PPTG
+            Framework brings four interconnected elements together to help
+            organisations create clarity, strengthen execution, and build
+            lasting performance. People, Process, Technology, and Governance
+            work together as one system, supporting the organisation as it
+            evolves and scales.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- =====================================================
-         4. FOUR DIMENSIONS - GREY
-    ====================================================== -->
+    <!-- FRAMEWORK DIAGRAM -->
+    <section id="framework" class="scroll-mt-24 bg-white px-5 py-16 sm:px-8 lg:py-24">
+      <div class="mx-auto flex w-full max-w-vb justify-center">
+        <div class="w-full max-w-[560px]">
+          <svg
+            viewBox="0 0 560 560"
+            role="img"
+            aria-labelledby="pptg-title pptg-description"
+            class="h-auto w-full"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="pptg-title">The PPTG Framework</title>
+            <desc id="pptg-description">
+              A circular diagram showing People, Process, Technology, and
+              Governance surrounding the central PPTG Framework.
+            </desc>
 
-    <section class="w-full bg-[#eeeeee] px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
-      <div class="mx-auto w-full max-w-vb space-y-10 lg:space-y-12">
+            <defs>
+              <filter id="wheel-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="5" stdDeviation="7" flood-opacity=".10" />
+              </filter>
+            </defs>
 
-        <!-- PEOPLE -->
+            <g filter="url(#wheel-shadow)">
+              <path d="M280 42 A238 238 0 0 1 518 280 L420 280 A140 140 0 0 0 280 140 Z" fill="#176AC0" />
+              <path d="M518 280 A238 238 0 0 1 280 518 L280 420 A140 140 0 0 0 420 280 Z" fill="#E87517" />
+              <path d="M280 518 A238 238 0 0 1 42 280 L140 280 A140 140 0 0 0 280 420 Z" fill="#6941A5" />
+              <path d="M42 280 A238 238 0 0 1 280 42 L280 140 A140 140 0 0 0 140 280 Z" fill="#4B9B35" />
+            </g>
 
-        <PptgDimension
-          number="01"
-          title="People"
-          accent="green"
-          subtitle="Organisations grow faster when roles, accountability, and capability are aligned with business outcomes."
-          heading="People who are accountable, capable, and aligned."
-          paragraphs={[
-            "Growth accelerates when people understand their responsibilities and recognise how their work contributes to enterprise performance. Within the PPTG Framework, every critical role is defined through decision authority, accountability, and measurable outcomes.",
-            "Capabilities are aligned with the organisation’s current stage of growth and its future direction rather than past success. Performance is reviewed against outcomes, capability gaps are addressed intentionally, and roles evolve as the business scales to preserve clarity and accountability."
-          ]}
-          outcomes={[
-            "Clear accountability across teams",
-            "Reduced dependency on individuals",
-            "Leadership attention directed toward outcomes rather than operational disruption"
-          ]}
-        />
+            <circle cx="280" cy="280" r="140" fill="white" />
+            <path d="M280 42 V518 M42 280 H518" stroke="white" stroke-width="8" />
 
-        <!-- PROCESS -->
+            <g text-anchor="middle" font-family="Arial, sans-serif">
+              <text x="202" y="190" font-size="21" font-weight="700" fill="#39812C">PEOPLE</text>
+              <text x="202" y="216" font-size="13" fill="#303044">Right roles</text>
+              <text x="202" y="235" font-size="13" fill="#303044">Clear ownership</text>
+              <text x="202" y="267" font-size="12" fill="#39812C">✓ Develop capability</text>
+              <text x="202" y="284" font-size="12" fill="#39812C">and performance</text>
 
-        <PptgDimension
-          number="02"
-          title="Process"
-          accent="navy"
-          subtitle="Organisations scale effectively when execution is supported by clearly defined and measurable workflows."
-          heading="Execution that is repeatable, predictable, and scalable."
-          paragraphs={[
-            "Execution becomes dependable when processes are designed with clarity and discipline.",
-            "The PPTG Framework defines core workflows from start to finish, with clear inputs, decision points, and outputs. Execution is measured through indicators such as cycle time, quality, and throughput, enabling leaders to identify constraints early and respond with precision.",
-            "Processes are refined continuously to simplify execution, remove ambiguity, and improve speed and consistency without introducing unnecessary complexity."
-          ]}
-          outcomes={[
-            "Consistent delivery under pressure",
-            "Faster execution with fewer errors",
-            "Sustainable scale without operational friction"
-          ]}
-        />
+              <text x="358" y="190" font-size="21" font-weight="700" fill="#176AC0">PROCESS</text>
+              <text x="358" y="216" font-size="13" fill="#303044">Repeatable</text>
+              <text x="358" y="235" font-size="13" fill="#303044">Predictable · Scalable</text>
+              <text x="358" y="267" font-size="12" fill="#176AC0">✓ Clear workflows</text>
+              <text x="358" y="284" font-size="12" fill="#176AC0">and discipline</text>
 
-        <!-- TECHNOLOGY -->
+              <text x="202" y="346" font-size="20" font-weight="700" fill="#6941A5">TECHNOLOGY</text>
+              <text x="202" y="372" font-size="13" fill="#303044">Visibility and insight</text>
+              <text x="202" y="391" font-size="13" fill="#303044">Data-driven decisions</text>
+              <text x="202" y="420" font-size="12" fill="#6941A5">✓ Enable real-time</text>
+              <text x="202" y="437" font-size="12" fill="#6941A5">insight and action</text>
 
-        <PptgDimension
-          number="03"
-          title="Technology"
-          accent="violet"
-          subtitle="Technology creates value when it strengthens visibility, improves decisions, and supports execution."
-          heading="Visibility, insight, and decisions that move the business forward."
-          paragraphs={[
-            "Technology must serve execution rather than distract from it.",
-            "Within the PPTG Framework, tools are selected and implemented to support people and process, improve transparency, and provide reliable real-time insight. Adoption, data quality, and usability are monitored continuously to ensure technology delivers measurable business value.",
-            "When technology is aligned with execution, leaders gain visibility into performance as it happens. Decisions are guided by evidence rather than assumption, allowing action to be taken with speed and confidence."
-          ]}
-          outcomes={[
-            "Real-time visibility into performance",
-            "Faster and more informed decisions",
-            "Systems that strengthen execution across the organisation"
-          ]}
-        />
+              <text x="358" y="346" font-size="20" font-weight="700" fill="#D46612">GOVERNANCE</text>
+              <text x="358" y="372" font-size="13" fill="#303044">Discipline and control</text>
+              <text x="358" y="391" font-size="13" fill="#303044">Sustainable growth</text>
+              <text x="358" y="420" font-size="12" fill="#D46612">✓ Focus, oversight,</text>
+              <text x="358" y="437" font-size="12" fill="#D46612">accountability</text>
 
-        <!-- GOVERNANCE -->
+              <text x="280" y="270" font-size="29" font-weight="700" fill="#101044">PPTG</text>
+              <text x="280" y="293" font-size="13" fill="#626575">FRAMEWORK</text>
+              <path d="M235 305 H325" stroke="#101044" stroke-width="1.5" opacity=".3" />
+              <text x="280" y="326" font-size="10" fill="#626575">INTEGRATED GROWTH MODEL</text>
+            </g>
 
-        <PptgDimension
-          number="04"
-          title="Governance"
-          accent="orange"
-          subtitle="Strong governance creates decision discipline and keeps organisational performance aligned over time."
-          heading="Discipline, control, and momentum as the organisation grows."
-          paragraphs={[
-            "Sustainable growth depends on structured oversight and disciplined decision-making.",
-            "The PPTG Framework establishes clear decision rights, structured review forums, and performance tracking against meaningful business metrics. Reviews are designed to generate insight, strengthen accountability, and drive action.",
-            "As organisations grow, governance provides the discipline required to manage risk, maintain alignment, and identify execution drift before it affects results. Leaders know when to intervene, where to adjust, and how to keep performance on track."
-          ]}
-          outcomes={[
-            "Timely and informed decisions",
-            "Early visibility into risks and execution gaps",
-            "Performance consistency as the organisation scales"
-          ]}
-        />
+            <g fill="white" stroke-width="4">
+              <circle cx="116" cy="116" r="30" stroke="#4B9B35" />
+              <circle cx="444" cy="116" r="30" stroke="#176AC0" />
+              <circle cx="116" cy="444" r="30" stroke="#6941A5" />
+              <circle cx="444" cy="444" r="30" stroke="#E87517" />
+            </g>
 
+            <g text-anchor="middle" font-size="24">
+              <text x="116" y="124">♙</text>
+              <text x="444" y="124">⚙</text>
+              <text x="116" y="452">▣</text>
+              <text x="444" y="452">✓</text>
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
 
-    <!-- =====================================================
-         5. HOW IT COMES TOGETHER - WHITE
-    ====================================================== -->
+    <!-- FOUR PILLARS -->
+    <section class="bg-[#eeeeee] px-5 py-16 sm:px-8 lg:py-24">
+      <div class="mx-auto w-full max-w-vb space-y-16 lg:space-y-24">
+        {pillars.map((pillar) => {
+          const style = colorStyles[pillar.color as keyof typeof colorStyles];
 
-    <section class="w-full bg-white">
-      <PptgHowItComesTogether
-        paragraphs={[
-          "Growth becomes controlled when every dimension of execution works as one connected system. The PPTG Framework operates as an integrated model.",
-          "People execute clearly defined processes. Processes are supported by aligned technology. Technology provides insight for governance. Governance reinforces accountability and keeps execution focused.",
-          "When these dimensions operate in alignment, organisations move from reacting to challenges toward managing growth with structure and confidence. This is how VentureBean helps leaders build operating models that adapt, scale, and deliver results consistently."
-        ]}
-      />
+          return (
+            <article class="grid items-start gap-7 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
+              <div class="lg:sticky lg:top-28">
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-vb-text">
+                  {pillar.number} Dimension of
+                </p>
+                <h2 class={`mt-2 text-3xl font-bold ${style.text}`}>
+                  {pillar.name}
+                </h2>
+                <div class={`mt-4 border-l-4 ${style.border} bg-white p-5 shadow-sm`}>
+                  <p class="text-sm leading-6 text-vb-text">
+                    {pillar.intro}
+                  </p>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+                <h3 class="text-xl font-bold text-vb-navy">
+                  {pillar.heading}
+                </h3>
+
+                <p class="mt-4 text-sm leading-7 text-vb-text">
+                  {pillar.description}
+                </p>
+
+                <h4 class="mt-7 text-sm font-bold text-vb-navy">
+                  What this enables
+                </h4>
+
+                <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                  {pillar.enables.map((item) => (
+                    <div class="flex min-h-20 items-start gap-3 rounded-lg bg-[#f1f2f3] p-4">
+                      <span class={`mt-0.5 text-sm ${style.icon}`} aria-hidden="true">✓</span>
+                      <p class="text-xs font-medium leading-5 text-vb-navy">
+                        {item}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </section>
 
-    <!-- =====================================================
-         6. IMPLEMENTATION - GREY
-    ====================================================== -->
+    <!-- HOW IT COMES TOGETHER -->
+    <section class="bg-[#eeeeee] px-5 pb-16 sm:px-8 lg:pb-24">
+      <div class="mx-auto w-full max-w-vb rounded-xl bg-white px-6 py-12 shadow-sm sm:px-10">
+        <div class="mx-auto max-w-4xl text-center">
+          <h2 class="text-3xl font-bold text-vb-navy">
+            How It Comes Together
+          </h2>
+          <p class="mt-4 text-sm leading-7 text-vb-text">
+            Growth becomes sustainable when every dimension of an organisation
+            works as one connected system. The PPTG Framework operates as an
+            integrated model, connecting people, processes, technology, and
+            governance to create clarity, consistency, and momentum.
+          </p>
+          <p class="mt-3 text-sm leading-7 text-vb-text">
+            People define the capability. Processes create the structure.
+            Technology provides insight and connection. Governance ensures
+            direction, accountability, and sustained progress. Together, these
+            elements build an organisation ready to grow.
+          </p>
+        </div>
 
-    <section class="w-full bg-[#eeeeee]">
-      <PptgImplementationSteps
-        subtitle="The framework provides a structured way to identify execution gaps and build stronger systems"
-        description="VentureBean applies the PPTG Framework through a disciplined process that helps organisations strengthen execution and prepare for sustainable growth."
-        steps={[
-          {
-            number: "1",
-            title: "Assessing",
-            description: "Assessing each dimension against current business performance."
-          },
-          {
-            number: "2",
-            title: "Identifying",
-            description: "Identifying gaps that restrict execution or growth."
-          },
-          {
-            number: "3",
-            title: "Prioritising",
-            description: "Prioritising improvements with measurable impact."
-          },
-          {
-            number: "4",
-            title: "Assigning",
-            description: "Assigning ownership and reviewing progress consistently."
-          }
-        ]}
-        closingText="Applied consistently, the framework becomes an ongoing management system rather than a one-time assessment."
-      />
+        <div class="mt-10 grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
+          <div class="rounded-lg border-2 border-emerald-700 p-5 text-center">
+            <p class="text-sm font-semibold text-vb-navy">People</p>
+            <p class="mt-1 text-xs text-vb-text">Capability and ownership</p>
+          </div>
+          <span class="text-center text-xl font-bold text-vb-navy">→</span>
+          <div class="rounded-lg border-2 border-vb-navy p-5 text-center">
+            <p class="text-sm font-semibold text-vb-navy">Process</p>
+            <p class="mt-1 text-xs text-vb-text">Structure and consistency</p>
+          </div>
+          <span class="text-center text-xl font-bold text-vb-navy">→</span>
+          <div class="rounded-lg border-2 border-blue-600 p-5 text-center">
+            <p class="text-sm font-semibold text-vb-navy">Technology</p>
+            <p class="mt-1 text-xs text-vb-text">Insight and enablement</p>
+          </div>
+          <span class="text-center text-xl font-bold text-vb-navy">→</span>
+          <div class="rounded-lg border-2 border-orange-700 p-5 text-center">
+            <p class="text-sm font-semibold text-vb-navy">Governance</p>
+            <p class="mt-1 text-xs text-vb-text">Direction and accountability</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- =====================================================
-         7. FINAL CTA - WHITE
-    ====================================================== -->
+    <!-- VENTUREBEAN APPLICATION -->
+    <section class="bg-[#eeeeee] px-5 py-16 sm:px-8 lg:py-24">
+      <div class="mx-auto w-full max-w-vb">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+            From framework to action
+          </p>
+          <h2 class="mt-4 text-3xl font-bold text-vb-navy sm:text-4xl">
+            How VentureBean Applies the PPTG Framework
+          </h2>
+          <p class="mt-5 text-sm leading-7 text-vb-text">
+            The framework provides a structured way to identify weaknesses,
+            clarify priorities, and build an improvement plan. VentureBean
+            applies PPTG through a practical four-step process, turning insight
+            into focused action and measurable progress.
+          </p>
+        </div>
 
-    <section class="w-full bg-white">
-      <PptgGrowthCTA
-        description="If your organisation is experiencing operational friction, inconsistent execution, or leadership bottlenecks, the underlying issue is often structural rather than strategic."
-        question="Ready to see where your growth system is breaking down and how to fix it?"
-        buttonLabel="Book a Session"
-        buttonHref="/contact-us/"
-        closingText="Gain a clear view of where execution is breaking down, identify the priorities that matter most, and establish the systems required to scale with confidence."
-      />
+        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step) => (
+            <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-vb-card">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-md bg-vb-navy text-sm font-bold text-white">
+                {step.number}
+              </span>
+              <h3 class="mt-5 text-xl font-bold text-vb-navy">
+                {step.title}
+              </h3>
+              <p class="mt-3 text-sm leading-6 text-vb-text">
+                {step.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <p class="mt-7 text-center text-sm leading-7 text-vb-text">
+          Applied consistently, the framework becomes an ongoing management
+          discipline that drives continuous improvement and sustainable growth.
+        </p>
+      </div>
     </section>
 
+    <!-- CTA -->
+    <section class="bg-white px-5 py-20 text-center sm:px-8 lg:py-28">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-4xl font-bold leading-tight text-vb-navy sm:text-5xl">
+          Build a Growth System<br class="hidden sm:block" />
+          That Performs Under Pressure
+        </h2>
+
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-vb-text">
+          If your organisation is experiencing operational friction,
+          inconsistent execution, or leadership bottlenecks, the underlying
+          issue is often structural rather than strategic.
+        </p>
+
+        <p class="mt-4 text-sm font-semibold text-vb-navy">
+          Ready to see where your growth systems are breaking down and how to fix it?
+        </p>
+
+        <a
+          href="/contact/"
+          class="mt-7 inline-flex items-center justify-center rounded-md bg-vb-navy px-8 py-3.5 text-sm font-semibold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:bg-vb-blue hover:shadow-lg"
+        >
+          Book a Session
+        </a>
+
+        <p class="mx-auto mt-6 max-w-xl text-sm leading-7 text-vb-text">
+          Gain a clear view of where execution is breaking down, identify the
+          priorities that matter most, and establish the systems required to
+          scale with confidence.
+        </p>
+      </div>
+    </section>
+
+    <!-- BACK TO TOOLKIT -->
+    <div class="bg-white px-5 pb-5 sm:px-8">
+      <div class="mx-auto w-full max-w-vb">
+        <a
+          href="/toolkit/"
+          class="inline-flex items-center gap-2 rounded-md border border-vb-navy/30 px-4 py-2 text-xs font-semibold text-vb-navy transition hover:bg-vb-navy hover:text-white"
+        >
+          ← Back to Toolkit
+        </a>
+      </div>
+    </div>
   </main>
 </Layout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    #framework svg {
+      animation: framework-appear 900ms ease-out both;
+    }
+
+    main > section {
+      animation: section-appear 700ms ease-out both;
+    }
+  }
+
+  @keyframes framework-appear {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes section-appear {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>

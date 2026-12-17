@@ -3,10 +3,12 @@
 /**
  * Consulting page: Ready to Grow, Scale or Transform Your Business?
  */
+
+import VBButton from "../global/VBButton.astro";
 ---
 
 <section class="w-full bg-vb-navy px-5 py-16 text-white sm:px-8 sm:py-20 lg:py-24">
-  <div class="mx-auto w-full max-w-[1400px]">
+  <div class="mx-auto w-full max-w-vb">
     <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-10 text-center sm:px-12 sm:py-14 lg:px-20">
 
       <!-- Decorative elements -->
@@ -27,26 +29,15 @@
           scaling, VentureBean can help.
         </p>
 
-        <!-- CTA buttons -->
-        <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a
+        <!-- CTA button -->
+        <div class="mt-9 flex justify-center">
+          <VBButton
             href="/coaching/#call"
-            class="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg bg-white px-7 py-3 font-sans text-sm font-bold text-vb-navy transition-all duration-300 hover:-translate-y-0.5 hover:bg-vb-blue-soft sm:w-auto"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="size-5"
-              aria-hidden="true"
-            >
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7a2 2 0 0 1 1.73 2.03Z" />
-            </svg>
-            <span>Book a Discovery Call</span>
-          </a>
+            label="Book a Discovery Call"
+            invert={true}
+            size="lg"
+            arrow={true}
+          />
         </div>
       </div>
     </div>

@@ -1,85 +1,97 @@
+
 ---
 /**
- * Home page: “Clients” section.
+ * Home page: Clients section.
+ * Native CSS infinite logo marquee.
  */
-import ClientLogoMarquee from '../client-logos/ClientLogoMarquee.astro';
-import HomeLogoStrip from '../client-logos/saved/HomeLogoStrip.astro';
+
+import HomeLogoStrip from "../client-logos/saved/HomeLogoStrip.astro";
+import VBButton from "../global/VBButton.astro";
 ---
 
-<div
-  class="vb-element vb-element-74866ad e-con-full e-flex e-con e-parent"
-  data-id="74866ad"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
+<section
+  id="clients"
+  class="w-full overflow-hidden bg-white py-10 sm:py-12 lg:py-14"
 >
-  <div
-    class="vb-element vb-element-34a3156 e-con-full e-flex e-con e-child"
-    data-id="34a3156"
-    data-element_type="container"
-    data-e-type="container"
-  >
-    <div
-      class="vb-element vb-element-b941abf vb-hidden-mobile vb-widget vb-widget-spacer"
-      data-id="b941abf"
-      data-element_type="widget"
-      data-e-type="widget"
-      id="clients"
-      data-widget_type="spacer.default"
-    >
-      <div class="vb-widget-container"><div class="vb-spacer"><div class="vb-spacer-inner"></div></div></div>
+  <div class="mx-auto w-full max-w-vb">
+
+    <!-- Heading -->
+    <div class="mb-8 px-5 text-center sm:mb-10 sm:px-8">
+      <span class="font-heading text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+        Our Clients
+      </span>
+
+      <h2 class="mt-2 font-heading text-3xl font-bold tracking-tight text-vb-navy sm:text-4xl">
+        Clients
+      </h2>
+
+      <p class="mt-2 font-sans text-sm text-vb-text sm:text-base">
+        Trusted by Leading Brands Worldwide
+      </p>
     </div>
-    <div
-      class="vb-element vb-element-8d397ce vb-widget vb-widget-heading"
-      data-id="8d397ce"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="heading.default"
-    >
-      <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">Clients</h2></div>
-    </div>
-    <div
-      class="vb-element vb-element-6523710 vb-widget vb-widget-text-editor"
-      data-id="6523710"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="text-editor.default"
-    >
-      <div class="vb-widget-container"><p>Trusted by Leading Brands Worldwide</p></div>
-    </div>
-    <div
-      class="vb-element vb-element-2d2c138 vb-widget vb-widget-deensimc-smooth-marquee"
-      data-id="2d2c138"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="deensimc-smooth-marquee.default"
-    >
-      <div class="vb-widget-container">
-        <div class="deensimc-wrapper deensimc-wrapper-horizontal">
-          <div
-            class="deensimc-marquee deensimc-shadow deensimc-marquee-horizontal"
-            data-pause-on-hover="yes"
-            data-animation-speed="100"
-          >
-            <ClientLogoMarquee><HomeLogoStrip /></ClientLogoMarquee>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div
-      class="vb-element vb-element-3555e2b vb-align-center vb-mobile-align-left vb-widget vb-widget-button"
-      data-id="3555e2b"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="button.default"
-    >
-      <div class="vb-widget-container">
-        <div class="vb-button-wrapper">
-          <a class="vb-button vb-button-link vb-size-sm" href="/clients/">
-            <span class="vb-button-content-wrapper"> <span class="vb-button-text">View All Clients</span> </span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
+
+    <!-- Marquee -->
+    <div class="logo-marquee relative w-full overflow-hidden py-5">
+      <!-- Edge fades -->
+      <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white to-transparent sm:w-24"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white to-transparent sm:w-24"></div>
+
+      <div class="logo-marquee-track flex w-max items-center">
+        <!-- First logo sequence -->
+       <div class="logo-marquee-track flex w-max items-center">
+  <HomeLogoStrip />
 </div>
+        <!-- Duplicate for seamless scrolling -->
+        <div class="logo-marquee-group flex shrink-0 items-center" aria-hidden="true">
+          <HomeLogoStrip />
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-7 flex justify-center">
+      <VBButton
+        href="/clients/"
+        label="View All Clients"
+        size="md"
+      />
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .logo-marquee-track {
+    animation: logo-marquee-scroll 55s linear infinite;
+    will-change: transform;
+  }
+
+  .logo-marquee-group {
+    flex-shrink: 0;
+  }
+
+  .logo-marquee:hover .logo-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes logo-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-marquee-track {
+      animation: none;
+      transform: none;
+    }
+
+    .logo-marquee-group[aria-hidden="true"] {
+      display: none;
+    }
+  }
+</style>

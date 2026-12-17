@@ -1,399 +1,427 @@
+
 ---
-/**
- * Home page: “Testimonials” section.
- */
+import VBButton from "../global/VBButton.astro";
+
+const coachingTestimonials = [
+  {
+    text: "Mathew is a unique Executive / Leadership coach with a blend of business expertise and effective coaching. He engages deeply with coachees to co-create practical approaches, gently nudging them beyond their comfort zones with SMART goals. His holistic approach ensures a balanced perspective. I strongly recommend Mathew to any leader or aspiring leader looking to find their “Alpha” version and achieve greater professional success.",
+    name: "Vinod Shenoy M",
+    role: "Chief Financial Officer",
+    image: "/assets/uploads/2025/07/Vinod-Shenoy-M-CFO-coaching.jpg",
+  },
+  {
+    text: "Mathew's credentials speak volumes, but his true value lies in his coaching attitude and knowledge-sharing approach. His unique method helps CXOs and leaders recognize their current standing and drive collective growth. By using frameworks and thought-provoking questions, he prompts self-discovery and realization of potential. I am grateful for his coaching and highly recommend him to any organization seeking to develop their senior leadership.",
+    name: "Ashish Duggal",
+    role: "Co-Founder & CEO at Poiesis CEO, Xmplar ERP Solutions",
+    image: "/assets/uploads/2025/07/Ashish-Duggal-poiesis-coaching.jpg",
+  },
+  {
+    text: "After leaving my corporate job, I turned to Mathew to help launch my new venture. He guided me in developing an entrepreneurial mindset before diving into technical details. Mathew’s patience and role as a Business Coach were invaluable as I clarified and crystallised my ideas. He then helped refine my Business Plan, strategy, and implementation. His motivation, encouragement, and generosity with time and advice are exceptional. I highly recommend Mathew and VentureBean.",
+    name: "Jayasri Prasad",
+    role: "Founder and CEO, Sine Qua Non Sustainability CEO, Xmplar ERP Solutions",
+    image: "/assets/uploads/2025/07/Jayasri-Prasad-Sine-Qua-coaching.jpg",
+  },
+  {
+    text: "Mathew is working with me and my leadership team as an Executive Coach, helping us identify areas of improvement in leadership roles as we work on building the second line of leadership in our business scaling plans. I recommend his customised proprietary Coaching approach for its simplicity yet effectiveness in leadership, people growth.",
+    name: "Thomas P. Thomas",
+    role: "CEO, Zyxware Technologies CEO, Xmplar ERP Solutions",
+    image: "/assets/uploads/2025/07/Thomas-P.-Thomas-Zyxware-Technologies-consulting.jpg",
+  },
+];
+
+const consultingTestimonials = [
+  {
+    text: "VentureBean Consulting provided advisory inputs to the management at Moolya and helped structure things better in the company. We recommend VentureBean for all SMBs who need to feel confident about themselves.",
+    name: "Pradeep Soundararajan",
+    role: "Founder & Managing Director – Moolya",
+    image: "/assets/uploads/2025/07/Pradeep-Soundararajan-Moolya-_-consulting.jpg",
+  },
+  {
+    text: "Team VentureBean – Thank you for the detailed final report. This was definitely a fruitful and fulfilling engagement, which helped me in understanding the areas where I have to focus/concentrate on. Thanks for your open and transparent feedback, which should help us move forward.",
+    name: "Rajumohan R",
+    role: "CEO, Xmplar ERP Solutions",
+    image: "/assets/uploads/2025/07/Rajumohan-R-Xmplar-ERP-Solutions-consulting.jpg",
+  },
+  {
+    text: "We are an SMB in the specialty coffee market in India. VentureBean brought valuable experience, helping us take our product online and increase visibility. They guided us in establishing the ideal marketing mix, audience segmentation, and a strong go-to-market strategy, focusing on B2B2C channels. We highly recommend VentureBean for SMBs needing guidance in marketing, business process improvement, and finance.",
+    name: "Akash J Ovian",
+    role: "Head of Marketing, Naivo Café",
+    image: "/assets/uploads/2025/07/Akash.png",
+  },
+  {
+    text: "We appreciate the support and wonderful experience we've had with the VentureBean team. Their promptness, professionalism, knowledge, and flexibility have been exceptional. Their friendliness and openness to our ideas have built our trust in their judgment. We look forward to a long, mutually beneficial partnership as we continue to grow together.",
+    name: "Bharat Arya",
+    role: "CEO – Nordic Seed Design Pte Limited CEO, Xmplar ERP Solutions",
+    image: "/assets/uploads/2025/07/Bharat-Arya-nordic-seed-consulting.jpg",
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-1fa1766 e-flex e-con-boxed e-con e-parent"
-  data-id="1fa1766"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-dbc0fd9 e-con-full e-flex e-con e-child"
-      data-id="dbc0fd9"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-4ad07b8 vb-widget vb-widget-heading"
-        data-id="4ad07b8"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="heading.default"
-      >
-        <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">Testimonials</h2></div>
-      </div>
-      <div
-        class="vb-element vb-element-dbf73ec vb-widget vb-widget-text-editor"
-        data-id="dbf73ec"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="text-editor.default"
-      >
-        <div class="vb-widget-container"><p>What Our Clients Say About Us</p></div>
-      </div>
-      <div
-        class="vb-element vb-element-bc5304b vb-hidden-desktop vb-widget vb-widget-text-editor"
-        data-id="bc5304b"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="text-editor.default"
-      >
-        <div class="vb-widget-container"><p>CONSULTING</p></div>
-      </div>
+<section class="relative w-full overflow-hidden bg-white py-12 sm:py-16 lg:py-20">
+  <div class="mx-auto max-w-vb px-5 sm:px-8 lg:px-10">
+
+    <!-- Heading -->
+    <div class="mb-10 sm:mb-12">
+      <h2 class="font-heading text-3xl font-bold leading-tight text-vb-navy sm:text-4xl lg:text-[42px]">
+        Testimonials
+      </h2>
+      <p class="mt-1 font-heading text-lg font-semibold text-neutral-800 sm:text-xl">
+        What Our Clients Say About Us
+      </p>
     </div>
-    <div
-      class="vb-element vb-element-9d12add e-flex e-con-boxed e-con e-child"
-      data-id="9d12add"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div class="e-con-inner">
-        <div
-          class="vb-element vb-element-142014e e-con-full vb-hidden-tablet vb-hidden-mobile e-flex e-con e-child"
-          data-id="142014e"
-          data-element_type="container"
-          data-e-type="container"
-        >
-          <div
-            class="vb-element vb-element-aba732e vb-widget vb-widget-heading"
-            data-id="aba732e"
-            data-element_type="widget"
-            data-e-type="widget"
-            id="coaching"
-            data-widget_type="heading.default"
-          >
-            <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">COACHING</h2></div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-d5e89f4 e-con-full e-flex e-con e-child"
-          data-id="d5e89f4"
-          data-element_type="container"
-          data-e-type="container"
-        >
-          <div
-            class="vb-element vb-element-ff8e131 vb-testimonial--align-left vb-testimonial--skin-bubble vb-testimonial--layout-image_above vb-arrows-yes vb-pagination-type-bullets vb-widget vb-widget-testimonial-carousel"
-            data-id="ff8e131"
-            data-element_type="widget"
-            data-e-type="widget"
-            data-settings={'{"slides_per_view":"2","slides_to_scroll":"2","show_arrows":"yes","pagination":"bullets","speed":500,"autoplay":"yes","autoplay_speed":5000,"loop":"yes","pause_on_hover":"yes","pause_on_interaction":"yes","space_between":{"unit":"px","size":10,"sizes":[]},"space_between_tablet":{"unit":"px","size":10,"sizes":[]},"space_between_mobile":{"unit":"px","size":10,"sizes":[]}}'}
-            data-widget_type="testimonial-carousel.default"
-          >
-            <div class="vb-widget-container">
-              <div class="vb-swiper">
-                <div class="vb-main-swiper swiper" role="region" aria-roledescription="carousel" aria-label="Slides">
-                  <div class="swiper-wrapper">
-                    <div class="swiper-slide" role="group" aria-roledescription="slide">
-                      <div class="vb-testimonial">
-                        <div class="vb-testimonial__content">
-                          <div class="vb-testimonial__text">
-                            Mathew is a unique Executive / Leadership coach with a blend of business expertise and
-                            effective coaching. He engages deeply with coachees to co-create practical approaches,
-                            gently nudging them beyond their comfort zones with SMART goals. His holistic approach
-                            ensures a balanced perspective. I strongly recommend Mathew to any leader or aspiring leader
-                            looking to find their “Alpha” version and achieve greater professional success.
-                          </div>
-                        </div>
-                        <div class="vb-testimonial__footer">
-                          <div class="vb-testimonial__image">
-                            <img
-                              decoding="async"
-                              src="/assets/uploads/2025/07/Vinod-Shenoy-M-CFO-coaching.jpg"
-                              alt="Vinod Shenoy M "
-                            />
-                          </div>
-                          <cite class="vb-testimonial__cite"
-                            ><span class="vb-testimonial__name">Vinod Shenoy M </span><span
-                              class="vb-testimonial__title"
-                              >Chief Financial Officer
-                            </span></cite
-                          >
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-slide" role="group" aria-roledescription="slide">
-                      <div class="vb-testimonial">
-                        <div class="vb-testimonial__content">
-                          <div class="vb-testimonial__text">
-                            Mathew's credentials speak volumes, but his true value lies in his coaching attitude and
-                            knowledge-sharing approach. His unique method helps CXOs and leaders recognize their current
-                            standing and drive collective growth. By using frameworks and thought-provoking questions,
-                            he prompts self-discovery and realization of potential. I am grateful for his coaching and
-                            highly recommend him to any organization seeking to develop their senior leadership
-                          </div>
-                        </div>
-                        <div class="vb-testimonial__footer">
-                          <div class="vb-testimonial__image">
-                            <img
-                              decoding="async"
-                              src="/assets/uploads/2025/07/Ashish-Duggal-poiesis-coaching.jpg"
-                              alt="Ashish Duggal"
-                            />
-                          </div>
-                          <cite class="vb-testimonial__cite"
-                            ><span class="vb-testimonial__name">Ashish Duggal</span><span class="vb-testimonial__title">
-                              Co-Founder &amp; CEO at Poiesis CEO, Xmplar ERP Solutions</span
-                            ></cite
-                          >
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-slide" role="group" aria-roledescription="slide">
-                      <div class="vb-testimonial">
-                        <div class="vb-testimonial__content">
-                          <div class="vb-testimonial__text">
-                            After leaving my corporate job, I turned to Mathew to help launch my new venture. He guided
-                            me in developing an entrepreneurial mindset before diving into technical details. Mathew’s
-                            patience and role as a Business Coach were invaluable as I clarified and crystallised my
-                            ideas. He then helped refine my Business Plan, strategy, and implementation. His motivation,
-                            encouragement, and generosity with time and advice are exceptional. I highly recommend
-                            Mathew and VentureBean.
-                          </div>
-                        </div>
-                        <div class="vb-testimonial__footer">
-                          <div class="vb-testimonial__image">
-                            <img
-                              decoding="async"
-                              src="/assets/uploads/2025/07/Jayasri-Prasad-Sine-Qua-coaching.jpg"
-                              alt="Jayasri Prasad"
-                            />
-                          </div>
-                          <cite class="vb-testimonial__cite"
-                            ><span class="vb-testimonial__name">Jayasri Prasad</span><span
-                              class="vb-testimonial__title"
-                            >
-                              Founder and CEO, Sine Qua Non Sustainability CEO, Xmplar ERP Solutions</span
-                            ></cite
-                          >
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-slide" role="group" aria-roledescription="slide">
-                      <div class="vb-testimonial">
-                        <div class="vb-testimonial__content">
-                          <div class="vb-testimonial__text">
-                            Mathew is working with me and my leadership team as an Executive Coach, helping us identify
-                            areas of improvement in leadership roles as we work on building the second line of
-                            leadership in our business scaling plans. I recommend his customised proprietary Coaching
-                            approach for its simplicity yet effectiveness in leadership, people growth.
-                          </div>
-                        </div>
-                        <div class="vb-testimonial__footer">
-                          <div class="vb-testimonial__image">
-                            <img
-                              decoding="async"
-                              src="/assets/uploads/2025/07/Thomas-P.-Thomas-Zyxware-Technologies-consulting.jpg"
-                              alt="Thomas P. Thomas"
-                            />
-                          </div>
-                          <cite class="vb-testimonial__cite"
-                            ><span class="vb-testimonial__name">Thomas P. Thomas</span><span
-                              class="vb-testimonial__title">CEO, Zyxware Technologies CEO, Xmplar ERP Solutions</span
-                            ></cite
-                          >
-                        </div>
-                      </div>
+
+    <!-- Coaching -->
+    <div class="relative mb-16 lg:mb-24">
+
+      <div class="testimonial-side-label testimonial-side-left">
+        COACHING
+      </div>
+
+      <div class="testimonial-carousel ml-0 lg:ml-24" data-carousel>
+        <div class="testimonial-viewport overflow-hidden">
+          <div class="testimonial-track flex items-stretch">
+            {coachingTestimonials.map((testimonial) => (
+              <div class="testimonial-slide shrink-0">
+                <article class="flex h-full flex-col rounded-xl bg-[#ebebeb] p-4 sm:p-5 lg:p-6">
+
+                  <!-- Profile -->
+                  <div class="mb-5 flex min-h-[64px] items-center gap-3 px-1 sm:px-5">
+                    <img
+                      src={testimonial.image}
+                      alt={testimonial.name}
+                      loading="lazy"
+                      decoding="async"
+                      class="size-14 shrink-0 rounded-full bg-white object-cover sm:size-[68px]"
+                    />
+
+                    <div class="min-w-0">
+                      <h3 class="font-sans text-sm font-bold text-neutral-800 sm:text-base">
+                        {testimonial.name}
+                      </h3>
+                      <p class="mt-0.5 text-xs leading-snug text-neutral-600 sm:text-sm">
+                        {testimonial.role}
+                      </p>
                     </div>
                   </div>
-                  <div class="vb-swiper-button vb-swiper-button-prev" role="button" tabindex="0" aria-label="Previous">
-                    <i aria-hidden="true" class="eicon-chevron-left"></i>
+
+                  <!-- Quote -->
+                  <div class="testimonial-quote relative flex-1 rounded-xl border border-vb-navy/60 bg-white/80 px-4 py-5 sm:px-5 sm:py-5">
+                    <span class="testimonial-quote-notch" aria-hidden="true"></span>
+                    <p class="font-sans text-sm italic leading-[1.65] text-neutral-700 sm:text-base">
+                      {testimonial.text}
+                    </p>
                   </div>
-                  <div class="vb-swiper-button vb-swiper-button-next" role="button" tabindex="0" aria-label="Next">
-                    <i aria-hidden="true" class="eicon-chevron-right"></i>
-                  </div>
-                  <div class="swiper-pagination"></div>
-                </div>
+
+                </article>
               </div>
-            </div>
+            ))}
           </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="mt-5 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            class="testimonial-prev !rounded-full p-2 !text-vb-navy transition !hover:bg-vb-blue-soft disabled:opacity-30"
+            aria-label="Previous coaching testimonials"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-5">
+              <path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="testimonial-pagination flex items-center gap-2"></div>
+
+          <button
+            type="button"
+            class="testimonial-next !rounded-full p-2 !text-vb-navy transition !hover:bg-vb-blue-soft !disabled:opacity-30"
+            aria-label="Next coaching testimonials"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-5">
+              <path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
         </div>
       </div>
     </div>
-    <div
-      class="vb-element vb-element-212a51b e-flex e-con-boxed e-con e-child"
-      data-id="212a51b"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div class="e-con-inner">
-        <div
-          class="vb-element vb-element-464a960 e-con-full e-flex e-con e-child"
-          data-id="464a960"
-          data-element_type="container"
-          data-e-type="container"
-        >
-          <div
-            class="vb-element vb-element-572c446 vb-hidden-desktop vb-widget vb-widget-text-editor"
-            data-id="572c446"
-            data-element_type="widget"
-            data-e-type="widget"
-            data-widget_type="text-editor.default"
-          >
-            <div class="vb-widget-container"><p>COACHING</p></div>
-          </div>
-          <div
-            class="vb-element vb-element-9117214 vb-testimonial--align-left vb-testimonial--skin-bubble vb-testimonial--layout-image_above vb-arrows-yes vb-pagination-type-bullets vb-widget vb-widget-testimonial-carousel"
-            data-id="9117214"
-            data-element_type="widget"
-            data-e-type="widget"
-            data-settings={'{"slides_per_view":"2","slides_to_scroll":"2","lazyload":"yes","show_arrows":"yes","pagination":"bullets","speed":500,"autoplay":"yes","autoplay_speed":5000,"loop":"yes","pause_on_hover":"yes","pause_on_interaction":"yes","space_between":{"unit":"px","size":10,"sizes":[]},"space_between_tablet":{"unit":"px","size":10,"sizes":[]},"space_between_mobile":{"unit":"px","size":10,"sizes":[]}}'}
-            data-widget_type="testimonial-carousel.default"
-          >
-            <div class="vb-widget-container">
-              <div class="vb-swiper">
-                <div class="vb-main-swiper swiper" role="region" aria-roledescription="carousel" aria-label="Slides">
-                  <div class="swiper-wrapper">
-                    <div class="swiper-slide" role="group" aria-roledescription="slide">
-                      <div class="vb-testimonial">
-                        <div class="vb-testimonial__content">
-                          <div class="vb-testimonial__text">
-                            VentureBean Consulting provided advisory inputs to the management at Moolya and helped
-                            structure things better in the company. We recommend VentureBean for all SMBs who need to
-                            feel confident about themselves.
-                          </div>
-                        </div>
-                        <div class="vb-testimonial__footer">
-                          <div class="vb-testimonial__image">
-                            <img
-                              loading="lazy"
-                              src="/assets/uploads/2025/07/Pradeep-Soundararajan-Moolya-_-consulting.jpg"
-                              alt="Pradeep Soundararajan"
-                            />
-                          </div>
-                          <cite class="vb-testimonial__cite"
-                            ><span class="vb-testimonial__name">Pradeep Soundararajan</span><span
-                              class="vb-testimonial__title">Founder &amp; Managing Director – Moolya</span
-                            ></cite
-                          >
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-slide" role="group" aria-roledescription="slide">
-                      <div class="vb-testimonial">
-                        <div class="vb-testimonial__content">
-                          <div class="vb-testimonial__text">
-                            Team VentureBean – Thank you for the detailed final report. This was definitely a fruitful
-                            and fulfilling engagement, which helped me in understanding the areas where I have to
-                            focus/concentrate on. Thanks for your open and transparent feedback, which should help us
-                            move forward.
-                          </div>
-                        </div>
-                        <div class="vb-testimonial__footer">
-                          <div class="vb-testimonial__image">
-                            <img
-                              loading="lazy"
-                              src="/assets/uploads/2025/07/Rajumohan-R-Xmplar-ERP-Solutions-consulting.jpg"
-                              alt="Rajumohan R"
-                            />
-                          </div>
-                          <cite class="vb-testimonial__cite"
-                            ><span class="vb-testimonial__name">Rajumohan R</span><span class="vb-testimonial__title"
-                              >CEO, Xmplar ERP Solutions CEO, Xmplar ERP Solutions</span
-                            ></cite
-                          >
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-slide" role="group" aria-roledescription="slide">
-                      <div class="vb-testimonial">
-                        <div class="vb-testimonial__content">
-                          <div class="vb-testimonial__text">
-                            We are an SMB in the specialty coffee market in India. VentureBean brought valuable
-                            experience, helping us take our product online and increase visibility. They guided us in
-                            establishing the ideal marketing mix, audience segmentation, and a strong go-to-market
-                            strategy, focusing on B2B2C channels. We highly recommend VentureBean for SMBs needing
-                            guidance in marketing, business process improvement, and finance.
-                          </div>
-                        </div>
-                        <div class="vb-testimonial__footer">
-                          <div class="vb-testimonial__image">
-                            <img loading="lazy" src="/assets/uploads/2025/07/Akash.png" alt="Akash J Ovian" />
-                          </div>
-                          <cite class="vb-testimonial__cite"
-                            ><span class="vb-testimonial__name">Akash J Ovian</span><span class="vb-testimonial__title"
-                              >Head of Marketing, Naivo Café</span
-                            ></cite
-                          >
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-slide" role="group" aria-roledescription="slide">
-                      <div class="vb-testimonial">
-                        <div class="vb-testimonial__content">
-                          <div class="vb-testimonial__text">
-                            We appreciate the support and wonderful experience we've had with the VentureBean team.
-                            Their promptness, professionalism, knowledge, and flexibility have been exceptional. Their
-                            friendliness and openness to our ideas have built our trust in their judgment. We look
-                            forward to a long, mutually beneficial partnership as we continue to grow together.
-                          </div>
-                        </div>
-                        <div class="vb-testimonial__footer">
-                          <div class="vb-testimonial__image">
-                            <img
-                              loading="lazy"
-                              src="/assets/uploads/2025/07/Bharat-Arya-nordic-seed-consulting.jpg"
-                              alt="Bharat Arya"
-                            />
-                          </div>
-                          <cite class="vb-testimonial__cite"
-                            ><span class="vb-testimonial__name">Bharat Arya</span><span class="vb-testimonial__title"
-                              >CEO – Nordic Seed Design Pte Limited CEO, Xmplar ERP Solutions</span
-                            ></cite
-                          >
-                        </div>
-                      </div>
+
+    <!-- Consulting -->
+    <div class="relative">
+
+      <div class="testimonial-side-label testimonial-side-right">
+        CONSULTING
+      </div>
+
+      <div class="testimonial-carousel mr-0 lg:mr-24" data-carousel>
+        <div class="testimonial-viewport overflow-hidden">
+          <div class="testimonial-track flex items-stretch">
+            {consultingTestimonials.map((testimonial) => (
+              <div class="testimonial-slide shrink-0">
+                <article class="flex h-full flex-col rounded-xl bg-[#ebebeb] p-4 sm:p-5 lg:p-6">
+
+                  <!-- Profile -->
+                  <div class="mb-5 flex min-h-[64px] items-center gap-3 px-1 sm:px-5">
+                    <img
+                      src={testimonial.image}
+                      alt={testimonial.name}
+                      loading="lazy"
+                      decoding="async"
+                      class="size-14 shrink-0 rounded-full bg-white object-cover sm:size-[68px]"
+                    />
+
+                    <div class="min-w-0">
+                      <h3 class="font-sans text-sm font-bold text-neutral-800 sm:text-base">
+                        {testimonial.name}
+                      </h3>
+                      <p class="mt-0.5 text-xs leading-snug text-neutral-600 sm:text-sm">
+                        {testimonial.role}
+                      </p>
                     </div>
                   </div>
-                  <div class="vb-swiper-button vb-swiper-button-prev" role="button" tabindex="0" aria-label="Previous">
-                    <i aria-hidden="true" class="eicon-chevron-left"></i>
+
+                  <!-- Quote -->
+                  <div class="testimonial-quote relative flex-1 rounded-xl border border-vb-navy/60 bg-white/80 px-4 py-5 sm:px-5 sm:py-5">
+                    <span class="testimonial-quote-notch" aria-hidden="true"></span>
+                    <p class="font-sans text-sm italic leading-[1.65] text-neutral-700 sm:text-base">
+                      {testimonial.text}
+                    </p>
                   </div>
-                  <div class="vb-swiper-button vb-swiper-button-next" role="button" tabindex="0" aria-label="Next">
-                    <i aria-hidden="true" class="eicon-chevron-right"></i>
-                  </div>
-                  <div class="swiper-pagination"></div>
-                </div>
+
+                </article>
               </div>
-            </div>
+            ))}
           </div>
         </div>
-        <div
-          class="vb-element vb-element-3599f88 e-con-full vb-hidden-tablet vb-hidden-mobile e-flex e-con e-child"
-          data-id="3599f88"
-          data-element_type="container"
-          data-e-type="container"
-        >
-          <div
-            class="vb-element vb-element-763e28c vb-hidden-tablet vb-hidden-mobile vb-widget vb-widget-heading"
-            data-id="763e28c"
-            data-element_type="widget"
-            data-e-type="widget"
-            id="consulting"
-            data-widget_type="heading.default"
+
+        <!-- Controls -->
+        <div class="mt-5 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            class="testimonial-prev !rounded-full p-2 !text-vb-navy transition hover:!bg-vb-blue-soft disabled:opacity-30"
+            aria-label="Previous consulting testimonials"
           >
-            <div class="vb-widget-container"><h2 class="vb-heading-title vb-size-default">CONSULTING</h2></div>
-          </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-5">
+              <path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="testimonial-pagination flex items-center gap-2"></div>
+
+          <button
+            type="button"
+            class="testimonial-next !rounded-full p-2 !text-vb-navy transition hover:!bg-vb-blue-soft !disabled:opacity-30"
+            aria-label="Next consulting testimonials"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-5">
+              <path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
         </div>
       </div>
     </div>
-    <div
-      class="vb-element vb-element-ae675cb vb-align-center vb-widget vb-widget-button"
-      data-id="ae675cb"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="button.default"
-    >
-      <div class="vb-widget-container">
-        <div class="vb-button-wrapper">
-          <a class="vb-button vb-button-link vb-size-sm" href="/testimonials/">
-            <span class="vb-button-content-wrapper"> <span class="vb-button-text">More Testimonials</span> </span>
-          </a>
-        </div>
-      </div>
+
+    <!-- More testimonials -->
+    <div class="mt-12 flex justify-center lg:mt-16">
+      <VBButton href="/testimonials/" label="More Testimonials" size="md" />
     </div>
+
   </div>
-</div>
+</section>
+
+<style>
+
+  .testimonial-track {
+  column-gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .testimonial-track {
+    column-gap: 24px;
+  }
+}
+
+  .testimonial-side-label {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    color: #d1d1d1;
+    font-family: "League Spartan", sans-serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    writing-mode: vertical-rl;
+    transform: translateY(-50%) rotate(180deg);
+    pointer-events: none;
+  }
+
+  .testimonial-side-left {
+    left: 0;
+  }
+
+  .testimonial-side-right {
+    right: 0;
+    transform: translateY(-50%);
+  }
+
+  .testimonial-quote-notch {
+    position: absolute;
+    top: -8px;
+    left: 42px;
+    width: 15px;
+    height: 15px;
+    border-top: 1px solid rgba(16, 16, 68, 0.6);
+    border-left: 1px solid rgba(16, 16, 68, 0.6);
+    background: white;
+    transform: rotate(45deg);
+  }
+
+  .testimonial-pagination button {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #c7c7c7;
+    transition: all 250ms ease;
+  }
+
+  .testimonial-pagination button[aria-current="true"] {
+    width: 8px;
+    height: 8px;
+    background: #101044;
+  }
+
+  @media (max-width: 1023px) {
+    .testimonial-side-label {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  function initialiseTestimonialCarousels() {
+    document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((carousel) => {
+      if (carousel.dataset.initialized === "true") return;
+      carousel.dataset.initialized = "true";
+
+      const viewport = carousel.querySelector<HTMLElement>(".testimonial-viewport");
+      const track = carousel.querySelector<HTMLElement>(".testimonial-track");
+      const slides = Array.from(carousel.querySelectorAll<HTMLElement>(".testimonial-slide"));
+      const pagination = carousel.querySelector<HTMLElement>(".testimonial-pagination");
+      const previous = carousel.querySelector<HTMLButtonElement>(".testimonial-prev");
+      const next = carousel.querySelector<HTMLButtonElement>(".testimonial-next");
+
+      if (!viewport || !track || !pagination || !previous || !next || !slides.length) return;
+
+      let currentPage = 0;
+      let visibleCount = 2;
+      let timer: number | undefined;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function getVisibleCount() {
+        return window.matchMedia("(min-width: 768px)").matches ? 2 : 1;
+      }
+
+      function getPageCount() {
+        return Math.ceil(slides.length / visibleCount);
+      }
+
+      function render() {
+        visibleCount = getVisibleCount();
+        currentPage = Math.min(currentPage, getPageCount() - 1);
+
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+
+const slideWidth =
+  (viewport.clientWidth - gap * (visibleCount - 1)) / visibleCount;
+
+slides.forEach((slide) => {
+  slide.style.flexBasis = `${slideWidth}px`;
+  slide.style.width = `${slideWidth}px`;
+});
+        track.style.transition = reducedMotion ? "none" : "transform 500ms ease";
+        track.style.transform = `translateX(-${currentPage * viewport.clientWidth}px)`;
+
+        pagination.innerHTML = "";
+
+        for (let index = 0; index < getPageCount(); index++) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.setAttribute("aria-label", `Go to page ${index + 1}`);
+          dot.setAttribute("aria-current", String(index === currentPage));
+
+          dot.addEventListener("click", () => {
+            currentPage = index;
+            render();
+            restart();
+          });
+
+          pagination.appendChild(dot);
+        }
+
+        previous.disabled = getPageCount() <= 1;
+        next.disabled = getPageCount() <= 1;
+      }
+
+      function move(direction: number) {
+        currentPage = (currentPage + direction + getPageCount()) % getPageCount();
+        render();
+      }
+
+      function stop() {
+        if (timer !== undefined) window.clearInterval(timer);
+        timer = undefined;
+      }
+
+      function start() {
+        stop();
+
+        if (reducedMotion || document.hidden || getPageCount() <= 1) return;
+
+        timer = window.setInterval(() => move(1), 5000);
+      }
+
+      function restart() {
+        start();
+      }
+
+      previous.addEventListener("click", () => {
+        move(-1);
+        restart();
+      });
+
+      next.addEventListener("click", () => {
+        move(1);
+        restart();
+      });
+
+      carousel.addEventListener("mouseenter", stop);
+      carousel.addEventListener("mouseleave", start);
+      carousel.addEventListener("focusin", stop);
+      carousel.addEventListener("focusout", (event) => {
+        if (!carousel.contains(event.relatedTarget as Node | null)) start();
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop();
+        else start();
+      });
+
+      let resizeTimer: number;
+
+      window.addEventListener("resize", () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          render();
+          start();
+        }, 120);
+      });
+
+      render();
+      start();
+    });
+  }
+
+  initialiseTestimonialCarousels();
+  document.addEventListener("astro:page-load", initialiseTestimonialCarousels);
+</script>

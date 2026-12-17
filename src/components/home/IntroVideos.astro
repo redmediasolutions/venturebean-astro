@@ -1,106 +1,67 @@
+
 ---
 /**
- * Home page: intro videos section.
+ * Home page: Introduction videos section.
  */
+
+const videos = [
+  {
+    id: "962019603",
+    title: "Introduction to VentureBean",
+  },
+  {
+    id: "962019714",
+    title: "Vision & Purpose of VentureBean",
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-ce50150 e-flex e-con-boxed e-con e-parent"
-  data-id="ce50150"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-c5800aa e-con-full e-flex vb-invisible e-con e-child"
-      data-id="c5800aa"
-      data-element_type="container"
-      data-e-type="container"
-      data-settings={'{"animation":"fadeInUp"}'}
-    >
-      <div
-        class="vb-element vb-element-0dd0a8b vb-widget vb-widget-video"
-        data-id="0dd0a8b"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-settings={'{"video_type":"vimeo"}'}
-        data-widget_type="video.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-wrapper vb-open-inline">
+<section class="w-full bg-vb-light px-5 py-12 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+  <div class="mx-auto w-full max-w-5xl">
+
+    <div class="grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8">
+      {videos.map((video, index) => (
+        <article class="group overflow-hidden rounded-vb-lg border border-gray-200/80 bg-white shadow-vb-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <!-- Vimeo video -->
+          <div class="relative aspect-video overflow-hidden bg-vb-navy">
             <iframe
               loading="lazy"
-              class="vb-video-iframe"
-              allowfullscreen=""
-              allow="clipboard-write"
-              title="vimeo Video Player"
-              src="https://player.vimeo.com/video/962019603?color&autopause=0&loop=0&muted=0&title=1&portrait=0&byline=0#t="
+              src={`https://player.vimeo.com/video/${video.id}?autopause=0&loop=0&muted=0&title=1&portrait=0&byline=0`}
+              title={video.title}
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
+              allowfullscreen
+              class="absolute inset-0 h-full w-full"
             ></iframe>
           </div>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-708af1d vb-icon-list--layout-traditional vb-list-item-link-full_width vb-widget vb-widget-icon-list"
-        data-id="708af1d"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="icon-list.default"
-      >
-        <div class="vb-widget-container">
-          <ul class="vb-icon-list-items">
-            <li class="vb-icon-list-item">
-              <span class="vb-icon-list-icon"> <i aria-hidden="true" class="fas fa-video"></i> </span>
-              <span class="vb-icon-list-text">Introduction to VentureBean</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div
-      class="vb-element vb-element-d6ab8bb e-con-full e-flex vb-invisible e-con e-child"
-      data-id="d6ab8bb"
-      data-element_type="container"
-      data-e-type="container"
-      data-settings={'{"animation":"fadeInUp","animation_delay":300}'}
-    >
-      <div
-        class="vb-element vb-element-b2463e3 vb-widget vb-widget-video"
-        data-id="b2463e3"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-settings={'{"video_type":"vimeo"}'}
-        data-widget_type="video.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-wrapper vb-open-inline">
-            <iframe
-              loading="lazy"
-              class="vb-video-iframe"
-              allowfullscreen=""
-              allow="clipboard-write"
-              title="vimeo Video Player"
-              src="https://player.vimeo.com/video/962019714?color&autopause=0&loop=0&muted=0&title=1&portrait=0&byline=0#t="
-            ></iframe>
+
+          <!-- Video title -->
+          <div class="flex items-center gap-3 px-5 py-4 sm:px-6">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-vb-blue-soft text-vb-blue">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="size-4"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+
+            <h3 class="mb-0 font-heading text-lg font-bold leading-snug text-vb-navy sm:text-xl">
+              {video.title}
+            </h3>
+
+            <span class="ml-auto font-sans text-xs font-semibold text-vb-blue">
+              0{index + 1}
+            </span>
           </div>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-cdefb49 vb-icon-list--layout-traditional vb-list-item-link-full_width vb-widget vb-widget-icon-list"
-        data-id="cdefb49"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="icon-list.default"
-      >
-        <div class="vb-widget-container">
-          <ul class="vb-icon-list-items">
-            <li class="vb-icon-list-item">
-              <span class="vb-icon-list-icon"> <i aria-hidden="true" class="fas fa-video"></i> </span>
-              <span class="vb-icon-list-text">Vision &amp; Purpose of VentureBean</span>
-            </li>
-          </ul>
-        </div>
-      </div>
+        </article>
+      ))}
     </div>
+
   </div>
-</div>
+</section>

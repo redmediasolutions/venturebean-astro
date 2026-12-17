@@ -1,174 +1,213 @@
+
 ---
 /**
  * Clients page: “What Our Clients Have Sought Us For” section.
- * Hidden on tablet and mobile.
+ * Responsive desktop, tablet and mobile layout.
  */
+
+const clientNeeds = [
+  "Business growth consulting across industries and growth stages",
+  "Executive coaching for leaders, professionals, teams, and organisations",
+  "Business or functional growth advisory with measurable impact",
+  "Founder mindset coaching for clarity, resilience, and bold decision-making",
+  "Performance advisory for SMBs to sharpen systems, strategy, and leadership",
+  "Startup coaching that strengthens mindset, execution, and scale",
+  "Leadership alignment workshops to unite executive teams around shared purpose",
+];
+
+const images = [
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/media/2026/12/1797487750449-1.webp",
+    alt: "Corporate Trainer Presenting to Participants | Mathew Isac | VentureBean",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/media/2026/12/1797487750449-2.webp",
+    alt: "Interactive Business Session in Lecture Hall | VentureBean",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/media/2026/12/1797487748900-3.webp",
+    alt: "Mathew Isac - Team Coaching Session | VentureBean",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/media/2026/12/1797487749120-4.webp",
+    alt: "Group Photo of Professionals After Workshop | VentureBean",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/media/2026/12/1797487748916-5.webp",
+    alt: "Professional Team Gathering | VentureBean",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/media/2026/12/1797487749047-6.webp",
+    alt: "Smiling Team Together | VentureBean",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/media/2026/12/1797487749130-7.webp",
+    alt: "Outdoor Team Photo | VentureBean",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/media/2026/12/1797487748909-8.webp",
+    alt: "Creative Team Activity | VentureBean",
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-ea529fc vb-hidden-tablet vb-hidden-mobile e-flex e-con-boxed e-con e-parent"
-  data-id="ea529fc"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-e42a17c vb-widget vb-widget-heading"
-      data-id="e42a17c"
-      data-element_type="widget"
-      data-e-type="widget"
-      data-widget_type="heading.default"
-    >
-      <div class="vb-widget-container">
-        <h2 class="vb-heading-title vb-size-default">What Our Clients Have Sought Us For</h2>
-      </div>
+<section class="overflow-hidden bg-vb-light px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+  <div class="mx-auto max-w-vb">
+
+    <!-- Heading -->
+    <div class="max-w-3xl">
+      <h2 class="font-heading text-3xl font-bold leading-tight text-vb-navy sm:text-4xl lg:text-5xl">
+        What Our Clients Have Sought Us For
+      </h2>
     </div>
-    <div
-      class="vb-element vb-element-64d2a20 e-con-full e-flex e-con e-child"
-      data-id="64d2a20"
-      data-element_type="container"
-      data-e-type="container"
-    >
+
+    <!-- Main content -->
+    <div class="mt-7 grid grid-cols-1 items-center gap-8 sm:mt-9 sm:gap-10 lg:mt-12 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+
+      <!-- Image carousel -->
       <div
-        class="vb-element vb-element-9de8814 vb-widget__width-initial our-client vb-widget vb-widget-text-editor"
-        data-id="9de8814"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="text-editor.default"
+        class="client-carousel relative order-1 overflow-hidden rounded-vb-lg shadow-vb-card lg:order-2"
+        data-carousel
+        aria-label="VentureBean client and workshop photographs"
       >
-        <div class="vb-widget-container">
-          <ul>
-            <li style="text-align: left;">
-              <h5>Business growth consulting across industries and growth stages</h5>
-            </li><li><h5>Executive coaching for leaders, professionals, teams, and organisations</h5></li><li>
-              <h5>Business or functional growth advisory with measurable impact</h5>
-            </li><li><h5>Founder mindset coaching for clarity, resilience, and bold decision-making</h5></li><li>
-              <h5>Performance advisory for SMBs to sharpen systems, strategy, and leadership</h5>
-            </li><li><h5>Startup coaching that strengthens mindset, execution, and scale</h5></li><li>
-              <h5>Leadership alignment workshops to unite executive teams around shared purpose</h5>
+        <div class="relative aspect-[4/3] overflow-hidden bg-vb-blue-soft sm:aspect-[16/10] lg:aspect-[4/3]">
+          {images.map((image, index) => (
+            <figure
+              class:list={[
+                "absolute inset-0 transition-opacity duration-700",
+                index === 0 ? "opacity-100" : "pointer-events-none opacity-0",
+              ]}
+              data-slide
+              aria-hidden={index === 0 ? "false" : "true"}
+            >
+              <img
+                src={image.src}
+                alt={image.alt}
+                loading={index === 0 ? "eager" : "lazy"}
+                class="size-full object-cover"
+                decoding="async"
+              />
+            </figure>
+          ))}
+        </div>
+
+        <!-- Pagination -->
+        <div
+          class="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-2 sm:bottom-4"
+          role="group"
+          aria-label="Choose a photograph"
+        >
+          {images.map((_, index) => (
+            <button
+              type="button"
+              class:list={[
+                "carousel-dot size-2 rounded-full border border-white transition-all sm:size-2.5",
+                index === 0 ? "w-6 bg-white sm:w-7" : "bg-white/50 hover:bg-white",
+              ]}
+              data-dot={index}
+              aria-label={`Show photograph ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            />
+          ))}
+        </div>
+      </div>
+
+      <!-- Client needs -->
+      <div class="order-2 lg:order-1">
+        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-5 lg:grid-cols-1 lg:gap-5">
+          {clientNeeds.map((need) => (
+            <li class="flex items-start gap-3 sm:gap-3.5">
+              <span
+                class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-vb-blue text-xs font-bold text-white sm:size-6 sm:text-sm"
+                aria-hidden="true"
+              >
+                ✓
+              </span>
+
+              <p class="text-sm font-semibold leading-relaxed text-vb-navy sm:text-base lg:text-lg">
+                {need}
+              </p>
             </li>
-          </ul>
-        </div>
-      </div>
-      <div
-        class="vb-element vb-element-65671f3 vb-pagination-position-outside vb-widget vb-widget-image-carousel"
-        data-id="65671f3"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-settings={'{"slides_to_show":"1","navigation":"dots","autoplay_speed":2000,"lazyload":"yes","autoplay":"yes","pause_on_hover":"yes","pause_on_interaction":"yes","effect":"slide","speed":500}'}
-        data-widget_type="image-carousel.default"
-      >
-        <div class="vb-widget-container">
-          <div
-            class="vb-image-carousel-wrapper swiper"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Image Carousel"
-            dir="ltr"
-          >
-            <div class="vb-image-carousel swiper-wrapper" aria-live="off">
-              <div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="1 of 8">
-                <figure class="swiper-slide-inner">
-                  <img
-                    loading="lazy"
-                    src="/assets/uploads/2025/07/WhatsApp-Image-2025-07-09-at-19.36.50-1-1063x800.jpeg"
-                    class="swiper-slide-image"
-                    alt="Corporate Trainer Presenting to Participants | Mathew Isac| VentureBean"
-                  />
-                </figure>
-              </div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="2 of 8">
-                <figure class="swiper-slide-inner">
-                  <img
-                    loading="lazy"
-                    src="/assets/uploads/2025/07/WhatsApp-Image-2025-07-09-at-19.36.51-1-1063x800.jpeg"
-                    class="swiper-slide-image"
-                    alt="Interactive Business Session in Lecture Hall | VentureBean"
-                  />
-                </figure>
-              </div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="3 of 8">
-                <figure class="swiper-slide-inner">
-                  <img
-                    loading="lazy"
-                    src="/assets/uploads/2025/07/WhatsApp-Image-2025-07-09-at-19.36.51-1063x800.jpeg"
-                    class="swiper-slide-image"
-                    alt="Mathew Isac - Team Coachign session | VentureBean"
-                  />
-                </figure>
-              </div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="4 of 8">
-                <figure class="swiper-slide-inner">
-                  <img
-                    loading="lazy"
-                    src="/assets/uploads/2025/07/WhatsApp-Image-2025-07-09-at-19.36.50-1063x800.jpeg"
-                    class="swiper-slide-image"
-                    alt="Group Photo of Professionals After Workshop | VentureBean"
-                  />
-                </figure>
-              </div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="5 of 8">
-                <figure class="swiper-slide-inner">
-                  <img
-                    loading="lazy"
-                    src="/assets/uploads/2025/07/WhatsApp-Image-2025-07-09-at-19.36.53-2-1063x800.jpeg"
-                    class="swiper-slide-image"
-                    alt="Professional Team Gathering | VentureBean"
-                  />
-                </figure>
-              </div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="6 of 8">
-                <figure class="swiper-slide-inner">
-                  <img
-                    loading="lazy"
-                    src="/assets/uploads/2025/07/WhatsApp-Image-2025-07-09-at-19.36.54-1066x800.jpeg"
-                    class="swiper-slide-image"
-                    alt="Smiling Team Together | VentureBean"
-                  />
-                </figure>
-              </div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="7 of 8">
-                <figure class="swiper-slide-inner">
-                  <img
-                    loading="lazy"
-                    src="/assets/uploads/2025/07/WhatsApp-Image-2025-07-09-at-19.36.49-1-1063x800.jpeg"
-                    class="swiper-slide-image"
-                    alt="Outdoor Team Photo | VentureBean"
-                  />
-                </figure>
-              </div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="8 of 8">
-                <figure class="swiper-slide-inner">
-                  <img
-                    loading="lazy"
-                    src="/assets/uploads/2025/07/WhatsApp-Image-2025-07-09-at-19.36.48-1-1063x800.jpeg"
-                    class="swiper-slide-image"
-                    alt="Creative Team Activity | VentureBean"
-                  />
-                </figure>
-              </div>
-            </div>
-            <div class="swiper-pagination"></div>
-          </div>
-        </div>
+          ))}
+        </ul>
       </div>
     </div>
-    <div
-      class="vb-element vb-element-e83600f e-con-full e-flex e-con e-child"
-      data-id="e83600f"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-b7af67c vb-widget vb-widget-text-editor"
-        data-id="b7af67c"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="text-editor.default"
-      >
-        <div class="vb-widget-container">
-          <h5>
-            <em
-              >These aren’t just services, they’re trust based partnerships built on shared vision, challenge, and
-              change. Behind every logo is a team that showed up with openness, courage, and a desire to move forward
-              with clarity.</em>
-          </h5>
-        </div>
-      </div>
+
+    <!-- Closing statement -->
+    <div class="mt-9 border-l-4 border-vb-blue bg-white px-5 py-5 shadow-sm sm:mt-12 sm:px-7 sm:py-6 lg:mt-16 lg:px-8">
+      <p class="text-sm italic leading-relaxed text-vb-navy sm:text-base lg:text-lg xl:text-xl">
+        These aren’t just services, they’re trust based partnerships built on
+        shared vision, challenge, and change. Behind every logo is a team that
+        showed up with openness, courage, and a desire to move forward with
+        clarity.
+      </p>
     </div>
+
   </div>
-</div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+    const slides = Array.from(carousel.querySelectorAll("[data-slide]"));
+    const dots = Array.from(carousel.querySelectorAll("[data-dot]"));
+
+    if (slides.length < 2) return;
+
+    let activeIndex = 0;
+    let interval: ReturnType<typeof setInterval> | undefined;
+
+    const showSlide = (index: number) => {
+      activeIndex = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        const active = i === activeIndex;
+
+        slide.classList.toggle("opacity-100", active);
+        slide.classList.toggle("opacity-0", !active);
+        slide.classList.toggle("pointer-events-none", !active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+
+      dots.forEach((dot, i) => {
+        const active = i === activeIndex;
+
+        dot.classList.toggle("w-6", active);
+        dot.classList.toggle("sm:w-7", active);
+        dot.classList.toggle("bg-white", active);
+        dot.classList.toggle("bg-white/50", !active);
+        dot.setAttribute("aria-current", String(active));
+      });
+    };
+
+    const stopAutoplay = () => {
+      if (interval) clearInterval(interval);
+      interval = undefined;
+    };
+
+    const startAutoplay = () => {
+      stopAutoplay();
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      interval = setInterval(() => {
+        showSlide(activeIndex + 1);
+      }, 3500);
+    };
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        showSlide(index);
+        startAutoplay();
+      });
+    });
+
+    carousel.addEventListener("mouseenter", stopAutoplay);
+    carousel.addEventListener("mouseleave", startAutoplay);
+    carousel.addEventListener("focusin", stopAutoplay);
+    carousel.addEventListener("focusout", startAutoplay);
+
+    startAutoplay();
+  });
+</script>

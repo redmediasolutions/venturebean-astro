@@ -14,6 +14,9 @@ import ServiceCta from '../../components/service-pages/ServiceCta.astro';
 import ServiceFaqs from '../../components/service-pages/ServiceFaqs.astro';
 import LearningGames from '../../components/coaching/LearningGames.astro';
 import Faqs from '../../components/global/Faqs.astro';
+import OrganisationalDevelopment from '../../components/organisational-development/OrganisationalDevelopment.astro';
+import OrganisationalDevelopmentProgrammes from '../../components/organisational-development/OrganisationalDevelopmentProgrammes.astro';
+import OrganisationalDevelopmentFocusArea from '../../components/organisational-development/OrganisationalDevelopmentFocusArea.astro';
 
 const U = '/assets/uploads';
 const list = (s: string) => s.split(/,\s*|\s+and\s+(?=[^,]*$)/).map((x) => x.trim()).filter(Boolean).map((x) => x[0].toUpperCase() + x.slice(1));
@@ -137,46 +140,14 @@ const faqs = [
     image="https://assets.redmediasolutions.in/venturebean/media/2026/11/1794444083057-organisational-developement.jpeg"
  />
 
-    <ServiceText
-      title="Organisational Development That Drives Business Performance"
-      html={`<p>As organisations grow, leadership misalignment, unclear responsibilities and weak cross-functional coordination can slow execution and create unnecessary management dependency. Even capable individuals can struggle to deliver collective results when priorities conflict, decisions are delayed and accountability is inconsistent.</p>
-<p>VentureBean’s Organisational Development services help organisations <b>strengthen leadership effectiveness, improve team performance and establish the people practices needed for sustained business performance</b>. We work with leadership teams, managers and functional heads to align priorities, clarify decision-making authority, improve collaboration and build accountability across the organisation.</p>
-<p>Our approach connects leadership development with organisational priorities, helping translate individual capability and team learning into improved execution.</p>`}
-    />
+    <OrganisationalDevelopment />
 
-    <ServiceAudience
-      title="Who We Work With"
-      cards={[
-        {
-          title: 'Executive Leadership',
-          text: 'Align strategic priorities, strengthen collective leadership and improve organisation-wide decision-making, governance and accountability.',
-          image: `${U}/2025/09/boss-with-his-new-workers-modern-office-speaking-about-presentation-with-laptop-scaled.jpg`,
-        },
-        {
-          title: 'Senior Management',
-          text: 'Build leadership cohesion, resolve cross-functional challenges and establish shared ownership of business objectives and organisational outcomes.',
-          image: `${U}/2026/06/businesswoman-leading-office-discussion.webp`,
-        },
-        {
-          title: 'Functional Leadership',
-          text: 'Improve coordination across departments, clarify decision rights and strengthen collaboration between functions to support efficient execution.',
-          image: `${U}/2025/09/smiling-business-lady-working-with-colleagues-scaled.jpg`,
-        },
-        {
-          title: 'Mid-Management',
-          text: 'Develop people management, delegation, feedback and performance management capabilities so managers can lead teams effectively and take greater ownership of results.',
-          image: `${U}/2025/12/amy-hirschi-JaoVGh5aJ3E-unsplash-scaled.jpg`,
-        },
-      ]}
-    />
+    <ServiceAudience/>
 
-    <ServiceCards title="Our Organisational Development Focus Areas" cards={focusAreas.map((c) => ({ ...c, label: 'Focus areas' }))} />
+    <OrganisationalDevelopmentFocusArea />
 
-    <ServiceCards
-      title="Our Organisational Development Programmes"
-      intro="<p>VentureBean delivers structured programmes and facilitated interventions based on organisational priorities, capability gaps and desired outcomes.</p><p>Programmes may be delivered through focused workshops, individual coaching, team coaching, experiential learning or structured development journeys. The format and duration depend on the organisation’s priorities and the outcomes expected.</p>"
-      cards={programmes}
-    />
+    <OrganisationalDevelopmentProgrammes />
+
 
     <ServiceTiles
       title="Outcomes We Work Towards"

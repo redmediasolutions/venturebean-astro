@@ -1,72 +1,92 @@
+
 ---
 /**
- * About Us page: “Purpose-Led” section.
+ * About Us page:
+ * Purpose-Led and Excellence values
+ * Astro + Tailwind CSS v4
  */
 ---
 
-<div
-  class="vb-element vb-element-5378d20 e-flex e-con-boxed e-con e-parent"
-  data-id="5378d20"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-c4fc9bc e-con-full e-flex e-con e-child"
-      data-id="c4fc9bc"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-efa5daf vb-position-inline-start vb-view-default vb-mobile-position-block-start vb-widget vb-widget-icon-box"
-        data-id="efa5daf"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="icon-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-icon-box-wrapper">
-            <div class="vb-icon-box-icon">
-              <span class="vb-icon"> <i aria-hidden="true" class="fas fa-street-view"></i> </span>
-            </div>
-            <div class="vb-icon-box-content">
-              <h3 class="vb-icon-box-title"><span> Purpose-Led </span></h3>
-              <p class="vb-icon-box-description">
-                We seek to understand before we advise, to build stronger leaders, teams and organisations.
-              </p>
-            </div>
-          </div>
-        </div>
+<section class="w-full bg-vb-light px-5 pb-6 sm:px-8 lg:px-10">
+  <div class="mx-auto grid w-full max-w-vb grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
+
+    <!-- Purpose-Led -->
+    <article class="flex items-start gap-5 rounded-vb-lg border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-vb-card sm:p-8">
+
+      <div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-vb-blue-soft text-vb-blue">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          class="size-6"
+          aria-hidden="true"
+        >
+          <circle
+            cx="12"
+            cy="8"
+            r="3"
+            stroke="currentColor"
+            stroke-width="1.8"
+          />
+          <path
+            d="M5 20c.5-4 2.8-6 7-6s6.5 2 7 6"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+          <path
+            d="M12 2v1M4 8H3M21 8h-1"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
       </div>
-    </div>
-    <div
-      class="vb-element vb-element-739c2e8 e-con-full e-flex e-con e-child"
-      data-id="739c2e8"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-56f0755 vb-position-inline-start vb-view-default vb-mobile-position-block-start vb-widget vb-widget-icon-box"
-        data-id="56f0755"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="icon-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-icon-box-wrapper">
-            <div class="vb-icon-box-icon">
-              <span class="vb-icon"> <i aria-hidden="true" class="fas fa-stream"></i> </span>
-            </div>
-            <div class="vb-icon-box-content">
-              <h3 class="vb-icon-box-title"><span> Excellence </span></h3>
-              <p class="vb-icon-box-description">
-                We take ownership to deliver high-quality, practical and outcome-focused solutions.
-              </p>
-            </div>
-          </div>
-        </div>
+
+      <div class="min-w-0">
+        <h3 class="m-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+          Purpose-Led
+        </h3>
+
+        <p class="mb-0 mt-3 font-sans text-sm leading-[1.9] text-vb-text sm:text-base">
+          We seek to understand before we advise, to build stronger leaders, teams and organisations.
+        </p>
       </div>
-    </div>
+
+    </article>
+
+    <!-- Excellence -->
+    <article class="flex items-start gap-5 rounded-vb-lg border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-vb-card sm:p-8">
+
+      <div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-vb-blue-soft text-vb-blue">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          class="size-6"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6h16M4 12h16M4 18h16"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+          <circle cx="8" cy="6" r="2" fill="#E8EDF8" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16" cy="12" r="2" fill="#E8EDF8" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="10" cy="18" r="2" fill="#E8EDF8" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <div class="min-w-0">
+        <h3 class="m-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+          Excellence
+        </h3>
+
+        <p class="mb-0 mt-3 font-sans text-sm leading-[1.9] text-vb-text sm:text-base">
+          We take ownership to deliver high-quality, practical and outcome-focused solutions.
+        </p>
+      </div>
+
+    </article>
+
   </div>
-</div>
+</section>

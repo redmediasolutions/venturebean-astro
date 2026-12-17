@@ -1,0 +1,136 @@
+
+---
+const title = "Pathways to Leadership Development";
+
+const intro = `
+  <p>The approach can be adapted for founders, senior executives, emerging leaders, functional specialists, managers and leadership teams.</p>
+  <p>The Leadership Journey can be taken as individual modules or combined into a customised programme. The right combination depends on the organisation's objectives, leadership level, participant group and development requirements.</p>
+`;
+
+const pathways = [
+  {
+    number: "01",
+    audience: "Individual Development",
+    title: "For Individual Professionals",
+    text: "Understand personal strengths and development needs, then use focused coaching to work towards career progression, stronger leadership effectiveness or readiness for a new role.",
+    steps: ["Assessment", "One-to-One Coaching"],
+  },
+  {
+    number: "02",
+    audience: "Organisational Development",
+    title: "For Organisations",
+    text: "Connect individual capabilities with business priorities, build shared leadership skills and support the application of learning through coaching.",
+    steps: ["Assessment", "Workshops", "Coaching"],
+    coachingNote: "(group or 1:1)",
+  },
+];
+---
+
+<section class="relative overflow-hidden bg-[#F5F6F8] py-20 md:py-28">
+  <div class="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-vb-blue/5 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-vb-blue-light/10 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-vb px-5 sm:px-8 lg:px-10">
+    <!-- Section heading -->
+    <div class="mb-14 grid gap-8 lg:mb-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
+      <div>
+        <span class="mb-4 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-vb-blue">
+          <span class="h-[2px] w-8 bg-vb-blue"></span>
+          The Leadership Journey
+        </span>
+
+        <h2 class="font-heading text-4xl font-bold leading-tight text-vb-navy sm:text-5xl">
+          {title}
+        </h2>
+
+        <div class="mt-6 h-1 w-16 rounded-full bg-vb-blue"></div>
+      </div>
+
+      <div
+        class="leadership-pathways-intro space-y-5 text-base leading-8 text-vb-text md:text-lg"
+        set:html={intro}
+      ></div>
+    </div>
+
+    <!-- Pathway cards -->
+    <div class="grid grid-cols-1 gap-7 lg:grid-cols-2 lg:gap-8">
+      {pathways.map((pathway) => (
+        <article class="group relative flex h-full flex-col overflow-hidden rounded-vb-lg border border-[#E1E6F0] bg-white p-7 shadow-[0_12px_35px_rgba(16,16,68,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-vb-blue/30 hover:shadow-vb-card md:p-10">
+          <!-- Card header -->
+          <div class="mb-8 flex items-center justify-between">
+            <span class="font-heading text-5xl font-bold text-vb-blue/15">
+              {pathway.number}
+            </span>
+
+            <span class="rounded-full border border-vb-blue/15 bg-vb-blue-soft px-4 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-vb-blue">
+              {pathway.audience}
+            </span>
+          </div>
+
+          <h3 class="font-heading text-3xl font-bold leading-tight text-vb-navy">
+            {pathway.title}
+          </h3>
+
+          <p class="mt-5 text-sm leading-7 text-vb-text md:text-base">
+            {pathway.text}
+          </p>
+
+          <!-- Pathway flow -->
+          <div class="mt-9 flex-1">
+            <span class="mb-5 block text-xs font-bold uppercase tracking-[0.18em] text-vb-blue">
+              Development Pathway
+            </span>
+
+            <div class="flex flex-wrap items-center gap-3">
+              {pathway.steps.map((step, index) => (
+                <>
+                  <div class="flex min-h-14 items-center gap-3 rounded-vb border border-vb-blue/15 bg-vb-blue-soft/50 px-4 py-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-vb-blue text-xs font-bold text-white">
+                      {index + 1}
+                    </span>
+                    <span class="text-sm font-bold text-vb-navy">
+                      {step}
+                    </span>
+                    {step === "Coaching" && pathway.coachingNote && (
+                      <span class="text-xs text-vb-text">
+                        {pathway.coachingNote}
+                      </span>
+                    )}
+                  </div>
+
+                  {index < pathway.steps.length - 1 && (
+                    <svg
+                      class="h-5 w-5 shrink-0 text-vb-blue"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  )}
+                </>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-9 h-1 w-12 rounded-full bg-vb-blue/50 transition-all duration-300 group-hover:w-20"></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .leadership-pathways-intro :global(p + p) {
+    margin-top: 1.25rem;
+  }
+
+  .leadership-pathways-intro :global(strong) {
+    color: var(--color-vb-navy);
+    font-weight: 700;
+  }
+</style>

@@ -1,162 +1,192 @@
+
 ---
 /**
- * About Us page: “The Purpose Behind VentureBean” section.
+ * About Us page:
+ * The Purpose Behind VentureBean
+ * Astro + Tailwind CSS v4
  */
 ---
 
-<div
-  class="vb-element vb-element-6b774cb e-flex e-con-boxed e-con e-parent"
-  data-id="6b774cb"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-a1ac1a5 e-con-full e-flex e-con e-child"
-      data-id="a1ac1a5"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-c3cfd36 vb-widget vb-widget-heading"
-        data-id="c3cfd36"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="heading.default"
-      >
-        <div class="vb-widget-container">
-          <h2 class="vb-heading-title vb-size-default">The Purpose Behind VentureBean</h2>
-        </div>
-      </div>
+<section class="w-full bg-vb-light py-14 sm:py-20 lg:py-24">
+  <div class="mx-auto w-full max-w-vb px-5 sm:px-8 lg:px-10">
+
+    <!-- Section heading -->
+    <div class="mb-10 max-w-3xl sm:mb-12">
+      <span class="mb-3 inline-flex items-center gap-3 font-sans text-xs font-bold uppercase tracking-[0.18em] text-vb-blue">
+        <span class="h-[2px] w-9 bg-vb-blue"></span>
+        Our Purpose
+      </span>
+
+      <h2 class="m-0 font-heading !text-3xl !font-bold leading-tight tracking-tight text-vb-navy sm:text-4xl lg:text-5xl">
+        The Purpose Behind VentureBean
+      </h2>
     </div>
-    <div
-      class="vb-element vb-element-c87f821 e-con-full e-flex e-con e-child"
-      data-id="c87f821"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-3edff1c e-con-full e-flex e-con e-child"
-        data-id="3edff1c"
-        data-element_type="container"
-        data-e-type="container"
-        data-settings={'{"background_background":"classic"}'}
-      >
-        <div
-          class="vb-element vb-element-2e05541 vb-widget vb-widget-text-editor"
-          data-id="2e05541"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="text-editor.default"
-        >
-          <div class="vb-widget-container">
-            <p>
-              VentureBean was founded on the belief that sustainable business growth and people development must go hand
-              in hand.
-            </p>
-            <p>
-              Drawing on over 3 decades of experience in business leadership, consulting, process excellence, and
-              executive coaching, our Founder-Director, Mathew Isac, recognised common challenges:
-            </p>
-            <ul>
-              <li>
+
+    <!-- Purpose content -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+
+      <!-- Story -->
+      <div class="rounded-vb-lg border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
+
+        <div class="space-y-5 !font-sans !text-base leading-[1.9] !text-vb-text font-[500] !text-black-900">
+          <p>
+            VentureBean was founded on the belief that sustainable business growth and people development must go hand
+            in hand.
+          </p>
+
+          <p>
+            Drawing on over 3 decades of experience in business leadership, consulting, process excellence, and
+            executive coaching, our Founder-Director, Mathew Isac, recognised common challenges:
+          </p>
+
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <span class="mt-2 size-2 shrink-0 rounded-full bg-vb-blue"></span>
+              <span>
                 Organisations often focus on growing the business or developing people, but rarely both with equal
                 intent.
-              </li>
-              <li>
+              </span>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <span class="mt-2 size-2 shrink-0 rounded-full bg-vb-blue"></span>
+              <span>
                 Professionals and leaders are too busy ‘doing’ rather than ‘investing’ in their future – activity vs
                 development.
-              </li>
-            </ul>
-            <p>&nbsp;</p>
-            <p>
-              VentureBean was created to bridge that gap integrating strategic consulting with execution rigour,
-              coaching and leadership, organisation development.&nbsp;
+              </span>
+            </li>
+          </ul>
+
+          <p>
+            VentureBean was created to bridge that gap integrating strategic consulting with execution rigour,
+            coaching and leadership, organisation development.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Vision and Mission -->
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+
+        <!-- Vision -->
+        <article class="rounded-vb-lg border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-vb-card sm:p-7">
+          <div class="mb-5 flex size-12 items-center justify-center rounded-xl bg-vb-blue-soft text-vb-blue">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              class="size-6"
+              aria-hidden="true"
+            >
+              <path
+                d="M3 17.5 10 10l4 4 7-8"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M15 6h6v6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M3 21h18"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <h3 class="m-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+            Vision
+          </h3>
+
+          <p class="mb-0 mt-3 font-sans text-sm leading-[1.9] text-vb-text sm:text-base">
+            To help build and sustain growth to true potential in organisations and people, with global impact.
+          </p>
+        </article>
+
+        <!-- Mission -->
+        <article class="rounded-vb-lg border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-vb-card sm:p-7">
+          <div class="mb-5 flex size-12 items-center justify-center rounded-xl bg-vb-blue-soft text-vb-blue">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              class="size-6"
+              aria-hidden="true"
+            >
+              <path
+                d="M9 6h11M9 12h11M9 18h11"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <path
+                d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <h3 class="m-0 font-heading text-xl font-bold text-vb-navy sm:text-2xl">
+            Mission
+          </h3>
+
+          <p class="mb-0 mt-3 font-sans text-sm leading-[1.9] text-vb-text sm:text-base">
+            To make globally benchmarked value in consulting, coaching and organisation development, accessible
+            and affordable with optimal, measurable RoI.
+          </p>
+        </article>
+
+      </div>
+
+      <!-- Why We Exist -->
+      <article class="relative overflow-hidden rounded-vb-lg bg-vb-navy p-6 text-white shadow-sm sm:p-8 lg:col-span-12">
+
+        <div class="relative z-10 grid grid-cols-1 items-start gap-5 sm:grid-cols-[auto_1fr] sm:gap-7">
+
+          <div class="flex size-12 items-center justify-center rounded-xl bg-white/10 text-vb-blue-light">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              class="size-6"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 3.5 14.5 9l6 1-4.3 4.2 1 6-5.2-2.8-5.2 2.8 1-6L3.5 10l6-1L12 3.5Z"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="m-0 !font-heading !text-xl !font-bold text-white sm:text-2xl">
+              Why We Exist
+            </h3>
+
+            <p class="mb-0 mt-3 max-w-5xl font-sans text-sm leading-[1.9] text-white/80 sm:text-base">
+              To create a benevolent cycle of growth. When leaders grow, teams thrive. When teams thrive, businesses
+              succeed. When businesses succeed with purpose, they create impact far beyond themselves, provide more
+              opportunities for further growth.
             </p>
           </div>
+
         </div>
-      </div>
-      <div
-        class="vb-element vb-element-a8bfdb5 e-con-full e-grid e-con e-child"
-        data-id="a8bfdb5"
-        data-element_type="container"
-        data-e-type="container"
-      >
-        <div
-          class="vb-element vb-element-598af13 vb-view-default vb-position-block-start vb-mobile-position-block-start vb-widget vb-widget-icon-box"
-          data-id="598af13"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="icon-box.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-icon-box-wrapper">
-              <div class="vb-icon-box-icon">
-                <span class="vb-icon"> <i aria-hidden="true" class="fas fa-road"></i> </span>
-              </div>
-              <div class="vb-icon-box-content">
-                <h3 class="vb-icon-box-title"><span> Vision </span></h3>
-                <p class="vb-icon-box-description">
-                  To help build and sustain growth to true potential in organisations and people, with global impact.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="vb-element vb-element-febab5d vb-view-default vb-position-block-start vb-mobile-position-block-start vb-widget vb-widget-icon-box"
-          data-id="febab5d"
-          data-element_type="widget"
-          data-e-type="widget"
-          data-widget_type="icon-box.default"
-        >
-          <div class="vb-widget-container">
-            <div class="vb-icon-box-wrapper">
-              <div class="vb-icon-box-icon">
-                <span class="vb-icon"> <i aria-hidden="true" class="fas fa-tasks"></i> </span>
-              </div>
-              <div class="vb-icon-box-content">
-                <h3 class="vb-icon-box-title"><span> Mission </span></h3>
-                <p class="vb-icon-box-description">
-                  To make globally benchmarked value in consulting, coaching and organisation development, accessible
-                  and affordable with optimal, measurable RoI.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div
-      class="vb-element vb-element-1c22f06 e-con-full e-flex e-con e-child"
-      data-id="1c22f06"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-a6088b6 vb-view-default vb-position-block-start vb-mobile-position-block-start vb-widget vb-widget-icon-box"
-        data-id="a6088b6"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="icon-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-icon-box-wrapper">
-            <div class="vb-icon-box-icon">
-              <span class="vb-icon"> <i aria-hidden="true" class="fab fa-codepen"></i> </span>
-            </div>
-            <div class="vb-icon-box-content">
-              <h3 class="vb-icon-box-title"><span> Why We Exist </span></h3>
-              <p class="vb-icon-box-description">
-                To create a benevolent cycle of growth. When leaders grow, teams thrive. When teams thrive, businesses
-                succeed. When businesses succeed with purpose, they create impact far beyond themselves, provide more
-                opportunities for further growth.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+
+        <div class="pointer-events-none absolute -bottom-20 -right-10 size-64 rounded-full border border-white/10"></div>
+        <div class="pointer-events-none absolute -bottom-12 -right-2 size-44 rounded-full border border-white/10"></div>
+
+      </article>
+
     </div>
   </div>
-</div>
+</section>

@@ -1,0 +1,151 @@
+---
+/**
+ * VentureBean – Organisational Development Programmes
+ * Four programme categories with compact checklists.
+ */
+
+const programmes = [
+  {
+    title: "Leadership & Team Development",
+    label: "Leadership Programmes",
+    items: [
+      "Leadership alignment and effectiveness workshops",
+      "Executive and senior management team coaching",
+      "Cross-functional collaboration programmes",
+      "Team communication and decision-making workshops",
+    ],
+  },
+  {
+    title: "Management & Organisational Effectiveness",
+    label: "Management Programmes",
+    items: [
+      "Manager effectiveness and people management",
+      "Role clarity, delegation and decision-making",
+      "Leadership accountability and performance management",
+      "Succession planning and leadership continuity",
+    ],
+  },
+  {
+    title: "Sales Leadership & Sales Capability",
+    label: "Sales Programmes",
+    items: [
+      "Consultative selling and customer engagement",
+      "Sales funnel and pipeline management",
+      "Negotiation and objection-handling workshops",
+      "Sales performance reviews and accountability",
+    ],
+  },
+  {
+    title: "Culture & Behavioural Development",
+    label: "Culture Programmes",
+    items: [
+      "Conflict resolution and difficult conversations",
+      "Psychological safety and inclusive leadership",
+      "Experiential learning and management simulations",
+      "Team effectiveness and behavioural development",
+    ],
+  },
+];
+---
+
+<section class="relative isolate w-full overflow-hidden bg-[#080D2B] px-5 py-14 text-white sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+
+  <!-- Background accents -->
+  <div class="pointer-events-none absolute -right-40 -top-40 size-[480px] rounded-full bg-vb-blue/20 blur-[110px]"></div>
+  <div class="pointer-events-none absolute -bottom-40 -left-32 size-[420px] rounded-full bg-[#243D82]/20 blur-[100px]"></div>
+
+  <div class="relative mx-auto w-full max-w-vb">
+
+    <!-- Section Header -->
+    <div class="mb-10 max-w-3xl sm:mb-12">
+
+      <div class="mb-4 flex items-center gap-3">
+        <span class="h-px w-9 bg-vb-blue-light"></span>
+        <span class="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-vb-blue-light">
+          Learning & Development
+        </span>
+      </div>
+
+      <h2 class="font-heading !text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+        Our Organisational Development Programmes
+      </h2>
+
+      <p class="mt-4 max-w-2xl font-sans text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">
+        Structured programmes designed to strengthen leadership capability, improve management effectiveness, develop sales performance and build healthier organisational cultures.
+      </p>
+
+    </div>
+
+    <!-- Programme Cards -->
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+      {programmes.map((programme, index) => (
+        <article class="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#17234D] to-[#111A3D] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-vb-blue-light/40 hover:shadow-[0_20px_45px_rgba(0,0,0,0.25)] sm:p-7 lg:p-8">
+
+          <!-- Decorative background number -->
+          <span class="pointer-events-none absolute -right-2 -top-7 font-heading text-[120px] font-bold leading-none text-white/[0.035] transition-colors duration-300 group-hover:text-white/[0.07]">
+            0{index + 1}
+          </span>
+
+          <!-- Card Header -->
+          <div class="relative z-10">
+
+            <span class="inline-flex items-center rounded-full border border-vb-blue-light/20 bg-vb-blue/20 px-3 py-1.5 font-sans text-[10px] font-bold uppercase tracking-[0.16em] text-vb-blue-light">
+              {programme.label}
+            </span>
+
+            <h3 class="mt-5 max-w-md font-heading !text-2xl font-bold leading-snug text-white sm:text-[26px]">
+              {programme.title}
+            </h3>
+
+            <div class="mt-4 h-1 w-10 rounded-full bg-vb-blue-light/60 transition-all duration-300 group-hover:w-16 group-hover:bg-vb-blue-light"></div>
+
+          </div>
+
+          <!-- Programme List -->
+          <div class="relative z-10 mt-7 border-t border-white/10 pt-6">
+
+            <h4 class="mb-5 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+              Programme Includes
+            </h4>
+
+            <ul class="space-y-4">
+              {programme.items.map((item) => (
+                <li class="flex items-start gap-3 font-sans text-sm leading-6 text-slate-300 transition-colors duration-300 group-hover:text-white">
+
+                  <span class="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-vb-blue/25 text-vb-blue-light">
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      class="size-3"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="m4 10 4 4 8-8"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+          </div>
+
+          <!-- Bottom Accent -->
+          <div class="mt-auto pt-7">
+            <div class="h-px w-full bg-gradient-to-r from-vb-blue-light/40 via-white/10 to-transparent"></div>
+          </div>
+
+        </article>
+      ))}
+
+    </div>
+
+  </div>
+</section>

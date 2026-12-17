@@ -1,158 +1,893 @@
+
 ---
 /**
- * About Us page: “Our Advisors” section.
+ * About Us page: Our Advisors section.
+ * Original horizontal card design with image on the right.
+ * Clicking a card opens the advisor profile dialog.
  */
+
+const advisors = [
+  {
+    name: "Soumya Sarkar",
+    role: "Marketing and Branding",
+    image: "/assets/uploads/2024/06/tm9.png",
+    alt: "Marketing and Branding | VentureBean",
+    bio: "An academic and industry professional with experience in industrial marketing, sales, research and development, and manufacturing. Currently serves as Assistant Professor of Marketing at IIM Ranchi.",
+    expertise: [
+      "Sector-specific B2B Marketing",
+      "Product Management",
+      "Sales Management",
+    ],
+    credentials: [
+      "Doctoral Programme (Marketing) – IIM Calcutta",
+      "PGDBM – IIM Calcutta",
+      "B.E. (Metallurgy) – Jadavpur University, Kolkata",
+      "Assistant Professor of Marketing – IIM Ranchi",
+      "14 years of experience in industrial marketing, sales, research & development, and manufacturing",
+    ],
+    linkedin: "",
+  },
+  {
+    name: "Vinod Thomas",
+    role: "Technology and Digital Transformation",
+    image: "/assets/uploads/2024/06/tm2.png",
+    alt: "Technology and Digital Transformation | VentureBean",
+    bio: "A technology and business professional with over 21 years of work experience across business development, IT solutioning, audit and compliance, and international markets.",
+    expertise: [
+      "Business Development – EMEA",
+      "Business Development – USA",
+      "IT Solutioning",
+      "Audit & Compliance",
+    ],
+    credentials: [
+      "B.E. (Electronics & Communication)",
+      "CRISC",
+      "CISA",
+      "BS7799LA",
+      "TOGAF",
+      "ITIL",
+      "Over 21 years of work experience",
+      "Unilever, Corp. ISO (HUL), HP, and HCL",
+    ],
+    linkedin: "",
+  },
+  {
+    name: "JVV Prasad Rao",
+    role: "Business Turnarounds, Restructuring",
+    image: "/assets/uploads/2024/06/tm8.png",
+    alt: "Business Turnarounds, Restructuring | VentureBean",
+    bio: "An experienced finance and business professional with over three decades of work experience across corporate groups and pharmaceutical companies.",
+    expertise: [
+      "M&A",
+      "Fund-Raising",
+      "Regulatory Compliance",
+    ],
+    credentials: [
+      "Chartered Accountant",
+      "Company Secretary",
+      "Over 3 decades of work experience",
+      "BILT (Avanta) Group",
+      "Rampex Labs",
+      "Vera Laboratories",
+      "Sumitra Pharmaceuticals",
+      "Malladi Drugs and Pharmaceuticals",
+    ],
+    linkedin: "",
+  },
+];
 ---
 
-<div
-  class="vb-element vb-element-bd3ec2f e-flex e-con-boxed e-con e-parent"
-  data-id="bd3ec2f"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-fc89054 e-con-full e-flex e-con e-child"
-      data-id="fc89054"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-675dd1e vb-widget vb-widget-heading"
-        data-id="675dd1e"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="heading.default"
-      >
-        <div class="vb-widget-container">
-          <h2 class="vb-heading-title vb-size-default">Our Advisors</h2>
-        </div>
+<section class="w-full bg-vb-light px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+  <div class="mx-auto w-full max-w-vb">
+
+    <!-- Heading -->
+    <div class="mb-10">
+      <div class="mb-4 flex items-center gap-3">
+        <span class="h-px w-10 bg-vb-blue"></span>
+        <span class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+          Experience. Perspective. Guidance.
+        </span>
       </div>
-      <div
-        class="vb-element vb-element-f125c08 vb-widget vb-widget-text-editor"
-        data-id="f125c08"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="text-editor.default"
-      >
-        <div class="vb-widget-container">
-          <p class="p1"><b>Strategic Advisors Enabling Visionary Growth and Leadership.</b></p>
-        </div>
-      </div>
+
+      <h2 class="font-heading text-4xl font-bold tracking-tight text-vb-navy sm:text-5xl">
+        Our Advisors
+      </h2>
+
+      <p class="mt-3 font-sans text-base font-semibold leading-relaxed text-vb-text sm:text-lg">
+        Strategic Advisors Enabling Visionary Growth and Leadership.
+      </p>
     </div>
-    <div
-      class="vb-element vb-element-6efc405 e-grid e-con-full e-con e-child"
-      data-id="6efc405"
-      data-element_type="container"
-      data-e-type="container"
+
+    <!-- Advisor Cards -->
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+
+      {advisors.map((advisor, index) => (
+        <article class="group min-w-0">
+          <button
+            type="button"
+            data-advisor-open
+            data-name={advisor.name}
+            data-role={advisor.role}
+            data-image={advisor.image}
+            data-alt={advisor.alt}
+            data-bio={advisor.bio}
+            data-expertise={JSON.stringify(advisor.expertise)}
+            data-credentials={JSON.stringify(advisor.credentials)}
+            data-linkedin={advisor.linkedin}
+            aria-haspopup="dialog"
+            aria-label={`View profile of ${advisor.name}`}
+            class="advisor-card-button flex w-full min-w-0 items-center gap-4 rounded-vb-lg border border-slate-200 bg-white p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:border-vb-blue/30 hover:shadow-vb-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vb-blue sm:gap-5 sm:p-5"
+          >
+
+            <!-- Details - Left -->
+            <div class="min-w-0 flex-1">
+              <span class="mb-2 block font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-vb-blue">
+                Advisor 0{index + 1}
+              </span>
+
+              <h3 class="!font-heading !text-lg font-bold leading-tight text-vb-navy sm:text-xl">
+                {advisor.name}
+              </h3>
+
+              <p class="mb-0 mt-2 font-sans text-sm leading-relaxed text-vb-text">
+                {advisor.role}
+              </p>
+
+              <div class="mt-3 h-0.5 w-8 rounded-full bg-vb-blue/50 transition-all duration-300 group-hover:w-14"></div>
+            </div>
+
+            <!-- Portrait - Right -->
+            <div class="relative size-20 shrink-0 overflow-hidden rounded-full bg-vb-blue-soft sm:size-24">
+              <img
+                src={advisor.image}
+                alt={advisor.alt}
+                width="210"
+                height="210"
+                loading="lazy"
+                decoding="async"
+                class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
+          </button>
+        </article>
+      ))}
+
+    </div>
+  </div>
+</section>
+
+<!-- Advisor Profile Dialog -->
+<dialog
+  id="advisor-profile-dialog"
+  aria-labelledby="advisor-dialog-name"
+  class="advisor-dialog m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-2xl border-0 bg-white p-0 shadow-2xl backdrop:bg-vb-navy/70 backdrop:backdrop-blur-sm"
+>
+  <div class="relative">
+
+    <!-- Close button -->
+    <button
+      type="button"
+      id="advisor-dialog-close"
+      aria-label="Close advisor profile"
+      class="absolute right-4 top-4 z-30 flex size-10 items-center justify-center rounded-full bg-white/90 text-vb-navy shadow-md transition hover:bg-vb-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vb-blue"
     >
-      <div
-        class="vb-element vb-element-0f68639 vb-position-left vb-vertical-align-middle vb-widget vb-widget-image-box"
-        data-id="0f68639"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a
-                href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjY3IiwidG9nZ2xlIjpmYWxzZX0%3D"
-                tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="210"
-                  height="210"
-                  src="/assets/uploads/2024/06/tm9.png"
-                  class="vb-animation-pop attachment-full size-full site-image-12319"
-                  alt="Marketing and Branding ​| VentureBean"
-                  srcset="/assets/uploads/2024/06/tm9.png 210w, /assets/uploads/2024/06/tm9-150x150.png 150w, /assets/uploads/2024/06/tm9-75x75.png 75w"
-                  sizes="(max-width: 210px) 100vw, 210px"
-                /></a>
-            </figure>
-            <div class="vb-image-box-content">
-              <h3 class="vb-image-box-title">
-                <a href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjY3IiwidG9nZ2xlIjpmYWxzZX0%3D"
-                  >Soumya Sarkar</a>
-              </h3>
-              <p class="vb-image-box-description"><strong>Marketing and Branding </strong></p>
-            </div>
-          </div>
-        </div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-5" aria-hidden="true">
+        <path d="m18 6-12 12M6 6l12 12" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <div class="grid max-h-[90dvh] overflow-y-auto md:grid-cols-[0.85fr_1.15fr]">
+
+      <!-- Profile image -->
+      <div class="relative flex min-h-[320px] items-center justify-center overflow-hidden bg-gradient-to-br from-[#E8EDF8] via-[#F5F6F8] to-[#DCE5F5] sm:min-h-[400px] md:min-h-[560px]">
+
+        <div class="absolute left-1/2 top-1/2 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-vb-blue/10"></div>
+        <div class="absolute left-1/2 top-1/2 size-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-vb-blue/10"></div>
+
+        <img
+          id="advisor-dialog-image"
+          src=""
+          alt=""
+          class="relative z-10 mx-auto block h-auto max-h-[300px] w-[88%] object-contain object-center sm:max-h-[360px] md:max-h-[460px]"
+        />
       </div>
-      <div
-        class="vb-element vb-element-01ed15d vb-position-left vb-vertical-align-middle vb-widget vb-widget-image-box"
-        data-id="01ed15d"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a
-                href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjcwIiwidG9nZ2xlIjpmYWxzZX0%3D"
-                tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="210"
-                  height="210"
-                  src="/assets/uploads/2024/06/tm2.png"
-                  class="vb-animation-pop attachment-full size-full site-image-12316"
-                  alt="Technology and Digital Transformation | VentureBean"
-                  srcset="/assets/uploads/2024/06/tm2.png 210w, /assets/uploads/2024/06/tm2-150x150.png 150w, /assets/uploads/2024/06/tm2-75x75.png 75w"
-                  sizes="(max-width: 210px) 100vw, 210px"
-                /></a>
-            </figure>
-            <div class="vb-image-box-content">
-              <h3 class="vb-image-box-title">
-                <a href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjcwIiwidG9nZ2xlIjpmYWxzZX0%3D"
-                  >Vinod Thomas</a>
-              </h3>
-              <p class="vb-image-box-description"><strong>Technology and Digital Transformation</strong></p>
-            </div>
-          </div>
+
+      <!-- Profile content -->
+      <div class="flex flex-col justify-center p-6 sm:p-9 md:p-10">
+
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+          VentureBean · Our Advisors
+        </span>
+
+        <div class="mt-4 h-1 w-12 rounded-full bg-vb-blue"></div>
+
+        <h3
+          id="advisor-dialog-name"
+          class="mt-5 font-heading text-3xl font-bold leading-tight text-vb-navy sm:text-4xl"
+        ></h3>
+
+        <p
+          id="advisor-dialog-role"
+          class="mt-3 text-sm font-semibold leading-6 text-vb-blue sm:text-base"
+        ></p>
+
+        <!-- About -->
+        <div id="advisor-dialog-about-section" class="mt-6 border-t border-slate-200 pt-6">
+          <h4 class="font-heading text-lg font-bold text-vb-navy">
+            About
+          </h4>
+
+          <p
+            id="advisor-dialog-bio"
+            class="mt-3 text-sm leading-7 text-vb-text"
+          ></p>
         </div>
-      </div>
-      <div
-        class="vb-element vb-element-35e48a8 vb-position-left vb-vertical-align-middle vb-widget vb-widget-image-box"
-        data-id="35e48a8"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a
-                href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjczIiwidG9nZ2xlIjpmYWxzZX0%3D"
-                tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="210"
-                  height="210"
-                  src="/assets/uploads/2024/06/tm8.png"
-                  class="vb-animation-pop attachment-full size-full site-image-12318"
-                  alt="Business Turnarounds, Restructuring | VentureBean"
-                  srcset="/assets/uploads/2024/06/tm8.png 210w, /assets/uploads/2024/06/tm8-150x150.png 150w, /assets/uploads/2024/06/tm8-75x75.png 75w"
-                  sizes="(max-width: 210px) 100vw, 210px"
-                /></a>
-            </figure>
-            <div class="vb-image-box-content">
-              <h3 class="vb-image-box-title">
-                <a href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjczIiwidG9nZ2xlIjpmYWxzZX0%3D">
-                  JVV Prasad Rao
-                </a>
-              </h3>
-              <p class="vb-image-box-description"><strong>Business Turnarounds, Restructuring</strong></p>
-            </div>
-          </div>
+
+        <!-- Expertise -->
+        <div id="advisor-dialog-expertise-section" class="mt-6 hidden">
+          <h4 class="font-heading text-lg font-bold text-vb-navy">
+            Areas of Expertise
+          </h4>
+
+          <ul
+            id="advisor-dialog-expertise"
+            class="mt-3 flex flex-wrap gap-2"
+          ></ul>
         </div>
+
+        <!-- Credentials -->
+        <div
+          id="advisor-dialog-credentials-section"
+          class="mt-6 hidden border-t border-slate-200 pt-6"
+        >
+          <h4 class="font-heading text-lg font-bold text-vb-navy">
+            Credentials & Experience
+          </h4>
+
+          <ul
+            id="advisor-dialog-credentials"
+            class="mt-4 space-y-3"
+          ></ul>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            id="advisor-dialog-linkedin"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden items-center gap-2 rounded-md bg-vb-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-vb-blue"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" class="size-4" aria-hidden="true">
+              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
+            </svg>
+            Connect on LinkedIn
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
       </div>
     </div>
   </div>
-</div>
+</dialog>
+
+<script>
+  function initialiseAdvisorProfiles() {
+    const dialogElement = document.querySelector<HTMLDialogElement>(
+      "#advisor-profile-dialog"
+    );
+
+    if (!dialogElement || dialogElement.dataset.initialized === "true") return;
+
+    const dialog: HTMLDialogElement = dialogElement;
+    dialog.dataset.initialized = "true";
+
+    function getRequiredElement<T extends HTMLElement>(selector: string): T {
+      const element = dialog.querySelector<T>(selector);
+
+      if (!element) {
+        throw new Error(`Advisor dialog: Missing element "${selector}".`);
+      }
+
+      return element;
+    }
+
+    const nameElement = getRequiredElement<HTMLElement>("#advisor-dialog-name");
+    const roleElement = getRequiredElement<HTMLElement>("#advisor-dialog-role");
+    const imageElement = getRequiredElement<HTMLImageElement>("#advisor-dialog-image");
+    const bioElement = getRequiredElement<HTMLElement>("#advisor-dialog-bio");
+    const linkedinElement = getRequiredElement<HTMLAnchorElement>("#advisor-dialog-linkedin");
+    const aboutSection = getRequiredElement<HTMLElement>("#advisor-dialog-about-section");
+    const expertiseSection = getRequiredElement<HTMLElement>("#advisor-dialog-expertise-section");
+    const expertiseList = getRequiredElement<HTMLElement>("#advisor-dialog-expertise");
+    const credentialsSection = getRequiredElement<HTMLElement>("#advisor-dialog-credentials-section");
+    const credentialsList = getRequiredElement<HTMLElement>("#advisor-dialog-credentials");
+    const closeButton = getRequiredElement<HTMLButtonElement>("#advisor-dialog-close");
+
+    let previousFocus: HTMLElement | null = null;
+
+    function parseStringArray(value: string | undefined): string[] {
+      if (!value) return [];
+
+      try {
+        const parsed: unknown = JSON.parse(value);
+
+        if (Array.isArray(parsed) && parsed.every((item): item is string => typeof item === "string")) {
+          return parsed;
+        }
+      } catch {
+        // Ignore invalid JSON.
+      }
+
+      return [];
+    }
+
+    function renderExpertise(items: string[]) {
+      expertiseList.replaceChildren();
+
+      if (!items.length) {
+        expertiseSection.classList.add("hidden");
+        return;
+      }
+
+      items.forEach((item) => {
+        const tag = document.createElement("li");
+        tag.className = "rounded-full bg-vb-blue-soft px-3 py-2 text-xs font-medium text-vb-navy";
+        tag.textContent = item;
+        expertiseList.appendChild(tag);
+      });
+
+      expertiseSection.classList.remove("hidden");
+    }
+
+    function renderCredentials(items: string[]) {
+      credentialsList.replaceChildren();
+
+      if (!items.length) {
+        credentialsSection.classList.add("hidden");
+        return;
+      }
+
+      items.forEach((item) => {
+        const listItem = document.createElement("li");
+        listItem.className = "flex items-start gap-3 text-sm leading-6 text-vb-text";
+
+        const icon = document.createElement("span");
+        icon.className = "mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-vb-blue-soft text-vb-blue";
+        icon.innerHTML = '<svg viewBox="0 0 20 20" fill="none" class="size-3" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+        const text = document.createElement("span");
+        text.textContent = item;
+
+        listItem.append(icon, text);
+        credentialsList.appendChild(listItem);
+      });
+
+      credentialsSection.classList.remove("hidden");
+    }
+
+    function openProfile(card: HTMLButtonElement) {
+      previousFocus = card;
+
+      nameElement.textContent = card.dataset.name ?? "";
+      roleElement.textContent = card.dataset.role ?? "";
+
+      imageElement.src = card.dataset.image ?? "";
+      imageElement.alt = card.dataset.alt ?? card.dataset.name ?? "";
+
+      const bio = card.dataset.bio ?? "";
+
+      if (bio.trim()) {
+        bioElement.textContent = bio;
+        aboutSection.classList.remove("hidden");
+      } else {
+        bioElement.textContent = "";
+        aboutSection.classList.add("hidden");
+      }
+
+      renderExpertise(parseStringArray(card.dataset.expertise));
+      renderCredentials(parseStringArray(card.dataset.credentials));
+
+      const linkedin = card.dataset.linkedin ?? "";
+
+      if (linkedin.trim()) {
+        linkedinElement.href = linkedin;
+        linkedinElement.classList.remove("hidden");
+        linkedinElement.classList.add("inline-flex");
+      } else {
+        linkedinElement.removeAttribute("href");
+        linkedinElement.classList.add("hidden");
+        linkedinElement.classList.remove("inline-flex");
+      }
+
+      dialog.showModal();
+      document.body.classList.add("overflow-hidden");
+      closeButton.focus();
+    }
+
+    function closeProfile() {
+      if (dialog.open) dialog.close();
+    }
+
+    // Event delegation for advisor cards.
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const card = target.closest<HTMLButtonElement>("[data-advisor-open]");
+      if (card) openProfile(card);
+    });
+
+    closeButton.addEventListener("click", closeProfile);
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) closeProfile();
+    });
+
+    dialog.addEventListener("close", () => {
+      document.body.classList.remove("overflow-hidden");
+      previousFocus?.focus();
+      previousFocus = null;
+    });
+
+    document.addEventListener("astro:before-swap", closeProfile);
+  }
+
+  initialiseAdvisorProfiles();
+
+  document.addEventListener("astro:page-load", initialiseAdvisorProfiles);
+</script>
+
+
+<style>
+  /* =========================================
+     OUR ADVISORS - CARD LAYOUT OVERRIDES
+  ========================================= */
+
+  .advisor-card-button {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    padding: 1rem !important;
+
+    gap: 1rem !important;
+    overflow: hidden !important;
+
+    background: #ffffff !important;
+    background-image: none !important;
+
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+
+    color: var(--color-vb-navy) !important;
+    font-family: var(--font-sans) !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: normal !important;
+    text-align: left !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+
+    box-shadow: none;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+  }
+
+  .advisor-card-button:hover {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: var(--color-vb-navy) !important;
+    border-color: var(--color-vb-blue) !important;
+    box-shadow: var(--shadow-vb-card) !important;
+  }
+
+  .advisor-card-button:focus,
+  .advisor-card-button:active {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: var(--color-vb-navy) !important;
+  }
+
+  .advisor-card-button:focus-visible {
+    outline: 2px solid var(--color-vb-blue) !important;
+    outline-offset: 4px !important;
+  }
+
+  /* Details stay on the left */
+  .advisor-card-button > div:first-child {
+    display: block !important;
+    flex: 1 1 auto !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Advisor name */
+  .advisor-card-button h3 {
+    display: block !important;
+    width: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: var(--color-vb-navy) !important;
+    font-family: var(--font-heading) !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+
+    text-align: left !important;
+    text-transform: none !important;
+  }
+
+  /* Advisor role */
+  .advisor-card-button p {
+    display: block !important;
+    width: 100% !important;
+
+    margin: 0.5rem 0 0 !important;
+    padding: 0 !important;
+
+    color: var(--color-vb-text) !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+
+    text-align: left !important;
+  }
+
+  /* Advisor number */
+  .advisor-card-button span {
+    font-family: var(--font-sans) !important;
+  }
+
+  /* Portrait stays on the right */
+  .advisor-card-button > div:last-child {
+    display: block !important;
+    position: relative !important;
+
+    flex: 0 0 80px !important;
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+
+    background: var(--color-vb-blue-soft) !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .advisor-card-button > div:last-child img {
+    display: block !important;
+    position: relative !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    object-fit: cover !important;
+    object-position: center !important;
+
+    border: 0 !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+  }
+
+  .advisor-card-button::before,
+  .advisor-card-button::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* =========================================
+     ADVISOR DIALOG - LAYOUT OVERRIDES
+  ========================================= */
+
+  .advisor-dialog {
+    position: fixed !important;
+    inset: 0 !important;
+
+    margin: auto !important;
+    padding: 0 !important;
+
+    width: calc(100% - 2rem) !important;
+    max-width: 56rem !important;
+    max-height: 90dvh !important;
+
+    overflow: hidden !important;
+
+    border: 0 !important;
+    border-radius: 16px !important;
+
+    background: #ffffff !important;
+    color: var(--color-vb-navy) !important;
+
+    box-shadow: 0 25px 60px rgba(16, 16, 68, 0.2) !important;
+  }
+
+  .advisor-dialog:not([open]) {
+    display: none !important;
+  }
+
+  .advisor-dialog[open] {
+    display: block !important;
+  }
+
+  .advisor-dialog::backdrop {
+    background: rgba(16, 16, 68, 0.7) !important;
+    backdrop-filter: blur(5px);
+  }
+
+  .advisor-dialog > div {
+    position: relative !important;
+    width: 100% !important;
+    background: #ffffff !important;
+  }
+
+  .advisor-dialog > div > div {
+    display: grid !important;
+    grid-template-columns: 0.85fr 1.15fr !important;
+
+    width: 100% !important;
+    max-height: 90dvh !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  /* Dialog portrait column */
+  .advisor-dialog > div > div > div:first-child {
+    display: flex !important;
+    position: relative !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 0 !important;
+    min-height: 560px !important;
+
+    overflow: hidden !important;
+    padding: 1.5rem !important;
+
+    background: linear-gradient(
+      135deg,
+      #e8edf8,
+      #f5f6f8,
+      #dce5f5
+    ) !important;
+  }
+
+  .advisor-dialog > div > div > div:first-child img {
+    display: block !important;
+    position: relative !important;
+
+    width: 88% !important;
+    max-width: 88% !important;
+    height: auto !important;
+    max-height: 460px !important;
+
+    margin: auto !important;
+    padding: 0 !important;
+
+    object-fit: contain !important;
+    object-position: center !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Dialog content column */
+  .advisor-dialog > div > div > div:last-child {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 2.5rem !important;
+
+    background: #ffffff !important;
+    box-sizing: border-box !important;
+  }
+
+  .advisor-dialog h3,
+  .advisor-dialog h4 {
+    color: var(--color-vb-navy) !important;
+    font-family: var(--font-heading) !important;
+    text-align: left !important;
+    text-transform: none !important;
+  }
+
+  .advisor-dialog h3 {
+    font-size: 2.25rem !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+  }
+
+  .advisor-dialog h4 {
+    font-size: 1.125rem !important;
+    font-weight: 700 !important;
+  }
+
+  .advisor-dialog p {
+    color: var(--color-vb-text) !important;
+    font-family: var(--font-sans) !important;
+    text-align: left !important;
+  }
+
+  .advisor-dialog ul {
+    margin-top: 1rem !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  .advisor-dialog li {
+    list-style: none !important;
+  }
+
+  .advisor-dialog button,
+  .advisor-dialog a {
+    text-decoration: none !important;
+  }
+
+  .advisor-dialog button {
+    cursor: pointer !important;
+  }
+
+  /* Close button */
+  .advisor-dialog #advisor-dialog-close {
+    display: flex !important;
+    position: absolute !important;
+    top: 1rem !important;
+    right: 1rem !important;
+    z-index: 30 !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 0 !important;
+    border-radius: 50% !important;
+
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: var(--color-vb-navy) !important;
+
+    box-shadow: 0 3px 12px rgba(16, 16, 68, 0.12) !important;
+  }
+
+  .advisor-dialog #advisor-dialog-close:hover {
+    background: var(--color-vb-navy) !important;
+    color: #ffffff !important;
+  }
+
+  /* LinkedIn button */
+  .advisor-dialog #advisor-dialog-linkedin {
+    width: fit-content !important;
+    background: var(--color-vb-navy) !important;
+    color: #ffffff !important;
+  }
+
+  .advisor-dialog #advisor-dialog-linkedin:hover {
+    background: var(--color-vb-blue) !important;
+    color: #ffffff !important;
+  }
+
+  /* Preserve Tailwind hidden utility */
+  .advisor-dialog .hidden {
+    display: none !important;
+  }
+
+  /* =========================================
+     RESPONSIVE
+  ========================================= */
+
+  @media (min-width: 640px) {
+    .advisor-card-button {
+      padding: 1.25rem !important;
+      gap: 1.25rem !important;
+    }
+
+    .advisor-card-button > div:last-child {
+      flex-basis: 96px !important;
+      width: 96px !important;
+      height: 96px !important;
+      min-width: 96px !important;
+      max-width: 96px !important;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .advisor-dialog {
+      width: calc(100% - 1.5rem) !important;
+      max-height: 94dvh !important;
+    }
+
+    .advisor-dialog > div > div {
+      display: flex !important;
+      flex-direction: column !important;
+      max-height: 94dvh !important;
+    }
+
+    .advisor-dialog > div > div > div:first-child {
+      min-height: 280px !important;
+      max-height: 320px !important;
+      flex: 0 0 auto !important;
+    }
+
+    .advisor-dialog > div > div > div:first-child img {
+      max-height: 270px !important;
+    }
+
+    .advisor-dialog > div > div > div:last-child {
+      padding: 1.5rem !important;
+    }
+
+    .advisor-dialog h3 {
+      font-size: 1.875rem !important;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .advisor-card-button {
+      gap: 0.75rem !important;
+      padding: 0.875rem !important;
+    }
+
+    .advisor-card-button > div:last-child {
+      flex-basis: 64px !important;
+      width: 64px !important;
+      height: 64px !important;
+      min-width: 64px !important;
+      max-width: 64px !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .advisor-card-button,
+    .advisor-card-button * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>

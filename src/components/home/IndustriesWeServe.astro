@@ -1,7 +1,7 @@
 
 ---
 /**
- * Home page: “Industries We Serve” section.
+ * Home page: Industries We Serve.
  */
 
 const industries = [
@@ -64,69 +64,64 @@ const industries = [
 ];
 ---
 
-<section class="bg-[#F1F2F5] py-16 md:py-20 lg:py-24">
-  <div class="mx-auto w-full max-w-[1600px] px-6 lg:px-8">
+<section class="w-full bg-[#F1F2F5] px-5 py-12 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+  <div class="mx-auto w-full max-w-vb">
 
     <!-- Section Introduction -->
-    <div class="mb-8 md:mb-10">
-      <h2 class="font-heading text-3xl font-bold leading-tight tracking-tight text-vb-navy md:text-4xl lg:text-5xl">
+    <div class="mb-8 max-w-4xl sm:mb-10">
+      <span class="font-heading text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+        Our Expertise
+      </span>
+
+      <h2 class="mt-2 font-heading text-3xl font-bold leading-tight tracking-tight text-vb-navy sm:text-4xl lg:text-5xl">
         Industries We Serve
       </h2>
 
-      <p class="mt-2 font-heading text-lg font-semibold text-[#333333] md:text-xl">
+      <h3 class="mt-2 font-heading text-base font-semibold leading-snug text-[#333333] sm:text-lg">
         Comprehensive Solutions Tailored for Every Industry
-      </p>
+      </h3>
 
-      <p class="mt-6 max-w-5xl text-base leading-relaxed text-[#444444] md:text-lg">
+      <p class="mt-4 max-w-4xl text-sm leading-relaxed text-[#444444] sm:text-base">
         Our experience spans multiple industries, enabling us to bring
         cross-sector insights while addressing industry-specific challenges.
       </p>
     </div>
 
-    <!-- Industry Image Grid -->
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- Industry Cards -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
       {industries.map((industry) => (
         <article
-          class="group relative isolate flex aspect-[1.65/1] min-h-[230px] items-end overflow-hidden rounded-vb-lg bg-[#151A35]"
+          class="group relative isolate flex min-h-[190px] overflow-hidden rounded-vb-lg bg-[#101044] sm:min-h-[210px] lg:min-h-[220px]"
         >
-          <!-- Background Image -->
-        <img
-  src={industry.image}
-  alt={industry.alt}
-  loading="lazy"
-  decoding="async"
-  class="absolute inset-0 -z-20 block h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-  style={`object-position: ${industry.imagePosition ?? "center"};`}
-/>
+          <!-- Background image -->
+          <img
+            src={industry.image}
+            alt={industry.alt}
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            style={`object-position: ${industry.imagePosition};`}
+          />
 
-          <!-- Cool Navy Gradient Overlay -->
-          <div
-            class="absolute inset-0 -z-10 bg-gradient-to-t
-            from-[#101044]/95
-            via-[#101044]/55
-            to-[#101044]/10
-            transition-all duration-500
-            group-hover:from-[#101044]/90
-            group-hover:via-[#101044]/40
-            group-hover:to-[#101044]/5"
-          ></div>
+          <!-- Image overlay -->
+          <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#101044]/95 via-[#101044]/55 to-[#101044]/10 transition-opacity duration-300 group-hover:opacity-90"></div>
 
-          <!-- Subtle Slate Tint -->
-          <div class="absolute inset-0 -z-10 bg-gradient-to-br from-slate-900/15 via-transparent to-blue-950/20"></div>
+          <!-- Content -->
+          <div class="mt-auto w-full p-4 sm:p-5 lg:p-5">
+            <div class="mb-2 h-[2px] w-7 rounded-full bg-vb-blue-light transition-all duration-300 group-hover:w-12"></div>
 
-          <!-- Card Content -->
-          <div class="w-full p-6 md:p-7">
-            <h3 class="font-heading !text-[22px] !font-bold leading-tight !text-white md:text-3xl">
+            <h3 class="max-w-full break-words font-heading !text-xl font-bold leading-tight !text-white sm:text-[22px] lg:text-xl xl:text-[22px]">
               {industry.title}
             </h3>
 
-            <p class="mt-4 max-w-sm !text-sm leading-relaxed text-white/95 md:text-base">
+            <p class="mt-2 max-w-full break-words text-xs leading-relaxed text-white/90 sm:text-sm">
               {industry.description}
             </p>
           </div>
         </article>
       ))}
-    </div>
 
+    </div>
   </div>
 </section>

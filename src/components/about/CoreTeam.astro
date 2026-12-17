@@ -1,274 +1,872 @@
+
 ---
 /**
- * About Us page: “Our Core Team” section.
+ * About Us page: Our Core Team
+ * Interactive team profile modal
+ * Astro + Tailwind CSS v4
  */
+
+const teamMembers = [
+  {
+  name: "Mathew Isac",
+  role: "Founder – Director Business Transformation",
+  image: "/assets/uploads/2024/06/mathew-new.png",
+  alt: "Mathew Isac - VentureBean",
+  linkedin: "https://www.linkedin.com/in/mathewisac/",
+  bio: "Over 32 years of professional experience across business transformation, process leadership, consumer businesses and organisational development. His experience includes leadership roles at Dell Inc., Apollo Tyres, Agrotech Foods (ConAgra) and Avanta Group (BILT).",
+  expertise: [
+    "Business Planning",
+    "Operational Excellence",
+    "Change Management",
+    "Business Coaching",
+    "Executive Coaching",
+    "Leadership Coaching",
+  ],
+  credentials: [
+    "MBA (IIM-A), B.Com.",
+    "6-Sigma Black Belt in Business Processes",
+    "Lean Change Agent",
+    "Executive, Leadership and Business Coach – PCC (International Coach Federation)",
+    "Super Coach in Competency-based Interviewing Skills",
+    "Over 32 years of professional experience",
+    "Process Director – VAS, Consumer (Dell Inc.)",
+    "Apollo Tyres",
+    "Agrotech Foods (ConAgra)",
+    "Avanta Group (BILT)",
+  ],
+},
+  {
+  name: "Basanta Kumar Sahoo",
+  role: "Business Process & Financial Transformation Practice",
+  image: "/assets/uploads/2024/06/tm6.png",
+  alt: "Basanta Kumar Sahoo - VentureBean",
+  linkedin: "",
+  bio: "Over 30 years of professional experience in financial modelling, business process assessment and improvement, including experience with Avanta Group (BILT) and Sivasankaran Group (Sterling).",
+  expertise: [
+    "Financial Modelling & Structuring",
+    "Business Process Assessment",
+    "Business Process Improvement",
+  ],
+  credentials: [
+    "MBA (ICFAI), B.Com (Accounts Hons.)",
+    "PG (Hons.) Diploma in System Management (NIIT)",
+    "Certified Green Belt in Business Processes",
+    "Over 30 years of professional experience",
+    "Avanta Group (BILT)",
+    "Sivasankaran Group (Sterling)",
+  ],
+},
+  {
+  name: "Cathleen Mancino",
+  role: "People Transformation Practice",
+  image: "/assets/uploads/2024/06/Cathleen-Mancino2.png",
+  alt: "Cathleen Mancino - VentureBean",
+  linkedin: "",
+  bio: "Empowers leaders, sales professionals and managers to excel in strategy, resilience, market expansion and revenue growth, while cultivating high-performance cultures. Former CEO and Founder of Output Solutions LLC, Kenilworth, New Jersey, which was sold to Eclipse Corp.",
+  expertise: [
+    "Leadership Development",
+    "Sales Performance",
+    "Strategy & Market Expansion",
+    "Resilience & Productivity",
+    "Revenue Growth",
+    "High-Performance Cultures",
+  ],
+  credentials: [
+    "MFA (City University of New York)",
+    "Bachelor's – Rutgers University, New Brunswick",
+    "Certified Life Coach",
+    "Certified Peak Productivity Coach",
+    "ICF-ACC",
+    "Certified Executive, Sales & Leadership Coach – Southwestern Consulting",
+    "Former CEO & Founder – Output Solutions LLC, Kenilworth, New Jersey",
+    "Output Solutions LLC was sold to Eclipse Corp.",
+  ],
+},
+{
+  name: "Rajagopal Natarajan",
+  role: "Business Development & Sales Transformation",
+  image: "/assets/uploads/2026/01/rajgopal.png",
+  alt: "Rajagopal Natarajan - VentureBean",
+  linkedin: "",
+  bio: "A strategy, sales, business operations and digital transformation professional focused on helping organisations improve business performance and execution.",
+  expertise: [
+    "Strategy",
+    "Sales",
+    "Business Operations",
+    "Digital Transformation Consulting",
+  ],
+  credentials: [
+    "MBA (NMIMS)",
+    "PG Diploma in Marketing Management (Pondicherry University)",
+    "B.Com (MKU)",
+  ],
+},
+  {
+  name: "Tamalima Majumder",
+  role: "Key Account Management, Customer Delight",
+  image: "/assets/uploads/2024/06/tm13.png",
+  alt: "Tamalima Majumder - VentureBean",
+  linkedin: "",
+  bio: "Over 20 years of professional experience in operations, project management and training, with experience at Convergys, Dell International Services, Symphony Marketing Solutions and SITEL.",
+  expertise: [
+    "Business Development",
+    "Project Management",
+    "Customer Experience",
+  ],
+  credentials: [
+    "PG Diploma in IR & PM – Bharatiya Vidya Bhavan, Kolkata",
+    "BSc – Calcutta University",
+    "GNIIT",
+    "20 years of professional experience",
+    "Convergys",
+    "Dell International Services",
+    "Symphony Marketing Solutions",
+    "SITEL",
+  ],
+},
+  {
+  name: "Dr. Savitha Sukumar",
+  role: "Digital Transformation Practice",
+  image: "/assets/uploads/2024/07/VentureBean_Website-Profile-Image.png",
+  alt: "Dr. Savitha Sukumar - VentureBean",
+  linkedin: "",
+  bio: "Over 9 years of professional experience in brand management, customer experience and operations, with a focus on digital marketing, brand collaboration and reputation management.",
+  expertise: [
+    "Social Media Marketing",
+    "Influencer Marketing",
+    "Co-Branding Collaboration",
+    "Public Relations & Communication",
+    "Online Reputation Management",
+  ],
+  credentials: [
+    "PhD in Branding",
+    "MBA in Marketing",
+    "M.Com",
+    "6-Sigma Black Belt in Quality Control",
+    "Over 9 years of professional experience",
+  ],
+},
+];
 ---
 
-<div
-  class="vb-element vb-element-3f62cee e-flex e-con-boxed e-con e-parent"
-  data-id="3f62cee"
-  data-element_type="container"
-  data-e-type="container"
-  data-settings={'{"background_background":"classic"}'}
->
-  <div class="e-con-inner">
-    <div
-      class="vb-element vb-element-e7fa6e6 e-con-full e-flex e-con e-child"
-      data-id="e7fa6e6"
-      data-element_type="container"
-      data-e-type="container"
-    >
-      <div
-        class="vb-element vb-element-8377426 vb-widget vb-widget-heading"
-        data-id="8377426"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="heading.default"
-      >
-        <div class="vb-widget-container">
-          <h2 class="vb-heading-title vb-size-default">Our Core Team</h2>
-        </div>
+<section class="relative w-full overflow-hidden bg-vb-light px-5 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+
+  <!-- Decorative background -->
+  <div class="pointer-events-none absolute -right-32 top-0 size-[420px] rounded-full border border-vb-blue/5"></div>
+  <div class="pointer-events-none absolute -right-20 top-12 size-[300px] rounded-full border border-vb-blue/5"></div>
+
+  <div class="relative mx-auto w-full max-w-vb">
+
+    <!-- Heading -->
+    <div class="mb-10 max-w-3xl sm:mb-12">
+      <div class="mb-4 flex items-center gap-3">
+        <span class="h-px w-10 bg-vb-blue"></span>
+        <span class="font-sans text-xs font-bold uppercase tracking-[0.22em] text-vb-blue">
+          The People Behind VentureBean
+        </span>
       </div>
-      <div
-        class="vb-element vb-element-908e091 vb-widget vb-widget-text-editor"
-        data-id="908e091"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="text-editor.default"
-      >
-        <div class="vb-widget-container">
-          <p class="p1"><b>Strategic Experts behind Business Transformation and Growth</b><b><i></i></b></p>
-        </div>
-      </div>
+
+      <h2 class="font-heading !text-4xl font-bold leading-[1.08] tracking-tight text-vb-navy sm:text-5xl lg:text-6xl">
+        Our Core Team
+      </h2>
+
+      <p class="mt-4 max-w-2xl font-sans text-base leading-7 text-vb-text sm:text-lg">
+        <strong class="font-semibold text-vb-navy">
+          Strategic Experts behind Business Transformation and Growth
+        </strong>
+      </p>
+
+      <p class="mt-2 text-sm leading-6 text-vb-text">
+        Meet the people bringing together expertise, experience, and practical
+        insights to help organisations move forward.
+      </p>
     </div>
-    <div
-      class="vb-element vb-element-17e8119 e-grid e-con-full e-con e-child"
-      data-id="17e8119"
-      data-element_type="container"
-      data-e-type="container"
+
+    <!-- Team Grid -->
+    <div class="team-grid grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-3">
+
+      {teamMembers.map((member, index) => (
+        <article class="team-card group relative min-w-0">
+
+          <button
+            type="button"
+            class="team-card-button flex h-full w-full min-w-0 flex-col overflow-hidden rounded-vb-lg border border-slate-200/80 bg-white text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-vb-blue/40 hover:shadow-vb-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vb-blue"
+            data-team-open
+            data-name={member.name}
+            data-role={member.role}
+            data-image={member.image}
+            data-alt={member.alt}
+            data-linkedin={member.linkedin}
+            data-bio={member.bio}
+            data-expertise={JSON.stringify(member.expertise)}
+            aria-haspopup="dialog"
+            aria-label={`View profile of ${member.name}`}
+          >
+
+            <!-- Portrait -->
+            <div class="team-card-portrait relative flex aspect-[4/5] w-full min-w-0 items-end justify-center overflow-hidden bg-gradient-to-br from-[#E8EDF8] via-[#F5F6F8] to-[#DCE5F5]">
+
+              <div class="absolute -bottom-12 left-1/2 size-40 -translate-x-1/2 rounded-full border border-vb-blue/10"></div>
+
+              <span class="absolute left-3 top-3 font-heading text-2xl font-bold text-vb-navy/10">
+                0{index + 1}
+              </span>
+
+              <img
+                src={member.image}
+                alt={member.alt}
+                width="210" 
+                height="210"
+                loading="lazy"
+                decoding="async"
+                class="relative z-10 h-[88%] w-[90%] object-contain object-bottom transition-transform duration-500 group-hover:scale-105"
+              />
+
+              <!-- View profile indicator -->
+              <span class="absolute inset-x-0 bottom-0 z-20 flex translate-y-full items-center justify-center gap-2 bg-vb-navy/95 py-3 text-xs font-semibold text-white transition-transform duration-300 group-hover:translate-y-0">
+                View Profile
+                <span aria-hidden="true">↗</span>
+              </span>
+            </div>
+
+            <!-- Details -->
+            <div class="flex flex-1 flex-col px-3 pb-4 pt-4 sm:px-4 sm:pb-5">
+
+              <div class="mb-3 h-1 w-8 rounded-full bg-vb-blue transition-all duration-300 group-hover:w-12"></div>
+
+              <h3 class="font-heading !text-base font-bold leading-tight text-vb-navy sm:!text-lg">
+                {member.name}
+              </h3>
+
+              <p class="mt-2 !font-sans !text-xs leading-relaxed text-vb-text sm:text-sm">
+                {member.role}
+              </p>
+
+            </div>
+          </button>
+        </article>
+      ))}
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     TEAM MEMBER PROFILE DIALOG
+======================================== -->
+
+
+<dialog
+  id="team-profile-dialog"
+  aria-labelledby="team-dialog-name"
+  class="team-dialog m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-2xl border-0 bg-white p-0 shadow-2xl backdrop:bg-vb-navy/70 backdrop:backdrop-blur-sm"
+>
+  <div class="relative">
+
+    <!-- Close button -->
+    <button
+      type="button"
+      id="team-dialog-close"
+      aria-label="Close profile"
+      class="absolute right-4 top-4 z-30 flex size-10 items-center justify-center rounded-full bg-white/90 text-vb-navy shadow-md transition hover:bg-vb-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vb-blue"
     >
-      <div
-        class="vb-element vb-element-988cbac vb-position-left vb-vertical-align-middle vb-widget vb-widget-image-box"
-        data-id="988cbac"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a
-                href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjM5IiwidG9nZ2xlIjpmYWxzZX0%3D"
-                tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="210"
-                  height="210"
-                  src="/assets/uploads/2024/06/mathew-new.png"
-                  class="vb-animation-pop attachment-full size-full site-image-12315"
-                  alt="Founder – Director Business Transformation | VentureBean"
-                  srcset="/assets/uploads/2024/06/mathew-new.png 210w, /assets/uploads/2024/06/mathew-new-150x150.png 150w, /assets/uploads/2024/06/mathew-new-75x75.png 75w"
-                  sizes="(max-width: 210px) 100vw, 210px"
-                /></a>
-            </figure>
-            <div class="vb-image-box-content">
-              <h3 class="vb-image-box-title">
-                <a href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjM5IiwidG9nZ2xlIjpmYWxzZX0%3D"
-                  >Mathew Isac
-                </a><a href="https://www.linkedin.com/in/mathewisac/"
-                  ><img
-                    decoding="async"
-                    src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg"
-                    width="20px"
-                  /></a
-                >
-              </h3>
-              <p class="vb-image-box-description">
-                <strong>Founder – Director Business Transformation </strong>
-                <br />
-              </p>
-            </div>
-          </div>
-        </div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-5" aria-hidden="true">
+        <path d="m18 6-12 12M6 6l12 12" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <div class="grid max-h-[90dvh] overflow-y-auto md:grid-cols-[0.85fr_1.15fr]">
+
+      <!-- Profile image -->
+      <div class="relative flex min-h-[320px] items-center justify-center overflow-hidden bg-gradient-to-br from-[#E8EDF8] via-[#F5F6F8] to-[#DCE5F5] sm:min-h-[400px] md:min-h-[560px]">
+
+        <!-- Decorative circles -->
+        <div class="absolute left-1/2 top-1/2 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-vb-blue/10"></div>
+        <div class="absolute left-1/2 top-1/2 size-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-vb-blue/10"></div>
+
+        <!-- Portrait -->
+        <img
+          id="team-dialog-image"
+          src=""
+          alt=""
+          class="relative z-10 mx-auto block h-auto max-h-[300px] w-[88%] object-contain object-center sm:max-h-[360px] md:max-h-[460px]"
+        />
       </div>
-      <div
-        class="vb-element vb-element-cc7708d vb-position-left vb-vertical-align-middle vb-widget vb-widget-image-box"
-        data-id="cc7708d"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a
-                href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjQ2IiwidG9nZ2xlIjpmYWxzZX0%3D"
-                tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="210"
-                  height="210"
-                  src="/assets/uploads/2024/06/tm6.png"
-                  class="vb-animation-pop attachment-full size-full site-image-12317"
-                  alt="Business Process & Financial Transformation Practice| VentureBean"
-                  srcset="/assets/uploads/2024/06/tm6.png 210w, /assets/uploads/2024/06/tm6-150x150.png 150w, /assets/uploads/2024/06/tm6-75x75.png 75w"
-                  sizes="(max-width: 210px) 100vw, 210px"
-                /></a>
-            </figure>
-            <div class="vb-image-box-content">
-              <h3 class="vb-image-box-title">
-                <a href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjQ2IiwidG9nZ2xlIjpmYWxzZX0%3D">
-                  Basanta Kumar Sahoo</a>
-              </h3>
-              <p class="vb-image-box-description">
-                <strong>Business Process &amp; Financial Transformation Practice</strong>
-              </p>
-            </div>
-          </div>
+
+      <!-- Profile content -->
+      <div class="flex flex-col justify-center p-6 sm:p-9 md:p-10">
+
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-vb-blue">
+          VentureBean · Our Team
+        </span>
+
+        <div class="mt-4 h-1 w-12 rounded-full bg-vb-blue"></div>
+
+        <h3
+          id="team-dialog-name"
+          class="mt-5 font-heading text-3xl font-bold leading-tight text-vb-navy sm:text-4xl"
+        ></h3>
+
+        <p
+          id="team-dialog-role"
+          class="mt-3 text-sm font-semibold leading-6 text-vb-blue sm:text-base"
+        ></p>
+
+        <!-- About -->
+        <div class="mt-6 border-t border-slate-200 pt-6">
+          <h4 class="font-heading text-lg font-bold text-vb-navy">
+            About
+          </h4>
+
+          <p
+            id="team-dialog-bio"
+            class="mt-3 text-sm leading-7 text-vb-text"
+          ></p>
         </div>
-      </div>
-      <div
-        class="vb-element vb-element-58cf35d vb-position-left vb-vertical-align-middle vb-widget vb-widget-image-box"
-        data-id="58cf35d"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a
-                href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjUwIiwidG9nZ2xlIjpmYWxzZX0%3D"
-                tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="210"
-                  height="210"
-                  src="/assets/uploads/2024/06/Cathleen-Mancino2.png"
-                  class="vb-animation-pop attachment-full size-full site-image-12313"
-                  alt="People Transformation Practice | VentureBean"
-                  srcset="/assets/uploads/2024/06/Cathleen-Mancino2.png 210w, /assets/uploads/2024/06/Cathleen-Mancino2-150x150.png 150w, /assets/uploads/2024/06/Cathleen-Mancino2-75x75.png 75w"
-                  sizes="(max-width: 210px) 100vw, 210px"
-                /></a>
-            </figure>
-            <div class="vb-image-box-content">
-              <h3 class="vb-image-box-title">
-                <a href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjUwIiwidG9nZ2xlIjpmYWxzZX0%3D"
-                  >Cathleen Mancino</a>
-              </h3>
-              <p class="vb-image-box-description"><strong>People Transformation Practice </strong></p>
-            </div>
-          </div>
+
+        <!-- Areas of Expertise -->
+        <div id="team-dialog-expertise-section" class="mt-6 hidden">
+          <h4 class="font-heading text-lg font-bold text-vb-navy">
+            Areas of Expertise
+          </h4>
+
+          <ul
+            id="team-dialog-expertise"
+            class="mt-3 flex flex-wrap gap-2"
+          ></ul>
         </div>
-      </div>
-      <div
-        class="vb-element vb-element-c8841e7 vb-position-left vb-vertical-align-middle vb-widget vb-widget-image-box"
-        data-id="c8841e7"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a
-                href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjI0MTA2IiwidG9nZ2xlIjpmYWxzZX0%3D"
-                tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="183"
-                  height="184"
-                  src="/assets/uploads/2026/01/rajgopal.png"
-                  class="vb-animation-pop attachment-full size-full site-image-24163"
-                  alt="Business Development & Sales Transformation | VentureBean"
-                  srcset="/assets/uploads/2026/01/rajgopal.png 183w, /assets/uploads/2026/01/rajgopal-150x150.png 150w"
-                  sizes="(max-width: 183px) 100vw, 183px"
-                /></a>
-            </figure>
-            <div class="vb-image-box-content">
-              <h3 class="vb-image-box-title">
-                <a href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjI0MTA2IiwidG9nZ2xlIjpmYWxzZX0%3D"
-                  >Rajagopal Natarajan</a>
-              </h3>
-              <p class="vb-image-box-description"><strong>Business Development &amp; Sales Transformation</strong></p>
-            </div>
-          </div>
+
+        <!-- Credentials & Experience -->
+        <div
+          id="team-dialog-credentials-section"
+          class="mt-6 hidden border-t border-slate-200 pt-6"
+        >
+          <h4 class="font-heading text-lg font-bold text-vb-navy">
+            Credentials & Experience
+          </h4>
+
+          <ul
+            id="team-dialog-credentials"
+            class="mt-4 space-y-3"
+          ></ul>
         </div>
-      </div>
-      <div
-        class="vb-element vb-element-49caed5 vb-position-left vb-vertical-align-middle vb-widget vb-widget-image-box"
-        data-id="49caed5"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a
-                href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjU4IiwidG9nZ2xlIjpmYWxzZX0%3D"
-                tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="210"
-                  height="210"
-                  src="/assets/uploads/2024/06/tm13.png"
-                  class="vb-animation-pop attachment-full size-full site-image-12321"
-                  alt="Key Account Management, Customer Delight | VentureBean"
-                  srcset="/assets/uploads/2024/06/tm13.png 210w, /assets/uploads/2024/06/tm13-150x150.png 150w, /assets/uploads/2024/06/tm13-75x75.png 75w"
-                  sizes="(max-width: 210px) 100vw, 210px"
-                /></a>
-            </figure>
-            <div class="vb-image-box-content">
-              <h3 class="vb-image-box-title">
-                <a href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjU4IiwidG9nZ2xlIjpmYWxzZX0%3D"
-                  >Tamalima Majumder</a>
-              </h3>
-              <p class="vb-image-box-description"><strong>Key Account Management, Customer Delight </strong></p>
-            </div>
-          </div>
+
+        <!-- LinkedIn -->
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            id="team-dialog-linkedin"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden items-center gap-2 rounded-md bg-vb-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-vb-blue"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" class="size-4" aria-hidden="true">
+              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
+            </svg>
+            Connect on LinkedIn
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
-      </div>
-      <div
-        class="vb-element vb-element-eb6ad80 vb-position-left vb-vertical-align-middle vb-widget vb-widget-image-box"
-        data-id="eb6ad80"
-        data-element_type="widget"
-        data-e-type="widget"
-        data-widget_type="image-box.default"
-      >
-        <div class="vb-widget-container">
-          <div class="vb-image-box-wrapper">
-            <figure class="vb-image-box-img">
-              <a
-                href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjYxIiwidG9nZ2xlIjpmYWxzZX0%3D"
-                tabindex="-1"
-                ><img
-                  loading="lazy"
-                  decoding="async"
-                  width="210"
-                  height="210"
-                  src="/assets/uploads/2024/07/VentureBean_Website-Profile-Image.png"
-                  class="vb-animation-pop attachment-full size-full site-image-16750"
-                  alt="Digital Transformation Practice | VentureBean"
-                  srcset="/assets/uploads/2024/07/VentureBean_Website-Profile-Image.png 210w, /assets/uploads/2024/07/VentureBean_Website-Profile-Image-150x150.png 150w"
-                  sizes="(max-width: 210px) 100vw, 210px"
-                /></a>
-            </figure>
-            <div class="vb-image-box-content">
-              <h3 class="vb-image-box-title">
-                <a href="#vb-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjIwMjYxIiwidG9nZ2xlIjpmYWxzZX0%3D"
-                  >Dr. Savitha Sukumar</a>
-              </h3>
-              <p class="vb-image-box-description"><strong>Digital Transformation Practice </strong></p>
-            </div>
-          </div>
-        </div>
+
       </div>
     </div>
   </div>
-</div>
+</dialog>
+
+
+
+
+
+
+<script>
+  function initialiseTeamProfiles() {
+    const dialogElement = document.querySelector<HTMLDialogElement>(
+      "#team-profile-dialog"
+    );
+
+    if (!dialogElement) return;
+    if (dialogElement.dataset.initialized === "true") return;
+
+    // Explicitly typed, non-null dialog reference.
+    const dialog: HTMLDialogElement = dialogElement;
+
+    dialog.dataset.initialized = "true";
+
+    // Helper to safely retrieve required dialog elements.
+    function getRequiredElement<T extends HTMLElement>(
+      selector: string
+    ): T {
+      const element = dialog.querySelector<T>(selector);
+
+      if (!element) {
+        throw new Error(
+          `Team profile dialog: Required element "${selector}" was not found.`
+        );
+      }
+
+      return element;
+    }
+
+    // Dialog elements.
+    const nameElement = getRequiredElement<HTMLElement>(
+      "#team-dialog-name"
+    );
+
+    const roleElement = getRequiredElement<HTMLElement>(
+      "#team-dialog-role"
+    );
+
+    const imageElement = getRequiredElement<HTMLImageElement>(
+      "#team-dialog-image"
+    );
+
+    const bioElement = getRequiredElement<HTMLElement>(
+      "#team-dialog-bio"
+    );
+
+    const linkedinElement = getRequiredElement<HTMLAnchorElement>(
+      "#team-dialog-linkedin"
+    );
+
+    const expertiseSection = getRequiredElement<HTMLElement>(
+      "#team-dialog-expertise-section"
+    );
+
+    const expertiseList = getRequiredElement<HTMLElement>(
+      "#team-dialog-expertise"
+    );
+
+    const credentialsSection = getRequiredElement<HTMLElement>(
+      "#team-dialog-credentials-section"
+    );
+
+    const credentialsList = getRequiredElement<HTMLElement>(
+      "#team-dialog-credentials"
+    );
+
+    const closeButton = getRequiredElement<HTMLButtonElement>(
+      "#team-dialog-close"
+    );
+
+    let previousFocus: HTMLElement | null = null;
+
+    // Safely parse string arrays from card data attributes.
+    function parseStringArray(value: string | undefined): string[] {
+      if (!value) return [];
+
+      try {
+        const parsed: unknown = JSON.parse(value);
+
+        if (
+          Array.isArray(parsed) &&
+          parsed.every(
+            (item): item is string => typeof item === "string"
+          )
+        ) {
+          return parsed;
+        }
+      } catch {
+        // Return an empty array for invalid JSON.
+      }
+
+      return [];
+    }
+
+    // Render expertise tags.
+    function renderExpertise(items: string[]) {
+      expertiseList.replaceChildren();
+
+      if (items.length === 0) {
+        expertiseSection.classList.add("hidden");
+        return;
+      }
+
+      items.forEach((item) => {
+        const tag = document.createElement("li");
+
+        tag.className =
+          "rounded-full bg-vb-blue-soft px-3 py-2 text-xs font-medium text-vb-navy";
+
+        tag.textContent = item;
+
+        expertiseList.appendChild(tag);
+      });
+
+      expertiseSection.classList.remove("hidden");
+    }
+
+    // Render credentials and experience.
+    function renderCredentials(items: string[]) {
+      credentialsList.replaceChildren();
+
+      if (items.length === 0) {
+        credentialsSection.classList.add("hidden");
+        return;
+      }
+
+      items.forEach((item) => {
+        const listItem = document.createElement("li");
+
+        listItem.className =
+          "flex items-start gap-3 text-sm leading-6 text-vb-text";
+
+        const icon = document.createElement("span");
+
+        icon.className =
+          "mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-vb-blue-soft text-vb-blue";
+
+        icon.innerHTML =
+          '<svg viewBox="0 0 20 20" fill="none" class="size-3" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+        const text = document.createElement("span");
+
+        text.textContent = item;
+
+        listItem.append(icon, text);
+        credentialsList.appendChild(listItem);
+      });
+
+      credentialsSection.classList.remove("hidden");
+    }
+
+    // Open team member profile.
+    function openProfile(card: HTMLButtonElement) {
+      previousFocus = card;
+
+      const name = card.dataset.name ?? "";
+      const role = card.dataset.role ?? "";
+      const image = card.dataset.image ?? "";
+      const alt = card.dataset.alt ?? name;
+      const linkedin = card.dataset.linkedin ?? "";
+      const bio = card.dataset.bio ?? "";
+
+      const expertise = parseStringArray(
+        card.dataset.expertise
+      );
+
+      const credentials = parseStringArray(
+        card.dataset.credentials
+      );
+
+      // Populate profile information.
+      nameElement.textContent = name;
+      roleElement.textContent = role;
+
+      imageElement.src = image;
+      imageElement.alt = alt;
+
+      bioElement.textContent =
+        bio.trim() ||
+        "More information about this team member will be available soon. Please connect with us to learn more about their work at VentureBean.";
+
+      // Populate expertise.
+      renderExpertise(expertise);
+
+      // Populate credentials.
+      renderCredentials(credentials);
+
+      // LinkedIn visibility.
+      if (linkedin.trim()) {
+        linkedinElement.href = linkedin;
+        linkedinElement.classList.remove("hidden");
+        linkedinElement.classList.add("inline-flex");
+      } else {
+        linkedinElement.removeAttribute("href");
+        linkedinElement.classList.add("hidden");
+        linkedinElement.classList.remove("inline-flex");
+      }
+
+      // Show dialog.
+      dialog.showModal();
+
+      document.body.classList.add("overflow-hidden");
+
+      closeButton.focus();
+    }
+
+    // Close profile.
+    function closeProfile() {
+      if (dialog.open) {
+        dialog.close();
+      }
+    }
+
+    // Attach click events to team cards.
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-team-open]")
+      .forEach((card) => {
+        card.addEventListener("click", () => {
+          openProfile(card);
+        });
+      });
+
+    // Close button.
+    closeButton.addEventListener("click", closeProfile);
+
+    // Close when clicking the backdrop.
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        closeProfile();
+      }
+    });
+
+    // Restore scroll and focus when dialog closes.
+    dialog.addEventListener("close", () => {
+      document.body.classList.remove("overflow-hidden");
+
+      previousFocus?.focus();
+      previousFocus = null;
+    });
+
+    // Close dialog before Astro page navigation.
+    document.addEventListener("astro:before-swap", () => {
+      if (dialog.open) {
+        dialog.close();
+      }
+    });
+  }
+
+  // Initial page load.
+  initialiseTeamProfiles();
+
+  // Astro View Transitions support.
+  document.addEventListener(
+    "astro:page-load",
+    initialiseTeamProfiles
+  );
+</script>
+
+
+
+
+<style>
+
+
+/* ========================================
+   CORE TEAM - LAYOUT OVERRIDES
+   Protect against legacy global CSS
+======================================== */
+
+.team-grid {
+  display: grid !important;
+  width: 100% !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+  align-items: stretch !important;
+}
+
+@media (min-width: 640px) {
+  .team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+  }
+}
+
+.team-card {
+  display: flex !important;
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.team-card-button {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: var(--color-vb-navy) !important;
+  font-family: var(--font-sans) !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: normal !important;
+  text-align: left !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  box-shadow: none;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+}
+
+.team-card-button:hover {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: var(--color-vb-navy) !important;
+  border-color: var(--color-vb-blue) !important;
+  box-shadow: var(--shadow-vb-card) !important;
+}
+
+.team-card-button:focus {
+  background-color: #ffffff !important;
+  color: var(--color-vb-navy) !important;
+}
+
+.team-card-button:focus-visible {
+  outline: 2px solid var(--color-vb-blue) !important;
+  outline-offset: 3px !important;
+}
+
+/* Portrait area */
+.team-card-portrait {
+  display: flex !important;
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  aspect-ratio: 4 / 5 !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* Team portrait image */
+.team-card-portrait img {
+  display: block !important;
+  position: relative !important;
+  width: 90% !important;
+  max-width: 90% !important;
+  height: 88% !important;
+  max-height: 88% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: bottom center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Profile information */
+.team-card-button > div:last-child {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 1rem !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+
+.team-card-button h3 {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  color: var(--color-vb-navy) !important;
+  font-family: var(--font-heading) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+}
+
+.team-card-button p {
+  display: block !important;
+  width: 100% !important;
+  margin: 0.5rem 0 0 !important;
+  color: var(--color-vb-text) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.75rem !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  text-align: left !important;
+}
+
+/* View profile hover indicator */
+.team-card-button > .team-card-portrait > span:last-child {
+  background-color: var(--color-vb-navy) !important;
+  color: #ffffff !important;
+}
+
+/* Prevent global button pseudo-elements */
+.team-card-button::before,
+.team-card-button::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .team-card-button,
+  .team-card-button * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+  .team-dialog {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+    transition:
+      opacity 250ms ease,
+      transform 250ms ease,
+      overlay 250ms ease allow-discrete,
+      display 250ms ease allow-discrete;
+  }
+
+  .team-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .team-dialog::backdrop {
+    background: rgb(16 16 68 / 0%);
+    transition: background 250ms ease;
+  }
+
+  .team-dialog[open]::backdrop {
+    background: rgb(16 16 68 / 70%);
+  }
+
+  @starting-style {
+    .team-dialog[open] {
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+    }
+
+    .team-dialog[open]::backdrop {
+      background: rgb(16 16 68 / 0%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .team-dialog,
+    .team-dialog::backdrop {
+      transition: none;
+    }
+  }
+</style>

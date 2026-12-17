@@ -1,0 +1,316 @@
+---
+import { getClientsData } from "../../lib/clients";
+
+const data = await getClientsData();
+
+const clients = (data?.clients ?? []).filter(
+  (client) => client.onClientsPage && client.logo?.url
+);
+
+const industries = data?.industries ?? [];
+
+const tabs = [
+  { id: "all", name: "All" },
+  ...industries.map((industry) => ({
+    id: industry.id,
+    name: industry.name,
+  })),
+];
+
+const getClientsForIndustry = (industryId: string) => {
+  if (industryId === "all") return clients;
+
+  return clients.filter((client) =>
+    client.industryIds.includes(industryId)
+  );
+};
+---
+
+<section
+  id="clients-grid"
+  class="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10"
+  aria-label="Our clients"
+>
+  {clients.length > 0 && (
+    <>
+      <!-- Industry tabs -->
+      <div class="mb-12 flex justify-center">
+        <div
+          class="clients-tabs-shell relative w-full overflow-x-auto rounded-2xl border border-gray-200/80 bg-gray-50/80 p-2 shadow-sm sm:w-fit sm:max-w-full"
+          role="tablist"
+          aria-label="Filter clients by industry"
+        >
+          <div class="clients-tabs flex w-max min-w-full flex-nowrap items-center gap-1.5 sm:min-w-0">
+            {tabs.map((tab, index) => (
+              <button
+                type="button"
+                id={`clients-tab-${tab.id}`}
+                role="tab"
+                aria-selected={index === 0 ? "true" : "false"}
+                aria-controls={`clients-panel-${tab.id}`}
+                tabindex={index === 0 ? 0 : -1}
+                data-client-tab={tab.id}
+                class:list={[
+                  "clients-tab relative isolate whitespace-nowrap rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-300 ease-out sm:px-6",
+                  index === 0
+                    ? "clients-tab-active"
+                    : "text-gray-500 hover:bg-white hover:text-vb-navy",
+                ]}
+              >
+                <span class="relative z-10">{tab.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo panels -->
+      <div class="clients-panels">
+        {tabs.map((tab, index) => {
+          const tabClients = getClientsForIndustry(tab.id);
+
+          return (
+            <div
+              id={`clients-panel-${tab.id}`}
+              role="tabpanel"
+              aria-labelledby={`clients-tab-${tab.id}`}
+              data-client-panel={tab.id}
+              tabindex="0"
+              hidden={index !== 0}
+              class="clients-panel w-full"
+            >
+              {tabClients.length > 0 ? (
+                <div class="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+                  {tabClients.map((client) => (
+                    <div
+                      class="client-logo-card group flex min-h-[130px] items-center justify-center rounded-xl border border-gray-100 bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-gray-200 hover:shadow-lg sm:min-h-[150px]"
+                      data-client-logo={client.id}
+                    >
+                      <img
+                        src={client.logo.url}
+                        alt={client.logo.alt || client.name}
+                        width={client.logo.width ?? undefined}
+                        height={client.logo.height ?? undefined}
+                        loading="lazy"
+                        decoding="async"
+                        style={`width: ${Math.min(100, Math.max(20, client.logoSize ?? 60))}%;`}
+                        class="h-auto max-h-[100px] max-w-full object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-[110px]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p class="py-12 text-center text-sm text-gray-500">
+                  No clients available in this industry yet.
+                </p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </>
+  )}
+
+  {clients.length === 0 && (
+    <p class="py-12 text-center text-gray-500">
+      Client logos will be displayed here soon.
+    </p>
+  )}
+</section>
+
+<style>
+  /* Tab navigation */
+  .clients-tabs-shell {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .clients-tabs-shell::-webkit-scrollbar {
+    display: none;
+  }
+
+  .clients-tab {
+    color: #6b7280;
+    outline: none;
+  }
+
+  .clients-tab:hover {
+    color: var(--color-vb-navy);
+  }
+
+  .clients-tab:focus-visible {
+    outline: 2px solid var(--color-vb-navy);
+    outline-offset: 3px;
+  }
+
+  .clients-tab-active {
+    background: var(--color-vb-navy);
+    color: white;
+    box-shadow:
+      0 3px 8px rgb(15 23 42 / 12%),
+      0 1px 2px rgb(15 23 42 / 8%);
+  }
+
+  .clients-tab-active:hover {
+    color: white;
+  }
+
+  /* Panel transitions */
+  .clients-panel[hidden] {
+    display: none;
+  }
+
+  .clients-panel.is-entering {
+    animation: clients-panel-enter 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes clients-panel-enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Individual logo cards */
+  .client-logo-card {
+    animation: client-logo-enter 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes client-logo-enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .clients-panel.is-entering,
+    .client-logo-card {
+      animation: none !important;
+    }
+
+    .clients-tab,
+    .client-logo-card,
+    .client-logo-card img {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const initClientTabs = () => {
+    document.querySelectorAll<HTMLElement>("#clients-grid").forEach((root) => {
+      if (root.dataset.initialized === "true") return;
+      root.dataset.initialized = "true";
+
+      const tabs = Array.from(
+        root.querySelectorAll<HTMLButtonElement>("[data-client-tab]")
+      );
+
+      const panels = Array.from(
+        root.querySelectorAll<HTMLElement>("[data-client-panel]")
+      );
+
+      if (!tabs.length) return;
+
+      const activateTab = (tabId: string) => {
+        const activeTab = tabs.find(
+          (tab) => tab.dataset.clientTab === tabId
+        );
+
+        if (!activeTab) return;
+
+        tabs.forEach((tab) => {
+          const isActive = tab === activeTab;
+
+          tab.setAttribute("aria-selected", String(isActive));
+          tab.tabIndex = isActive ? 0 : -1;
+
+          tab.classList.toggle("clients-tab-active", isActive);
+        });
+
+        panels.forEach((panel) => {
+          const isActive = panel.dataset.clientPanel === tabId;
+
+          if (isActive) {
+            panel.hidden = false;
+
+            // Restart the entrance animation.
+            panel.classList.remove("is-entering");
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+
+            // Stagger the logo card animations.
+            const cards = panel.querySelectorAll<HTMLElement>(
+              ".client-logo-card"
+            );
+
+            cards.forEach((card, index) => {
+              card.style.animationDelay = `${Math.min(index * 35, 350)}ms`;
+            });
+          } else {
+            panel.hidden = true;
+            panel.classList.remove("is-entering");
+          }
+        });
+      };
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => {
+          activateTab(tab.dataset.clientTab ?? "all");
+        });
+
+        tab.addEventListener("keydown", (event: KeyboardEvent) => {
+          let nextIndex = index;
+
+          switch (event.key) {
+            case "ArrowRight":
+              nextIndex = (index + 1) % tabs.length;
+              break;
+
+            case "ArrowLeft":
+              nextIndex = (index - 1 + tabs.length) % tabs.length;
+              break;
+
+            case "Home":
+              nextIndex = 0;
+              break;
+
+            case "End":
+              nextIndex = tabs.length - 1;
+              break;
+
+            default:
+              return;
+          }
+
+          event.preventDefault();
+
+          const nextTab = tabs[nextIndex];
+          nextTab.focus();
+          activateTab(nextTab.dataset.clientTab ?? "all");
+        });
+      });
+
+      // Initial animation
+      const initialTab = tabs.find(
+        (tab) => tab.getAttribute("aria-selected") === "true"
+      );
+
+      activateTab(initialTab?.dataset.clientTab ?? "all");
+    });
+  };
+
+  initClientTabs();
+  document.addEventListener("astro:page-load", initClientTabs);
+</script>

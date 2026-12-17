@@ -1,185 +1,113 @@
+
 ---
 /**
- * The Home list as saved from WordPress.
- * Shown only when the Content Manager has nothing to show here.
+ * Home page fallback client logos.
+ * Tailwind CSS only — no legacy WordPress or Elementor classes.
  */
+
+const logos = [
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/07/2.png",
+    alt: "Client logo",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/07/1.png",
+    alt: "Client logo",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/08/floating-walls.jpg",
+    alt: "Floating Walls",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/08/Gunasheela-Logo_001-scaled-1.jpg",
+    alt: "Gunasheela",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/07/25-e1755064494928.png",
+    alt: "Client logo",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/07/35.png",
+    alt: "Client logo",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/08/sunder-manganese-and-iron-ore-ltd.png",
+    alt: "Sunder Manganese and Iron Ore",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/08/desmet.jpeg",
+    alt: "Desmet",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/07/22-e1755064584334.png",
+    alt: "Client logo",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/07/4.png",
+    alt: "Client logo",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/08/dreamfolks.png",
+    alt: "DreamFolks",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/07/23.png",
+    alt: "Client logo",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/08/qubix-logo.jpg",
+    alt: "Qubix",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/08/moolya.png",
+    alt: "Moolya",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/07/8.png",
+    alt: "Client logo",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/07/27.png",
+    alt: "Client logo",
+  },
+  {
+    src: "https://assets.redmediasolutions.in/venturebean/logos/2025/08/acent.png",
+    alt: "Acent",
+  },
+];
 ---
 
-<div class="deensimc-marquee-group">
-  <div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/2.png" /><figcaption
-      class="vb-image-marquee-caption"
+<!-- First sequence -->
+<div class="flex shrink-0 items-center gap-10 px-5 sm:gap-14 sm:px-7 lg:gap-16 lg:px-8">
+  {logos.map((logo, index) => (
+    <div
+      class="flex h-20 w-32 shrink-0 items-center justify-center sm:h-24 sm:w-40"
     >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/1.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/floating-walls.jpg" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/Gunasheela-Logo_001-scaled-1.jpg" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/25-e1755064494928.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/35.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img
-      decoding="async"
-      src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/sunder-manganese-and-iron-ore-ltd.png"
-     
-    /><figcaption class="vb-image-marquee-caption"></figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/desmet.jpeg" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/22-e1755064584334.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/4.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/dreamfolks.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/23.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/qubix-logo.jpg" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/moolya.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/8.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/27.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/acent.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div>
+      <img
+        src={logo.src}
+        alt={logo.alt}
+        loading="lazy"
+        decoding="async"
+        class="max-h-14 max-w-full object-contain transition-transform duration-300 hover:scale-105 sm:max-h-16"
+      />
+    </div>
+  ))}
 </div>
-<div aria-hidden="true" class="deensimc-marquee-group">
-  <div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/2.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/1.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/floating-walls.jpg" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/Gunasheela-Logo_001-scaled-1.jpg" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/25-e1755064494928.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/35.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img
-      decoding="async"
-      src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/sunder-manganese-and-iron-ore-ltd.png"
-     
-    /><figcaption class="vb-image-marquee-caption"></figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/desmet.jpeg" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/22-e1755064584334.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/4.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/dreamfolks.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/23.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/qubix-logo.jpg" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/moolya.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/8.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/07/27.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div><div class="deensimc-img-wrapper">
-    <img decoding="async" src="https://assets.redmediasolutions.in/venturebean/logos/2025/08/acent.png" /><figcaption
-      class="vb-image-marquee-caption"
-    >
-    </figcaption>
-  </div>
+
+<!-- Duplicate sequence for seamless marquee -->
+<div
+  class="flex shrink-0 items-center gap-10 px-5 sm:gap-14 sm:px-7 lg:gap-16 lg:px-8"
+  aria-hidden="true"
+>
+  {logos.map((logo) => (
+    <div class="flex h-20 w-100 shrink-0 items-center justify-center sm:h-24 sm:w-40">
+      <img
+        src={logo.src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="max-h-14 max-w-full object-contain opacity-75 grayscale transition-all duration-300 sm:max-h-16"
+      />
+    </div>
+  ))}
 </div>

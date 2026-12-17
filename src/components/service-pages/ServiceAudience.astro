@@ -1,107 +1,110 @@
 
 ---
 /**
- * VentureBean – Our Services
- * Four-pillar service card layout.
+ * VentureBean – Organisational Development
+ * Who We Work With section.
  */
 
-interface Props {
-  title: string;
-  intro?: string;
-  cards: {
-    title: string;
-    text: string;
-    image: string;
-    link?: {
-      href: string;
-      text: string;
-    };
-  }[];
-}
+const U = "/assets/uploads";
 
-const { title, intro, cards } = Astro.props;
+const title = "Who We Work With";
+
+const intro =
+  "We partner with leaders and management teams across the organisation to strengthen leadership capability, improve collaboration and build a culture of accountability and high performance.";
+
+const cards = [
+  {
+    title: "Executive Leadership",
+    text: "Align organisational vision, strategic priorities and leadership direction. Strengthen governance, decision-making and collective accountability to drive business performance.",
+    image: `${U}/2025/09/boss-with-his-new-workers-modern-office-speaking-about-presentation-with-laptop-scaled.jpg`,
+  },
+  {
+    title: "Senior Management",
+    text: "Build leadership cohesion, improve cross-functional collaboration and establish shared ownership of organisational objectives, priorities and business outcomes.",
+    image: `${U}/2026/06/businesswoman-leading-office-discussion.webp`,
+  },
+  {
+    title: "Functional Leaders",
+    text: "Strengthen coordination across departments, clarify roles and decision-making authority, and improve collaboration to ensure effective execution.",
+    image: `${U}/2025/09/smiling-business-lady-working-with-colleagues-scaled.jpg`,
+  },
+  {
+    title: "Mid-Level Managers",
+    text: "Develop people management, delegation, feedback and performance management capabilities so managers can lead teams effectively and take greater ownership of results.",
+    image: `${U}/2025/12/amy-hirschi-JaoVGh5aJ3E-unsplash-scaled.jpg`,
+  },
+];
 ---
 
-<section class="bg-[#F5F6F8] px-5 py-16 md:px-8 md:py-20 lg:py-24">
-  <div class="mx-auto max-w-[1200px]">
+<section class="w-full bg-vb-light px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+  <div class="mx-auto w-full max-w-vb">
 
     <!-- Section Header -->
-    <div class="mb-10 grid gap-6 lg:mb-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-16">
+    <div class="mb-8 grid gap-5 lg:mb-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-12">
 
       <div>
-        <span class="mb-4 block text-[11px] font-bold uppercase tracking-[2.5px] text-[#3155A4]">
-          What We Do
-        </span>
+        <div class="mb-3 flex items-center gap-3">
+          <span class="h-px w-8 bg-vb-blue"></span>
+          <span class="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-vb-blue">
+            Organisational Development
+          </span>
+        </div>
 
-        <h2 class="max-w-xl text-3xl font-bold leading-tight tracking-tight text-[#101044] md:text-4xl lg:text-[44px]">
+        <h2 class="max-w-xl font-heading text-3xl font-bold leading-tight tracking-tight text-vb-navy sm:text-4xl lg:text-[42px]">
           {title}
         </h2>
-
-        <span class="mt-6 block h-[3px] w-14 bg-[#3155A4]"></span>
       </div>
 
       {intro && (
-        <div class="max-w-2xl text-sm leading-8 text-[#626575] md:text-[15px]">
-          <Fragment set:html={intro} />
+        <div class="max-w-2xl font-sans text-sm leading-7 text-vb-text sm:text-base">
+          {intro}
         </div>
       )}
 
     </div>
 
-    <!-- Service Cards -->
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+    <!-- Audience Cards -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
 
       {cards.map((card, index) => (
-        <article class="group flex min-w-0 flex-col overflow-hidden rounded-[5px] border border-[#E9EAF0] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#D8DEED] hover:shadow-[0_18px_45px_rgba(16,16,68,0.09)]">
+        <article class="group flex min-w-0 flex-col overflow-hidden rounded-vb-lg border border-slate-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-vb-blue/30 hover:shadow-vb-card">
 
           <!-- Image -->
-          <div class="relative h-[220px] overflow-hidden bg-[#E8EAF0] sm:h-[250px] lg:h-[270px]">
+          <div class="relative aspect-[5/3] overflow-hidden bg-vb-blue-soft">
 
             <img
               src={card.image}
               alt={card.title}
               loading="lazy"
               decoding="async"
-              class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.045]"
+              class="size-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
 
-            <span class="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center border border-white/30 bg-[#101044] text-[13px] font-bold tracking-wider text-white">
-              {String(index + 1).padStart(2, '0')}
+            <!-- Image overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-vb-navy/45 via-transparent to-transparent"></div>
+
+            <!-- Number -->
+            <span class="absolute bottom-3 right-3 flex size-9 items-center justify-center rounded-md border border-white/30 bg-vb-navy/90 font-heading text-sm font-bold text-white">
+              {String(index + 1).padStart(2, "0")}
             </span>
 
           </div>
 
-          <!-- Card Content -->
-          <div class="flex flex-1 flex-col p-6 md:p-7 lg:p-8">
+          <!-- Content -->
+          <div class="flex flex-1 flex-col p-5">
 
-            <div>
-              <span class="mb-3 block text-[10px] font-bold uppercase tracking-[2px] text-[#526CA9]">
-                Service Pillar
-              </span>
+            <h3 class="font-heading !text-xl font-bold leading-snug text-vb-navy">
+              {card.title}
+            </h3>
 
-              <h3 class="text-xl font-bold leading-snug tracking-tight text-[#101044] md:text-2xl">
-                {card.title}
-              </h3>
+            <p class="mt-3 font-sans text-[13px] leading-6 text-vb-text">
+              {card.text}
+            </p>
+
+            <!-- Accent -->
+            <div class="mt-auto pt-5">
+              <div class="h-0.5 w-8 rounded-full bg-vb-blue/50 transition-all duration-300 group-hover:w-14 group-hover:bg-vb-blue"></div>
             </div>
-
-            <!-- Description -->
-            <div class="service-card-description mt-5 text-[13.5px] leading-[1.85] text-[#626575] md:text-sm">
-              <Fragment set:html={card.text} />
-            </div>
-
-            <!-- Link -->
-            {card.link && (
-              <a
-                href={card.link.href}
-                class="mt-auto inline-flex w-fit items-center gap-3 pt-7 text-[13px] font-bold text-[#173B88] transition-colors duration-300 hover:text-[#5276BD]"
-              >
-                <span>{card.link.text}</span>
-
-                <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[#CBD3E5] text-base transition-all duration-300 group-hover:translate-x-1 group-hover:border-[#101044] group-hover:bg-[#101044] group-hover:text-white">
-                  →
-                </span>
-              </a>
-            )}
 
           </div>
         </article>
@@ -111,28 +114,3 @@ const { title, intro, cards } = Astro.props;
 
   </div>
 </section>
-
-<style>
-  /*
-   * Styling for dynamically supplied HTML inside card descriptions.
-   * All other component styling uses Tailwind.
-   */
-
-  .service-card-description :global(p) {
-    margin: 0 0 12px;
-  }
-
-  .service-card-description :global(p:last-child) {
-    margin-bottom: 0;
-  }
-
-  .service-card-description :global(b),
-  .service-card-description :global(strong) {
-    display: block;
-    margin-bottom: 9px;
-    color: #20234e;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.65;
-  }
-</style>

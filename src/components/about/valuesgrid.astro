@@ -1,0 +1,111 @@
+
+---
+/**
+ * About Us page:
+ * VentureBean Core Values
+ * Combined Purpose-Led, Excellence, Stewardship, Growth and Impact.
+ * Astro + Tailwind CSS v4
+ */
+
+const values = [
+  {
+    title: "Purpose-Led",
+    description:
+      "We seek to understand before we advise, to build stronger leaders, teams and organisations.",
+    icon: "purpose",
+  },
+  {
+    title: "Excellence",
+    description:
+      "We take ownership to deliver high-quality, practical and outcome-focused solutions.",
+    icon: "excellence",
+  },
+  {
+    title: "Stewardship",
+    description:
+      "We build trust through integrity, accountability and responsible leadership.",
+    icon: "stewardship",
+  },
+  {
+    title: "Growth",
+    description:
+      "We encourage continuous learning, development and transformation.",
+    icon: "growth",
+  },
+  {
+    title: "Impact",
+    description:
+      "We translate strategy, leadership and capability into measurable, sustainable value.",
+    icon: "impact",
+  },
+];
+---
+
+<section class="w-full bg-vb-light px-5 pb-14 sm:px-8 sm:pb-20 lg:px-10 lg:pb-24">
+  <div class="mx-auto grid w-full max-w-vb grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+
+    {values.map((value) => (
+      <article class="flex h-full items-start gap-5 rounded-vb-lg border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-vb-card sm:p-7">
+
+        <!-- Icon -->
+        <div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-vb-blue-soft text-vb-blue">
+
+          {value.icon === "purpose" && (
+            <svg viewBox="0 0 24 24" fill="none" class="size-6" aria-hidden="true">
+              <circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M5 20c.5-4 2.8-6 7-6s6.5 2 7 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M12 2v1M4 8H3M21 8h-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          )}
+
+          {value.icon === "excellence" && (
+            <svg viewBox="0 0 24 24" fill="none" class="size-6" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="8" cy="6" r="2" fill="#E8EDF8" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="16" cy="12" r="2" fill="#E8EDF8" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="10" cy="18" r="2" fill="#E8EDF8" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          )}
+
+          {value.icon === "stewardship" && (
+            <svg viewBox="0 0 24 24" fill="none" class="size-6" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="13" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          )}
+
+          {value.icon === "growth" && (
+            <svg viewBox="0 0 24 24" fill="none" class="size-6" aria-hidden="true">
+              <path d="M4 16.5 9 11l4 3 7-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 6h6v6M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          )}
+
+          {value.icon === "impact" && (
+            <svg viewBox="0 0 24 24" fill="none" class="size-6" aria-hidden="true">
+              <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+            </svg>
+          )}
+
+        </div>
+
+        <!-- Content -->
+        <div class="min-w-0">
+          <h3 class="m-0 !text-xl !font-bold text-vb-navy sm:text-2xl">
+            {value.title}
+          </h3>
+
+          <p class="mb-0 mt-3 !text-sm leading-[1.9] !text-vb-text sm:text-base">
+            {value.description}
+          </p>
+        </div>
+
+      </article>
+    ))}
+
+  </div>
+</section>

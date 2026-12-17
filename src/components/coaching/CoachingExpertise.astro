@@ -68,54 +68,123 @@ const specialisations = [
       </p>
     </div>
 
+    <!-- Coaching specialisations -->
+    <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:mt-16 xl:grid-cols-5">
 
-<!-- Coaching specialisations -->
-<div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 lg:mt-16">
-  {specialisations.map((item) => (
-    <a
-      href={item.href}
-      class="group relative block aspect-[4/5] min-w-0 overflow-hidden rounded-vb-lg bg-vb-navy shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-vb-card"
-    >
-      <!-- Full-card background image -->
-      <img
-        src={item.image}
-        alt={item.alt}
-        loading="lazy"
-        decoding="async"
-        class="!absolute inset-0 h-full w-full !object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-      />
+      {specialisations.map((item) => (
+        <a
+          href={item.href}
+          class="coaching-specialisation-card group relative block aspect-[4/5] min-w-0 overflow-hidden rounded-vb-lg bg-vb-navy shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-vb-card"
+        >
+          <!-- Full-card background image -->
+          <img
+            src={item.image}
+            alt={item.alt}
+            loading="lazy"
+            decoding="async"
+            class="coaching-card-image"
+          />
 
-      <!-- Gradient overlay -->
-      <div class="absolute inset-0 bg-gradient-to-t from-vb-navy/95 via-vb-navy/35 to-transparent transition-all duration-500 group-hover:from-vb-navy/90"></div>
+          <!-- Gradient overlay -->
+          <div class="coaching-card-overlay"></div>
 
-      <!-- Card content -->
-      <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-        <h3 class="font-heading text-xl font-bold leading-tight text-white sm:text-2xl">
-          {item.title}
-        </h3>
+          <!-- Card content -->
+          <div class="coaching-card-content">
+            <h3 class="font-heading !text-xl font-bold leading-tight !text-white sm:text-2xl">
+              {item.title}
+            </h3>
 
-        <div class="mt-4 flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-wider text-vb-blue-light transition-all duration-300 group-hover:gap-3">
-          Explore
-          <svg
-            viewBox="0 0 20 20"
-            fill="none"
-            class="h-4 w-4"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 10H16M16 10L10 4M16 10L10 16"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </div>
-      </div>
-    </a>
-  ))}
-</div>
+            <div class="mt-4 flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-wider text-vb-blue-light transition-all duration-300 group-hover:gap-3">
+              Explore
 
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                class="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 10H16M16 10L10 4M16 10L10 16"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+        </a>
+      ))}
 
+    </div>
   </div>
 </section>
+
+<style>
+  /* Card establishes its own positioning context */
+  #our-expertise .coaching-specialisation-card {
+    position: relative !important;
+    isolation: isolate;
+  }
+
+  /* Force image to cover the complete card */
+  #our-expertise .coaching-card-image {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    z-index: 0 !important;
+    transition: transform 700ms ease-out;
+  }
+
+  /* Full-height gradient over image */
+  #our-expertise .coaching-card-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to top,
+      rgba(16, 16, 68, 0.98) 0%,
+      rgba(16, 16, 68, 0.75) 35%,
+      rgba(16, 16, 68, 0.15) 75%,
+      rgba(16, 16, 68, 0.05) 100%
+    );
+    transition: background 500ms ease;
+  }
+
+  /* Content stays above image and overlay */
+  #our-expertise .coaching-card-content {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 1.5rem;
+  }
+
+  /* Hover effects */
+  #our-expertise .coaching-specialisation-card:hover .coaching-card-image {
+    transform: scale(1.08);
+  }
+
+  #our-expertise .coaching-specialisation-card:hover .coaching-card-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(16, 16, 68, 0.98) 0%,
+      rgba(16, 16, 68, 0.72) 45%,
+      rgba(16, 16, 68, 0.2) 100%
+    );
+  }
+
+  @media (max-width: 640px) {
+    #our-expertise .coaching-card-content {
+      padding: 1.25rem;
+    }
+  }
+</style>

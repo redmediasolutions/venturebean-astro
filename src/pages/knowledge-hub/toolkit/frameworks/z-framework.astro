@@ -1,0 +1,715 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+
+const stages = [
+  {
+    number: "01",
+    name: "Reflect",
+    subtitle: "Review what delivered results",
+    description:
+      "Take a structured look at your organisation's performance, understand what has worked, and identify the lessons that should inform your next stage of growth.",
+    points: [
+      "Review strategic objectives and outcomes.",
+      "Understand organisational strengths and challenges.",
+      "Recognise what is working and what needs attention.",
+    ],
+    color: "green",
+  },
+  {
+    number: "02",
+    name: "Assess",
+    subtitle: "Understand gaps and underperformance",
+    description:
+      "Look beyond the symptoms to understand the underlying barriers affecting performance. Evaluate your people, processes, systems, and organisational capabilities.",
+    points: [
+      "Identify performance gaps and constraints.",
+      "Evaluate leadership and team capabilities.",
+      "Understand operational and structural challenges.",
+    ],
+    color: "blue",
+  },
+  {
+    number: "03",
+    name: "Build",
+    subtitle: "Create a clear execution plan",
+    description:
+      "Translate your findings into a practical roadmap. Establish clear priorities, define responsibilities, and create an execution plan that moves the organisation forward.",
+    points: [
+      "Define strategic priorities and initiatives.",
+      "Establish clear ownership and accountability.",
+      "Create measurable milestones and outcomes.",
+    ],
+    color: "purple",
+  },
+  {
+    number: "04",
+    name: "Identify",
+    subtitle: "Identify support and enablement requirements",
+    description:
+      "Determine the people, tools, expertise, and organisational support required to execute the plan effectively and sustain long-term progress.",
+    points: [
+      "Identify capability and resource requirements.",
+      "Determine the systems and tools needed.",
+      "Establish the support required for implementation.",
+    ],
+    color: "orange",
+  },
+];
+
+const benefits = [
+  {
+    title: "Brings Clarity",
+    description:
+      "Helps leaders pause, reflect, and gain perspective on their direction.",
+    icon: "◎",
+  },
+  {
+    title: "Creates Momentum",
+    description:
+      "Builds consistent progress through intentional planning and action.",
+    icon: "◷",
+  },
+  {
+    title: "Drives Alignment",
+    description:
+      "Aligns teams, priorities, and resources around what truly matters.",
+    icon: "♧",
+  },
+  {
+    title: "Reduces Execution Risk",
+    description:
+      "Identifies gaps and support needs early to improve execution success.",
+    icon: "✓",
+  },
+  {
+    title: "Enables Intentional Growth",
+    description:
+      "Moves organisations from reactive approaches to structured action.",
+    icon: "↗",
+  },
+  {
+    title: "Supports Sustainable Growth",
+    description:
+      "Builds the right foundations for long-term organisational resilience.",
+    icon: "♧",
+  },
+];
+
+const colorStyles = {
+  green: {
+    text: "text-emerald-700",
+    border: "border-emerald-600",
+    bg: "bg-emerald-50",
+    number: "bg-emerald-700",
+  },
+  blue: {
+    text: "text-blue-700",
+    border: "border-blue-700",
+    bg: "bg-blue-50",
+    number: "bg-blue-700",
+  },
+  purple: {
+    text: "text-violet-700",
+    border: "border-violet-700",
+    bg: "bg-violet-50",
+    number: "bg-violet-700",
+  },
+  orange: {
+    text: "text-orange-700",
+    border: "border-orange-700",
+    bg: "bg-orange-50",
+    number: "bg-orange-700",
+  },
+};
+---
+
+<Layout title="case-study" page="knowledge-hub">
+  <main>
+    <!-- ========================================
+         HERO
+    ========================================= -->
+    <section class="relative isolate overflow-hidden bg-vb-navy text-white">
+      <div class="absolute inset-0 -z-10">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#08082f] via-[#101044]/90 to-[#101044]/60"></div>
+        <div class="absolute -right-20 top-0 h-full w-2/3 bg-[radial-gradient(ellipse_at_center,rgba(81,105,180,0.25),transparent_65%)]"></div>
+        <div class="absolute -right-10 top-0 hidden h-full w-1/2 -skew-x-12 border-x border-white/10 bg-white/[0.025] lg:block"></div>
+      </div>
+
+      <div class="mx-auto flex min-h-[380px] w-full max-w-vb items-center px-5 py-20 sm:px-8 lg:min-h-[440px]">
+        <div class="max-w-3xl">
+          <span class="inline-flex rounded-full bg-emerald-500/15 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-emerald-300 ring-1 ring-emerald-400/30">
+            A structured approach to growth
+          </span>
+
+          <h1 class="mt-6 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+            The VentureBean
+            <span class="block text-vb-blue-light">Z-Framework</span>
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
+            A structured approach to turn insight into action and drive
+            sustainable organisational growth.
+          </p>
+
+          <a
+            href="#z-framework"
+            class="mt-8 inline-flex items-center gap-2 rounded-md bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-emerald-500"
+          >
+            Explore the framework
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         INTRODUCTION
+    ========================================= -->
+    <section class="bg-[#eeeeee] px-5 py-10 sm:px-8">
+      <div class="mx-auto w-full max-w-vb">
+        <a
+          href="/toolkit/"
+          class="inline-flex items-center gap-2 rounded-md border border-vb-navy/30 bg-white px-4 py-2 text-xs font-semibold text-vb-navy transition hover:border-vb-navy hover:bg-vb-navy hover:text-white"
+        >
+          <span aria-hidden="true">←</span>
+          Back to Toolkit
+        </a>
+
+        <div class="mt-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+          <p class="text-sm leading-7 text-vb-text sm:text-base">
+            Growth is not simply about doing more. It is about understanding
+            where your organisation stands, recognising what needs to change,
+            and taking deliberate steps towards better performance. The
+            VentureBean Z-Framework provides a structured approach to help
+            leaders reflect, assess, build, and identify the support needed
+            to move forward with clarity and confidence.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         Z FRAMEWORK DIAGRAM
+    ========================================= -->
+    <section id="z-framework" class="scroll-mt-24 bg-white px-5 py-14 sm:px-8 lg:py-20">
+      <div class="mx-auto w-full max-w-vb">
+        <div class="mx-auto max-w-3xl text-center">
+          <h2 class="text-3xl font-bold text-vb-navy sm:text-4xl">
+            The VentureBean <span class="text-vb-blue">Z-Framework</span>
+          </h2>
+          <p class="mt-3 text-sm leading-7 text-vb-text">
+            A structured approach to turn insight into action and drive sustainable growth.
+          </p>
+        </div>
+
+        <div class="mx-auto mt-10 max-w-5xl">
+          <svg
+            viewBox="0 0 900 470"
+            role="img"
+            aria-labelledby="z-diagram-title z-diagram-desc"
+            class="h-auto w-full"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="z-diagram-title">The VentureBean Z-Framework diagram</title>
+            <desc id="z-diagram-desc">
+              Four stages connected in a Z pattern: Reflect, Assess, Build, and Identify.
+            </desc>
+
+            <defs>
+              <linearGradient id="z-top" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#168D68" />
+                <stop offset="100%" stop-color="#35A88A" />
+              </linearGradient>
+              <linearGradient id="z-diagonal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2466B8" />
+                <stop offset="100%" stop-color="#6440A5" />
+              </linearGradient>
+              <linearGradient id="z-bottom" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#7544A5" />
+                <stop offset="100%" stop-color="#E77B35" />
+              </linearGradient>
+              <filter id="z-shadow" x="-20%" y="-30%" width="140%" height="160%">
+                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".15" />
+              </filter>
+            </defs>
+
+            <!-- Z-shaped connecting path -->
+            <path
+              d="M190 112 H710 L190 355 H710"
+              fill="none"
+              stroke="#e9edf4"
+              stroke-width="54"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M190 112 H710"
+              fill="none"
+              stroke="url(#z-top)"
+              stroke-width="38"
+              stroke-linecap="round"
+            />
+            <path
+              d="M710 112 L190 355"
+              fill="none"
+              stroke="url(#z-diagonal)"
+              stroke-width="38"
+              stroke-linecap="round"
+            />
+            <path
+              d="M190 355 H710"
+              fill="none"
+              stroke="url(#z-bottom)"
+              stroke-width="38"
+              stroke-linecap="round"
+            />
+
+            <!-- Path labels -->
+            <g fill="white" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+              <text x="450" y="117">REFLECT AND ASSESS</text>
+              <text x="450" y="364">BUILD AND IDENTIFY</text>
+            </g>
+
+            <!-- Stage circles -->
+            <g filter="url(#z-shadow)">
+              <circle cx="190" cy="112" r="42" fill="white" stroke="#168D68" stroke-width="5" />
+              <circle cx="710" cy="112" r="42" fill="white" stroke="#2466B8" stroke-width="5" />
+              <circle cx="190" cy="355" r="42" fill="white" stroke="#7544A5" stroke-width="5" />
+              <circle cx="710" cy="355" r="42" fill="white" stroke="#E77B35" stroke-width="5" />
+            </g>
+
+            <g text-anchor="middle" font-family="Arial, sans-serif">
+              <g fill="#168D68">
+                <text x="190" y="124" font-size="31">◎</text>
+              </g>
+              <g fill="#2466B8">
+                <text x="710" y="124" font-size="31">⌕</text>
+              </g>
+              <g fill="#7544A5">
+                <text x="190" y="367" font-size="31">▣</text>
+              </g>
+              <g fill="#E77B35">
+                <text x="710" y="367" font-size="31">☷</text>
+              </g>
+            </g>
+
+            <!-- Stage labels -->
+            <g font-family="Arial, sans-serif">
+              <text x="75" y="45" font-size="19" font-weight="700" fill="#168D68">01</text>
+              <text x="75" y="69" font-size="20" font-weight="700" fill="#101044">REFLECT</text>
+              <text x="75" y="88" font-size="11" fill="#626575">Review results</text>
+
+              <text x="765" y="45" font-size="19" font-weight="700" fill="#2466B8">02</text>
+              <text x="765" y="69" font-size="20" font-weight="700" fill="#101044">ASSESS</text>
+              <text x="765" y="88" font-size="11" fill="#626575">Understand gaps</text>
+
+              <text x="75" y="420" font-size="19" font-weight="700" fill="#7544A5">03</text>
+              <text x="75" y="444" font-size="20" font-weight="700" fill="#101044">BUILD</text>
+
+              <text x="765" y="420" font-size="19" font-weight="700" fill="#E77B35">04</text>
+              <text x="765" y="444" font-size="20" font-weight="700" fill="#101044">IDENTIFY</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-3 border-t border-gray-100 pt-6 sm:grid-cols-4">
+          {stages.map((stage) => {
+            const style = colorStyles[stage.color as keyof typeof colorStyles];
+            return (
+              <div class="flex items-center justify-center gap-2 text-center">
+                <span class={`h-2.5 w-2.5 rounded-full ${style.number}`}></span>
+                <span class="text-xs font-semibold text-vb-navy">{stage.name}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         WHAT IS THE Z FRAMEWORK
+    ========================================= -->
+    <section class="bg-white px-5 pb-16 sm:px-8 lg:pb-24">
+      <div class="mx-auto grid w-full max-w-vb items-start gap-8 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <h2 class="text-2xl font-bold text-vb-navy">
+            What Is the VentureBean Z-Framework?
+          </h2>
+          <p class="mt-5 text-sm leading-7 text-vb-text">
+            The VentureBean Z-Framework is a practical approach to
+            organisational improvement. It helps leaders move from
+            understanding the current situation to identifying the actions
+            and support required to achieve meaningful progress.
+          </p>
+          <p class="mt-4 text-sm leading-7 text-vb-text">
+            Rather than jumping straight into solutions, the framework
+            encourages a deliberate sequence: reflect on results, assess
+            current realities, build a clear execution plan, and identify
+            what is needed to make that plan successful.
+          </p>
+          <p class="mt-4 text-sm leading-7 text-vb-text">
+            It provides a shared structure for decision-making, alignment,
+            and continuous improvement.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-[#f0f1f3] p-6 sm:p-8">
+          <h3 class="text-lg font-bold text-vb-navy">
+            The four stages at a glance
+          </h3>
+          <div class="mt-5 space-y-5">
+            {stages.map((stage) => {
+              const style = colorStyles[stage.color as keyof typeof colorStyles];
+              return (
+                <div class="flex gap-4">
+                  <span class={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${style.number}`}>
+                    {stage.number}
+                  </span>
+                  <div>
+                    <h4 class={`text-sm font-bold ${style.text}`}>{stage.name}</h4>
+                    <p class="mt-1 text-xs leading-5 text-vb-text">
+                      {stage.subtitle}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         HOW THE FRAMEWORK WORKS
+    ========================================= -->
+    <section class="bg-[#f5f6f8] px-5 py-16 sm:px-8 lg:py-20">
+      <div class="mx-auto w-full max-w-vb">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold text-vb-navy sm:text-4xl">
+            How the Z-Framework Works
+          </h2>
+          <p class="mx-auto mt-4 max-w-3xl text-sm leading-7 text-vb-text">
+            Each stage builds on the previous one, creating a continuous
+            process that connects reflection with practical execution.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {stages.map((stage) => {
+            const style = colorStyles[stage.color as keyof typeof colorStyles];
+            return (
+              <article class={`relative border-l-4 ${style.border} bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-vb-card`}>
+                <p class="text-xs font-semibold text-gray-400">{stage.number}</p>
+                <h3 class={`mt-3 text-2xl font-bold ${style.text}`}>
+                  {stage.name}
+                </h3>
+                <p class="mt-3 text-sm font-semibold text-vb-navy">
+                  {stage.subtitle}
+                </p>
+                <p class="mt-3 text-xs leading-6 text-vb-text">
+                  {stage.description}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+
+        <p class="mt-8 text-center text-sm text-vb-text">
+          The outcome is a clearer direction, stronger alignment, and a practical path forward.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================
+         FOUR STAGE DEEP DIVES
+    ========================================= -->
+    <section class="bg-white px-5 py-16 sm:px-8 lg:py-24">
+      <div class="mx-auto w-full max-w-vb space-y-20 lg:space-y-28">
+        {stages.map((stage, index) => {
+          const style = colorStyles[stage.color as keyof typeof colorStyles];
+          const reverse = index % 2 === 1;
+
+          return (
+            <article class={`grid items-center gap-8 lg:grid-cols-2 lg:gap-14 ${reverse ? "lg:[&>div:first-child]:order-2" : ""}`}>
+              <div>
+                <p class={`text-xs font-bold uppercase tracking-[0.18em] ${style.text}`}>
+                  Stage {stage.number}
+                </p>
+                <h2 class="mt-3 text-3xl font-bold text-vb-navy sm:text-4xl">
+                  {stage.name === "Reflect"
+                    ? "Reflect on What Delivered Results"
+                    : stage.name === "Assess"
+                      ? "Assess Gaps and Underperformance"
+                      : stage.name === "Build"
+                        ? "Build a Clear Execution Plan"
+                        : "Identify Support and Enablement Requirements"}
+                </h2>
+                <p class="mt-5 text-sm leading-7 text-vb-text">
+                  {stage.description}
+                </p>
+
+                <ul class="mt-5 space-y-3">
+                  {stage.points.map((point) => (
+                    <li class="flex items-start gap-3 text-sm leading-6 text-vb-text">
+                      <span class={`mt-0.5 font-bold ${style.text}`} aria-hidden="true">✓</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p class="mt-5 text-sm font-semibold leading-6 text-vb-navy">
+                  {stage.name === "Reflect"
+                    ? "Start with an honest understanding of where you are today."
+                    : stage.name === "Assess"
+                      ? "Understand the real issues before deciding what to change."
+                      : stage.name === "Build"
+                        ? "Turn insight into an actionable and measurable roadmap."
+                        : "Put the right resources and capabilities behind your ambitions."}
+                </p>
+              </div>
+
+              <div class="relative min-h-[260px] overflow-hidden rounded-xl bg-gradient-to-br from-vb-navy to-vb-blue shadow-vb-card">
+                <!-- Replace these placeholder visuals with the corresponding
+                     VentureBean image assets when available. -->
+                <div class="absolute inset-0 opacity-20">
+                  <div class="absolute -right-10 -top-10 h-64 w-64 rounded-full border border-white/60"></div>
+                  <div class="absolute -right-2 top-0 h-48 w-48 rounded-full border border-white/40"></div>
+                  <div class="absolute bottom-0 left-0 h-1/2 w-full bg-gradient-to-t from-black/40 to-transparent"></div>
+                </div>
+                <div class="relative flex min-h-[260px] flex-col justify-between p-8 text-white">
+                  <span class="text-sm font-semibold uppercase tracking-[0.2em] text-white/60">
+                    {stage.number} / 04
+                  </span>
+                  <div>
+                    <span class="text-5xl font-bold text-white/20">{stage.number}</span>
+                    <h3 class="mt-2 text-3xl font-bold text-white">{stage.name}</h3>
+                    <p class="mt-2 max-w-sm text-sm leading-6 text-white/75">
+                      {stage.subtitle}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- ========================================
+         WHY THE Z FRAMEWORK WORKS
+    ========================================= -->
+    <section class="bg-[#f5f7fb] px-5 py-16 sm:px-8 lg:py-24">
+      <div class="mx-auto w-full max-w-vb">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold text-vb-navy sm:text-4xl">
+            Why the VentureBean <span class="text-vb-blue">Z-Framework</span> Works
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-vb-text">
+            A balanced approach that brings clarity, alignment, and momentum
+            where it matters most.
+          </p>
+        </div>
+
+        <div class="mt-12 grid items-center gap-10 lg:grid-cols-[1fr_260px_1fr]">
+          <div class="space-y-9">
+            {benefits.filter((_, index) => index % 2 === 0).map((benefit) => (
+              <div class="flex items-start gap-4">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-vb-blue bg-white text-2xl text-vb-blue shadow-sm">
+                  {benefit.icon}
+                </span>
+                <div>
+                  <h3 class="text-base font-bold text-vb-navy">{benefit.title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-vb-text">{benefit.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="mx-auto flex h-52 w-52 items-center justify-center rounded-full border border-vb-blue/20 bg-white shadow-vb-card lg:h-60 lg:w-60">
+            <div class="flex h-40 w-40 items-center justify-center rounded-full bg-[#f5f7fb] lg:h-48 lg:w-48">
+              <span class="font-heading text-8xl font-bold text-vb-blue">Z</span>
+            </div>
+          </div>
+
+          <div class="space-y-9">
+            {benefits.filter((_, index) => index % 2 === 1).map((benefit) => (
+              <div class="flex items-start gap-4">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-emerald-600 bg-white text-2xl text-emerald-700 shadow-sm">
+                  {benefit.icon}
+                </span>
+                <div>
+                  <h3 class="text-base font-bold text-vb-navy">{benefit.title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-vb-text">{benefit.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         FRAMEWORK STATEMENT
+    ========================================= -->
+    <section class="bg-vb-navy px-5 py-16 text-white sm:px-8 lg:py-20">
+      <div class="mx-auto w-full max-w-vb">
+        <div class="max-w-4xl">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-vb-blue-light">
+            A practical approach to organisational growth
+          </p>
+          <h2 class="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl">
+            Turn reflection into direction. Turn direction into action.
+          </h2>
+          <p class="mt-5 text-sm leading-7 text-white/75 sm:text-base">
+            The Z-Framework is designed to help organisations move beyond
+            isolated initiatives and build a more intentional approach to
+            improvement. By connecting reflection, assessment, execution
+            planning, and enablement, leaders can make better decisions and
+            create the conditions for sustainable progress.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         APPLYING THE FRAMEWORK
+    ========================================= -->
+    <section class="bg-white px-5 py-16 sm:px-8 lg:py-24">
+      <div class="mx-auto w-full max-w-vb">
+        <div class="mx-auto max-w-4xl text-center">
+          <h2 class="text-3xl font-bold text-vb-navy sm:text-4xl">
+            Applying the Framework
+          </h2>
+          <p class="mt-5 text-sm leading-7 text-vb-text">
+            Every organisation has a different starting point. VentureBean
+            applies the Z-Framework in the context of your organisation,
+            helping leadership teams understand their current reality and
+            determine the most meaningful next steps.
+          </p>
+        </div>
+
+        <div class="mx-auto mt-14 max-w-4xl">
+          <h3 class="text-center text-2xl font-bold text-vb-navy">
+            How to Use the Z-Framework
+          </h3>
+
+          <div class="mt-8 grid gap-5 sm:grid-cols-2">
+            <div class="rounded-lg border border-gray-200 p-6">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Step 01</span>
+              <h4 class="mt-3 text-lg font-bold text-vb-navy">Start with reflection</h4>
+              <p class="mt-2 text-sm leading-6 text-vb-text">
+                Understand your results, recognise achievements, and establish
+                an honest view of your current position.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-gray-200 p-6">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Step 02</span>
+              <h4 class="mt-3 text-lg font-bold text-vb-navy">Assess your reality</h4>
+              <p class="mt-2 text-sm leading-6 text-vb-text">
+                Identify the gaps, constraints, and opportunities that
+                influence organisational performance.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-gray-200 p-6">
+              <span class="text-xs font-bold uppercase tracking-wider text-violet-700">Step 03</span>
+              <h4 class="mt-3 text-lg font-bold text-vb-navy">Build your plan</h4>
+              <p class="mt-2 text-sm leading-6 text-vb-text">
+                Define priorities, ownership, and measurable actions that
+                translate strategy into execution.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-gray-200 p-6">
+              <span class="text-xs font-bold uppercase tracking-wider text-orange-700">Step 04</span>
+              <h4 class="mt-3 text-lg font-bold text-vb-navy">Identify what enables success</h4>
+              <p class="mt-2 text-sm leading-6 text-vb-text">
+                Determine the capabilities, resources, and support needed
+                to implement and sustain your plan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         CTA
+    ========================================= -->
+    <section class="bg-[#f5f6f8] px-5 py-20 text-center sm:px-8 lg:py-28">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-4xl font-bold leading-tight text-vb-navy sm:text-5xl">
+          Ready to Move from Insight to Action?
+        </h2>
+
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-vb-text">
+          Let's explore how the VentureBean Z-Framework can help your
+          organisation gain clarity, strengthen execution, and build
+          sustainable momentum.
+        </p>
+
+        <a
+          href="/contact/"
+          class="mt-8 inline-flex items-center justify-center rounded-md bg-vb-navy px-8 py-3.5 text-sm font-semibold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:bg-vb-blue hover:shadow-lg"
+        >
+          Book a Session
+          <span class="ml-2" aria-hidden="true">→</span>
+        </a>
+
+        <p class="mt-6 text-sm leading-7 text-vb-text">
+          A clearer direction starts with understanding where you are today.
+        </p>
+      </div>
+    </section>
+
+    <!-- BACK TO TOOLKIT -->
+    <div class="bg-white px-5 pb-6 sm:px-8">
+      <div class="mx-auto w-full max-w-vb">
+        <a
+          href="/toolkit/"
+          class="inline-flex items-center gap-2 rounded-md border border-vb-navy/30 px-4 py-2 text-xs font-semibold text-vb-navy transition hover:bg-vb-navy hover:text-white"
+        >
+          ← Back to Toolkit
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    #z-framework svg {
+      animation: z-framework-enter 900ms ease-out both;
+    }
+
+    main > section {
+      animation: z-section-enter 650ms ease-out both;
+    }
+
+    main a,
+    main article {
+      transition-timing-function: cubic-bezier(0.2, 0.75, 0.3, 1);
+    }
+  }
+
+  @keyframes z-framework-enter {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes z-section-enter {
+    from {
+      opacity: 0.7;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>
